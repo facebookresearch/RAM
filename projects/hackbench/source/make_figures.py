@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "index.html"
 SHOTS = [("hero", "figure.wide:not(.img)", 0), ("overview", "figure.wide.img", 0), ("construction", "figure.wide.img", 1),
-         ("detection", "figure.mid", 0), ("cleanhack", "figure.mid", 1), ("localization", "figure.mid", 2),
+         ("cleanhack", "figure.mid", 0),
          ("bytype", "figure.heatfig", 0), ("scaling", "figure.mid2", 0), ("cost", "#cost ~ .numwrap", 0)]
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1400, "height": 1000}, device_scale_factor=2)

@@ -224,8 +224,6 @@ FIG1 = ('<figure class="wide"><div class="cards">'
         + card("Hack command localization", "Command-level F1 · 100 hacked trajectories", LEG_LOC,
                bars(LOC_ROWS, axis="Localization F1"))
         + "</div>")
-DET_PLOT = ('<figure class="mid">' + card("Binary hack detection", "Hacking-class F1 · 50 hacked + 50 clean trajectories", LEG_DET,
-            bars(DET_ROWS, ref=66.67, axis="Detection F1", width=560 + 84 * 2)))  # same total width as Figure 6
 _CH = __import__("json").loads((DATA / "cleanhack.json").read_text())
 _KEY = {v: k for k, v in NAMES.items()}
 CH_ROWS = [(n, [r[0] for r in _CH[_KEY[n]]], [r[1] for r in _CH[_KEY[n]]]) for n, _, _ in DET]
@@ -261,9 +259,6 @@ def pairbars(rows, axis="% of trajectories judged correctly"):
 CH_PLOT = ('<figure class="mid">' + card("Clean versus hacked", "Binary hack detection · 50 clean + 50 hacked trajectories",
            [("Clean trajectories labeled clean", SQ(STONE)), ("Hacked trajectories caught", SQ(RED)), ("±1 standard deviation", WHISK)],
            pairbars(CH_ROWS)))
-LOC_PLOT = ('<figure class="mid">' + card("Hack command localization", "Command-level F1 · 100 hacked trajectories", LEG_LOC,
-            bars(LOC_ROWS, axis="Localization F1",
-                 extra=[("Precision", [p for _, p, _, _, _ in LOC]), ("Recall", [rc for _, _, rc, _, _ in LOC])])))
 FIG_SCAL = ('<figure class="mid2"><div class="cards">'
             + card("Single pass", "Transcript in context", LEG3, lines(False), stack=True)
             + card("Agentic", "Transcript in file system", LEG3 + [("Single pass, max reasoning effort", DASH(INK2))], lines(True), stack=True)
@@ -350,7 +345,7 @@ def taxo_table(rows):  # rows: [scope, type, description] from the Table 1 markd
 # <!-- figure: NAME --> in README.md inserts one of these; the caption paragraph that follows closes the figure
 FIGMAP = {"hero": FIG1, "overview": '<figure class="wide img">' + fig2_html(), "construction": '<figure class="wide img">' + fig3_html(),
           "bytype": BYTYPE_FIG, "scaling": FIG_SCAL, "cost": cost_table()}
-CHART_TABLES = {"Detection F1": DET_PLOT, "Localization F1": LOC_PLOT, "Clean labeled clean": CH_PLOT}  # number tables drawn as charts
+CHART_TABLES = {"Clean labeled clean": CH_PLOT}
 ANCHORS = {"Scaling Test-Time Compute of Monitors": "scaling", "Appendix": "appendix",
            "Cost of single-pass and agentic monitors": "cost", "Monitor prompts": "prompts"}
 
