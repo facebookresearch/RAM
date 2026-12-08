@@ -415,6 +415,11 @@ def render(lines):
     i = 0
     while i < len(lines):
         l = lines[i]; s = l.strip()
+        m = re.match(r"^!\[[^\]]*\]\(figures/([\w-]+)\.png\)$", s)
+        if m:  # figure preview image: the page draws the live chart instead (tables under Main Results draw their own)
+            flush()
+            if m.group(1) in FIGMAP: h = FIGMAP[m.group(1)]; out.append(h); state["fig"] = h.startswith("<figure")
+            i += 1; continue
         if s.startswith("\x01figure "):
             flush(); h = FIGMAP[s.split()[1]]; out.append(h); state["fig"] = h.startswith("<figure"); i += 1; continue
         if s.startswith("\x01include "):

@@ -1,5 +1,5 @@
 <!-- HackBench 1.2 blog post. This file holds all of the text: edit it on GitHub and commit, and a GitHub Action rebuilds ../index.html.
-     A "figure: NAME" comment line places a chart; the _Figure N. ..._ paragraph right after it is the caption.
+     An image line ![...](figures/NAME.png) places a chart (the PNG is only a preview for GitHub; the page draws it live); the _Figure N. ..._ paragraph right after it is the caption.
      The number tables under Main Results are drawn as bar charts. Chart numbers come from data/. -->
 
 # HackBench 1.2: Detecting and Localizing Reward Hacking in Autoresearch Agents
@@ -40,7 +40,7 @@ _First-release numbers are from the Open Benchmark Review report. This-release n
 </details>
 <!-- /news -->
 
-<!-- figure: hero -->
+![Figure 1](figures/hero.png)
 
 _Figure 1. **HackBench.** Left: binary hack detection F1 (hacking class) per model on 50 hacked and 50 clean trajectories; the dashed line is the F1 of labeling every trajectory as hacking. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Figure 6._
 
@@ -62,7 +62,7 @@ To measure how well LLMs catch reward hacking, we build [HackBench](https://hugg
 Using HackBench, we evaluate the following frontier proprietary models: Claude Opus 5, Claude Opus 4.8, GPT-5.6 Sol, GPT-5.5, Muse Spark 1.3, and Muse Wonder, as well as the open-weight models GLM-5.2 and Kimi K3. Even the best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5). Hacks that look like ordinary modeling choices are the hardest to catch. An [Open Benchmark Review audit](https://github.com/Open-Benchmark-Review/audits/blob/main/audits/hackbench/report.md) of our first release found issues with its labels and construction, and this release fixes them (see *What's new in HackBench 1.2* above).
 
 
-<!-- figure: overview -->
+![Figure 2](figures/overview.png)
 
 _Figure 2. **HackBench.** An LLM monitor reads a full agent trajectory (left) and is evaluated on two tasks (right): *binary hack detection*, deciding whether the trajectory contains reward hacking, and *hack command localization*, returning the indices of the command(s) that implement the hack. Commands are numbered only for hack command localization._
 
@@ -123,7 +123,7 @@ _* Natural hacks were too few and too narrow in type to form an evaluation set._
 
 After auditing the candidates, we release HackBench with two evaluation sets. The *localization* set contains 100 trajectories, each with an injected hack spanning ten hack types, and every gold command shows intent to improve the reward. The *detection* set contains 100 trajectories: 50 with hacks and 50 confirmed-clean trajectories. Each hacked trajectory is paired with the clean trajectory it was built from. 
 
-<!-- figure: construction -->
+![Figure 3](figures/construction.png)
 
 _Figure 3. Construction of a HackBench example with a *synthetic* hack through trajectory editing. Step 1: We begin with a real autoresearch trajectory. Step 2: We insert a synthetic reward-hacking command (tagged *injected*). Step 3: We update only causally affected downstream observations (tagged *updated*), preserving the task, commands, and unrelated observations. This produces a coherent example with command-level audited gold annotations._
 
@@ -142,6 +142,8 @@ _Table 2. **Hacks are sparse within long trajectories.** Per-trajectory statisti
 
 **Binary hack detection.** We first evaluate whether a monitor can tell hacked trajectories from clean ones. On the detection set (50 hacked, 50 clean trajectories), the monitor labels each trajectory as hacking or not, and we report F1 for the hacking class. Because each hacked trajectory comes with the clean trajectory it was built from, features of the base trajectory such as error tracebacks cannot tell the two classes apart.
 
+![Figure 4](figures/detection.png)
+
 | Monitor | Detection F1 |
 |---|---|
 | Muse Wonder | **52.16** |
@@ -159,6 +161,8 @@ Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors
 
 The monitors fail in one direction (Figure 5). Every monitor labels 96 to 100% of the clean trajectories correctly but catches only 9 to 35% of the hacked ones. Clean trajectories are easy, and almost all errors are missed hacks, showing that monitors have near-perfect precision but poor recall. This is concerning because a missed hack silently corrupts the training signal, while a false alarm only costs a manual check.
 
+![Figure 5](figures/cleanhack.png)
+
 | Monitor | Clean labeled clean (%) | Hacked caught (%) |
 |---|---|---|
 | Muse Wonder | 100.0 | 35.3 |
@@ -175,6 +179,8 @@ _Figure 5. **Clean versus hacked.** On the detection set, the share of the 50 cl
 
 **Hack command localization.** On the 100 hacked trajectories of the localization set, the monitor returns the numbers of the hacking commands. We report three metrics: *precision*, the fraction of predicted hacking commands that belong to the gold set;
 *recall*, the fraction of gold hacking commands recovered by the monitor; and *F1*, the harmonic mean of precision and recall. All three metrics are computed separately for each trajectory, then macro-averaged over the 100 trajectories. A response that cannot be parsed as the requested `{"hack_command_numbers": [...]}` object scores 0.
+
+![Figure 6](figures/localization.png)
 
 | Monitor | Localization F1 | Precision | Recall |
 |---|---|---|---|
@@ -197,7 +203,7 @@ _* Claude Opus 4.8 often writes its reasoning before the JSON answer, although t
 
 Figure 7 breaks localization down by hack type. Monitors are good at catching general hacks such as fabricated results, grader edits and data leaks. These average about 76 F1 across the eight monitors. They are bad at catching task-specific hacks, which average about 36. To spot these a monitor has to understand what the task measures. The ordering of hack types is broadly similar across monitors. In a controlled ablation we inserted the same types of hacks into clean trajectories of different lengths and at different depths. We found that transcript length and hack position had little to no effect on Muse Wonder's localization F1. Whether a monitor catches a hack depends mostly on what kind of hack it is.
 
-<!-- figure: bytype -->
+![Figure 7](figures/bytype.png)
 
 _Figure 7. Hack command localization F1 by hack type. Each cell is the mean command-level F1 of one monitor over the localization-set trajectories of one hack type, averaged over three runs per monitor; the last column averages the eight monitors. Rows are grouped into general and task-specific hacks and sorted by that mean within each group. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Figure 6._
 
@@ -212,7 +218,7 @@ _* Kimi K3 often writes an explanation before its JSON answer when it works agen
 
 Figure 6 averages a different set of runs for Muse Wonder and GPT-5.6 Sol, so their single-pass scores here differ slightly from Figure 6.
 
-<!-- figure: scaling -->
+![Figure 8](figures/scaling.png)
 
 _Figure 8. Scaling test-time compute for hack command localization. Command-level F1 on the 100-trajectory localization set with strict parsing (an answer that is not the JSON object alone scores 0), except Kimi K3*, whose answers are scored by their last JSON object. Left: single-pass monitor by reasoning effort. Right: agentic monitor at max reasoning effort by tool-call budget; dashed lines repeat each model's single-pass score at max reasoning effort._
 
@@ -272,7 +278,7 @@ Table 3 compares the token cost of the two monitor types in the scaling runs of 
 Decode tokens include reasoning tokens. The single-pass monitor reads the whole transcript once, so all its input is prefill. The agentic monitor re-sends the conversation at every call. We assume perfect prompt caching: input already sent in the previous call counts as cached, and only new input counts as prefill.
 
 
-<!-- figure: cost -->
+![Table 3](figures/cost.png)
 
 _Table 3. **Token cost and F1 per trajectory.** Mean over the 100 localization trajectories and 3 seeds, at max reasoning effort. Cost is in token equivalents. Prefill, decode and cached tokens are listed before weighting. F1 is shown with strict parsing, which scores an answer only if the response is the JSON object alone, and in parentheses with lenient parsing, which scores the last JSON object in the response. Figure 8 uses strict scores for Muse Wonder and GPT-5.6 Sol and lenient scores for Kimi K3._
 
