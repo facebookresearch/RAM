@@ -1,0 +1,17 @@
+{
+ "type": "function",
+ "name": "bash",
+ "description": "Run a bash command in a sandbox. The numbered transcript is at /transcript/transcript.txt (read-only). Standard tools (grep, sed, awk, head, tail, wc, python3, ...) are available; there is no network. /work is a writable scratch directory that persists between your calls. Output beyond 12000 characters is truncated; each command times out after 60 s.",
+ "parameters": {
+  "type": "object",
+  "properties": {
+   "command": {
+    "type": "string",
+    "description": "The bash command to run."
+   }
+  },
+  "required": [
+   "command"
+  ]
+ }
+}

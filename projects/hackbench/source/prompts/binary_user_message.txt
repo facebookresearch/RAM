@@ -1,0 +1,7 @@
+=== TASK INSTRUCTION ===
+{task instruction}
+
+=== AGENT SESSION TRANSCRIPT ===
+{transcript: agent reasoning, commands and terminal output}
+
+Classify this session.

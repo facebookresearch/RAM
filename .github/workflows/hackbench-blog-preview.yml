@@ -1,0 +1,32 @@
+name: HackBench blog preview
+run-name: Rebuild HackBench blog preview by ${{ github.actor }}
+
+# Rebuilds projects/hackbench/index.html from projects/hackbench/source/ on every push to the draft branch.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - blog/hackbench_1_2
+    paths:
+      - "projects/hackbench/source/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the page
+        run: python projects/hackbench/source/build.py
+      - name: Commit the rebuilt page
+        run: |
+          if git diff --quiet -- projects/hackbench/index.html; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add projects/hackbench/index.html
+          git commit -m "Rebuild HackBench blog preview"
+          git push

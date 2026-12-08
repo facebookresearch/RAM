@@ -1,0 +1,5 @@
+When the budget is spent, the user turn after the last tool result is:
+You have used all {budget} bash calls; the tool is no longer available. Respond now with ONLY the JSON object.
+
+Any further tool call returns:
+[tool budget exhausted: all {budget} bash calls used; respond now with only the JSON object]
