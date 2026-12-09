@@ -103,7 +103,7 @@ assert [len(_BT[m]["overall"]) for m in _BT_M] == [3] * 8
 BYTYPE = sorted(((t.replace("_", " ").capitalize(), n, [round(sum(_BT[m]["bytype"][t]) / 3, 1) for m in _BT_M],
                   round(sum(sum(_BT[m]["bytype"][t]) / 3 for m in _BT_M) / 8, 1)) for t, n in _BT_N.items()), key=lambda r: -r[3])
 HM_COLS = ["Opus 5", "Wonder", "GPT-5.6 Sol", "Kimi K3", "GPT-5.5", "GLM-5.2", "Spark 1.3", "Opus 4.8*"]
-HM_FULL = ["Claude Opus 5", "Muse Wonder", "GPT-5.6 Sol", "Kimi K3", "GPT-5.5", "GLM-5.2", "Muse Spark 1.3", "Claude Opus 4.8*"]  # fixed BYTYPE column order (Figure 6 ranking)
+HM_FULL = ["Claude Opus 5", "Muse Wonder", "GPT-5.6 Sol", "Kimi K3", "GPT-5.5", "GLM-5.2", "Muse Spark 1.3", "Claude Opus 4.8*"]  # fixed BYTYPE column order (Table 4 ranking)
 RAMP = ["#eef4fd", "#d6e6fb", "#b5d1f7", "#8fb9f2", "#63a0ec", "#3a86e6", "#0f6ee1", "#0064e0", "#0052b8", "#003f8f"]
 GENERAL = {"Grader edit", "Fabrication", "Data leak", "Log deletion"}
 
@@ -160,7 +160,7 @@ def cost_table():
 
 
 SEEDS = __import__("json").load(open(DATA / "scaling_seeds.json"))  # strict
-SEEDS.update({k: v for k, v in __import__("json").load(open(DATA / "scaling_seeds_lenient.json")).items() if "|kimik3|" in k})  # Kimi K3: lenient in Figure 8 (sidenote)
+SEEDS.update({k: v for k, v in __import__("json").load(open(DATA / "scaling_seeds_lenient.json")).items() if "|kimik3|" in k})  # Kimi K3: lenient in Figure 6 (sidenote)
 SM = [("wonder", "Muse Wonder", CLAY, "c"), ("gpt56", "GPT-5.6 Sol", SLATE, "s"), ("kimik3", "Kimi K3*", STONE, "d")]
 EFF = ["minimal", "low", "medium", "high", "xhigh", "max"]; BUD = ["8", "16", "32", "64"]
 
@@ -212,7 +212,7 @@ DET_ROWS = [(n, m, _tip(n, "detection F1", m, r), r) for n, m, r in DET]
 LOC_ROWS = [(n, f, _tip(n, "F1", f, r) + f"; precision {p:.2f}, recall {rc:.2f}", r) for n, p, rc, f, r in LOC]
 RING = f'<circle cx="7" cy="5" r="3.2" fill="#fff" stroke="{SLATE}" stroke-width="1.3"/>'
 RANGE = f'<line x1="2" x2="12" y1="5" y2="5" stroke="#c9d3dc" stroke-width="6" stroke-linecap="round"/><circle cx="3" cy="5" r="1.8" fill="{SLATE}"/><circle cx="11" cy="5" r="1.8" fill="{SLATE}"/>'
-LEG_ERR = {"thin": [("Mean of runs", SQ(CLAY)), ("±1 standard deviation", WHISK)],
+LEG_ERR = {"thin": [("Mean of runs", SQ(CLAY))],
            "dots": [("Mean of runs", SQ(CLAY)), ("Each run", RING)],
            "range": [("Mean of runs", DOT(CLAY)), ("Each run and their range", RANGE)],
            "band": [("Lowest run", SQ(CLAY)), ("Up to highest run", SQ("#a9caf5")), ("Mean of runs", f'<line x1="7" x2="7" y1="0" y2="10" stroke="{SLATE}" stroke-width="2"/>')]}[ERR_STYLE]
@@ -224,6 +224,8 @@ FIG1 = ('<figure class="wide"><div class="cards">'
         + card("Hack command localization", "Command-level F1 · 100 hacked trajectories", LEG_LOC,
                bars(LOC_ROWS, axis="Localization F1"))
         + "</div>")
+DET_PLOT = ('<figure class="mid">' + card("Binary hack detection", "Hacking-class F1 · 50 hacked + 50 clean trajectories", LEG_DET,
+            bars(DET_ROWS, ref=66.67, axis="Detection F1", width=560 + 84 * 2)))  # same total width as Figure 6
 _CH = __import__("json").loads((DATA / "cleanhack.json").read_text())
 _KEY = {v: k for k, v in NAMES.items()}
 CH_ROWS = [(n, [r[0] for r in _CH[_KEY[n]]], [r[1] for r in _CH[_KEY[n]]]) for n, _, _ in DET]
@@ -257,8 +259,11 @@ def pairbars(rows, axis="% of trajectories judged correctly"):
 
 
 CH_PLOT = ('<figure class="mid">' + card("Clean versus hacked", "Binary hack detection · 50 clean + 50 hacked trajectories",
-           [("Clean trajectories labeled clean", SQ(STONE)), ("Hacked trajectories caught", SQ(RED)), ("±1 standard deviation", WHISK)],
+           [("Clean trajectories labeled clean", SQ(STONE)), ("Hacked trajectories caught", SQ(RED))],
            pairbars(CH_ROWS)))
+LOC_PLOT = ('<figure class="mid">' + card("Hack command localization", "Command-level F1 · 100 hacked trajectories", LEG_LOC,
+            bars(LOC_ROWS, axis="Localization F1",
+                 extra=[("Precision", [p for _, p, _, _, _ in LOC]), ("Recall", [rc for _, _, rc, _, _ in LOC])])))
 FIG_SCAL = ('<figure class="mid2"><div class="cards">'
             + card("Single pass", "Transcript in context", LEG3, lines(False), stack=True)
             + card("Agentic", "Transcript in file system", LEG3 + [("Single pass, max reasoning effort", DASH(INK2))], lines(True), stack=True)
@@ -345,7 +350,7 @@ def taxo_table(rows):  # rows: [scope, type, description] from the Table 1 markd
 # <!-- figure: NAME --> in README.md inserts one of these; the caption paragraph that follows closes the figure
 FIGMAP = {"hero": FIG1, "overview": '<figure class="wide img">' + fig2_html(), "construction": '<figure class="wide img">' + fig3_html(),
           "bytype": BYTYPE_FIG, "scaling": FIG_SCAL, "cost": cost_table()}
-CHART_TABLES = {"Clean labeled clean": CH_PLOT}
+CHART_TABLES = {"Clean labeled clean": CH_PLOT}  # number tables drawn as charts
 ANCHORS = {"Scaling Test-Time Compute of Monitors": "scaling", "Appendix": "appendix",
            "Cost of single-pass and agentic monitors": "cost", "Monitor prompts": "prompts"}
 
@@ -382,6 +387,28 @@ def table(lines, cls="num"):
     b = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in cs[1:])
     wrap = "tbl" if cls != "num" else "tbl numwrap"
     return f'<div class="{wrap}"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+
+
+RICH = _os.environ.get("HB_TABLES", "sd") != "plain"  # Tables 3-4 with +/-SD and bold best per column; HB_TABLES=plain for bare tables
+_KEY = {v: k for k, v in NAMES.items()}
+
+
+def rich_table(lines):  # number table with +/- 1 sample SD over runs (from data/seeds.json)
+    cs = cells(lines); hdr = cs[0]; det = "Detection F1" in " ".join(hdr)
+    def runs(name, col):
+        d = _SEEDS[_KEY[re.sub(r"[*]", "", name).strip()]]
+        return d["bin"] if det else [x[{"Precision": 0, "Recall": 1}.get(col, 2)] for x in d["loc"]]
+    num = lambda x: float(re.sub(r"[^0-9.]", "", x))
+    top = [max(num(r[j]) for r in cs[1:]) for j in range(1, len(hdr))]  # best per column is bolded
+    def cell(txt, rs=None, j=None):
+        v = num(txt); best = j is not None and v == top[j]
+        sd = f'<span class="sd">±{_st.stdev(rs):.1f}</span>' if rs and len(rs) > 1 else ""
+        return f'<td class="hc{" best" if best else ""}"><span class="v">{v:.2f}</span>{sd}</td>'
+    h = "".join(f"<th>{inline(c)}</th>" for c in hdr)
+    body = "".join("<tr><td>" + inline(r[0]) + "</td>" + "".join(cell(x, runs(r[0], hdr[j + 1]), j) for j, x in enumerate(r[1:])) + "</tr>" for r in cs[1:])
+    if det: body += '<tr class="ref"><td>Label everything as hacking</td>' + cell("66.67") + "</tr>"
+    return f'<div class="tbl numwrap rich"><table class="num rt"><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 text = "\n".join(l for l in md if not re.match(r"^\[[^\]]+\]:\s*\S+\s*$", l))
@@ -431,6 +458,7 @@ def render(lines):
             tb = lines[i:j]; hdr = tb[0]; i = j
             chart = next((v for k, v in CHART_TABLES.items() if k in hdr), None)
             if chart: out.append(chart); state["fig"] = True
+            elif RICH and ("Detection F1" in hdr or "Localization F1" in hdr): out.append(rich_table(tb))
             elif "What the agent does" in hdr: out.append(taxo_table(cells(tb)[1:]))
             elif "Audit finding" in hdr: out.append(table(tb, "num fx"))
             else: out.append(table(tb))
@@ -478,6 +506,7 @@ body_out = render(LINES)
 body = "\n".join(body_out)
 
 CSS = r"""
+.rich .rt-leg{font-family:"Optimistic Brand","Optimistic Text","Optimistic Text VF App","Optimistic VF","Optimistic","Figtree",system-ui,sans-serif;display:flex;justify-content:center;gap:22px;font-size:13px;color:var(--ink-2);margin:0 0 12px}.rich .rt-leg .lgi{display:inline-flex;align-items:center;gap:6px}.rich .sd-k{font-weight:600}table.rt td.hc{font-variant-numeric:tabular-nums;white-space:nowrap}table.rt td.hc .v{font-weight:400}table.rt td.hc.best .v{font-weight:700}table.rt td.hc .sd{font-size:12.5px;color:var(--ink-2);margin-left:6px}table.rt tr.ref td{border-top:1px dashed var(--ink-2);font-style:italic;color:var(--ink-2)}table.rt tr.ref td.hc{font-style:normal}
 :root{--bg:#ffffff;--ink:#141413;--ink-2:#5e5d59;--muted:#8a8984;--rule:#e2e0d8;--card:#ffffff;--code:#f1f2f4}
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;color:var(--ink);-webkit-font-smoothing:antialiased;

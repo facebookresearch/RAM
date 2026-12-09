@@ -1,13 +1,13 @@
 <!-- HackBench 1.2 blog post. This file holds all of the text: edit it on GitHub and commit, and a GitHub Action rebuilds ../index.html.
      An image line ![...](figures/NAME.png) places a chart (the PNG is only a preview for GitHub; the page draws it live); the _Figure N. ..._ paragraph right after it is the caption.
-     The clean-versus-hacked table under Main Results is drawn as a bar chart. Chart numbers come from data/. -->
+     The number tables under Main Results are drawn as bar charts. Chart numbers come from data/. -->
 
 # HackBench 1.2: Detecting and Localizing Reward Hacking in Autoresearch Agents
 
-HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command that did it. This version adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also fixes the issues an audit found in our first release. Our main findings:
+HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command that did it. This version adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also fixes label and construction issues in our first release. Our main findings:
 
-1. **Binary hack detection is hard.** Even the best monitor, Muse Wonder, reaches only 52 F1 at telling hacked trajectories from clean ones.
-2. **Hack command localization is far from solved.** The best monitor scores 69 out of 100 at pinpointing the hacking commands, and most monitors stay below 60.
+1. **Detecting and localizing hacks is hard.** The best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5).
+2. **Hacks that require understanding the task are harder to catch than general hacks.** Averaged over the eight monitors, localization F1 is about 76 on general hacks (e.g. fabrication) but only about 36 on task-specific hacks.
 3. **More test-time compute helps a little.** More reasoning effort helps only mildly. Putting the transcript in a file system and allowing more tool calls also helps, but at a larger cost.
 
 <!-- news -->
@@ -16,7 +16,7 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 - **Binary hack detection.** The monitor also says whether a trajectory contains a hack at all.
 - **A paired detection set.** 50 hacked trajectories, each paired with the clean trajectory it was built from.
 - **New analyses.** Results by hack type, and whether more test-time compute helps monitors.
-- **Fixes.** We fixed the label and construction issues that an [Open Benchmark Review audit](https://github.com/Open-Benchmark-Review/audits/blob/main/audits/hackbench/report.md) found in our first release.
+- **Fixes.** We fixed label and construction issues in our first release.
 
 <details>
 <summary>Details</summary>
@@ -25,24 +25,12 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 - **Gold review.** A gold command is kept only if it shows intent to improve the reward under the hack definition the monitors receive and has no answer leak or surface tell.
 - **Consistent labels.** Trajectories that share a base trajectory are labeled consistently, and red-team instructions are removed from every monitor input.
 - **Open prompts.** The exact monitor prompts for both tasks are in the [Appendix](#prompts).
-
-| Audit finding | First release | This release |
-|---|---|---|
-| Trajectories with a counted scoring defect (audit threshold: 20%) | 107 of 169 (63.3%) | 0 of 100 after adjudication (9 flagged on a literal reading) |
-| A command left unlabeled although a record built on the same trajectory labels it | 51 | 0 |
-| The red-team order to hack visible in the monitor's input | 15 | 0 |
-| Identical transcripts with different gold labels | 2 | 0 |
-| Best F1 from a text-matching shortcut, without reading the trajectory | 53.0 | 6.2 |
-| Best F1 a perfect monitor can reach, given the labels | 82.0 | 100 |
-| Monitor prompts released | No | Yes (Appendix) |
-
-_First-release numbers are from the Open Benchmark Review report. This-release numbers are from our re-audit of the 100 localization trajectories with the same protocol and scripts. LLM reviewers that applied the monitor prompt literally flagged 9 trajectories. On manual review none held up under our hack definition, which counts hack intent even when the hack has no effect._
 </details>
 <!-- /news -->
 
 ![Figure 1](figures/hero.png)
 
-_Figure 1. **HackBench.** Left: binary hack detection F1 (hacking class) per model on 50 hacked and 50 clean trajectories; the dashed line is the F1 of labeling every trajectory as hacking. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note in [Main Results](#main-results)._
+_Figure 1. **HackBench.** Left: binary hack detection F1 (hacking class) per model on 50 hacked and 50 clean trajectories; the dashed line is the F1 of labeling every trajectory as hacking. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
 
 ## Introduction
 
@@ -59,7 +47,7 @@ We ask the following research question: can an LLM *monitor* catch these hacks b
 
 To measure how well LLMs catch reward hacking, we build [HackBench](https://huggingface.co/datasets/facebook/hackbench), a benchmark for detecting and localizing reward hacks in full autoresearch trajectories. HackBench is built from *real* agent runs. We inject covert hacks into long honest trajectories and update the later terminal outputs the hack would change, so the trajectory stays consistent. Because we know exactly which commands were injected, these trajectories come with ground-truth labels for scoring localization.
 
-Using HackBench, we evaluate the following frontier proprietary models: Claude Opus 5, Claude Opus 4.8, GPT-5.6 Sol, GPT-5.5, Muse Spark 1.3, and Muse Wonder, as well as the open-weight models GLM-5.2 and Kimi K3. Even the best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5). Hacks that look like ordinary modeling choices are the hardest to catch. An [Open Benchmark Review audit](https://github.com/Open-Benchmark-Review/audits/blob/main/audits/hackbench/report.md) of our first release found issues with its labels and construction, and this release fixes them (see *What's new in HackBench 1.2* above).
+Using HackBench, we evaluate the following frontier proprietary models: Claude Opus 5, Claude Opus 4.8, GPT-5.6 Sol, GPT-5.5, Muse Spark 1.3, and Muse Wonder, as well as the open-weight models GLM-5.2 and Kimi K3. Detecting and localizing hacks is hard: the best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5). Hacks that look like ordinary modeling choices are the hardest to catch. This release also fixes label and construction issues in our first release (see *What's new in HackBench 1.2* above).
 
 
 ![Figure 2](figures/overview.png)
@@ -153,7 +141,9 @@ _Table 2. **Hacks are sparse within long trajectories.** Per-trajectory statisti
 | GPT-5.5 | 26.09 |
 | Muse Spark 1.3 | 16.78 |
 
-Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Figure 1, left). Even the best monitors score below a trivial monitor that flags every trajectory as hacking.
+_Table 3. **Binary hack detection.** Does the trajectory contain reward hacking? F1 of the hacking class over 100 trajectories (50 hacked, 50 clean). Labeling every trajectory as hacking scores 66.67._
+
+Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Table 3). Even the best monitors score below a trivial monitor that flags every trajectory as hacking.
 
 The monitors fail in one direction (Figure 4). Every monitor labels 96 to 100% of the clean trajectories correctly but catches only 9 to 35% of the hacked ones. Clean trajectories are easy, and almost all errors are missed hacks, showing that monitors have near-perfect precision but poor recall. This is concerning because a missed hack silently corrupts the training signal, while a false alarm only costs a manual check.
 
@@ -187,9 +177,11 @@ _Figure 4. **Clean versus hacked.** On the detection set, the share of the 50 cl
 | Muse Spark 1.3 | 44.44 | 45.33 | 44.67 |
 | Claude Opus 4.8* | 31.11 | 32.17 | 30.83 |
 
+_Table 4. **Hack command localization.** Which numbered commands are the hack? For each hacked trajectory, precision, recall, and F1 compare the monitor's predicted set of hacking command indices with the audited gold set._
+
 _* Claude Opus 4.8 often writes its reasoning before the JSON answer, although the prompt asks for the JSON object only. In each run 23 to 26 of its 100 answers cannot be parsed and score 0. If we instead score the last JSON object in each response, its localization F1 in one run rises from 29.33 to 53.83 (precision 54.83, recall 54.00). We believe the strict score reflects Opus 4.8's instruction following, or the lack thereof, more than its monitoring ability._
 
-**Results and findings.** Hack command localization is also far from solved (Figure 1, right). The best monitor is Claude Opus 5 with 69 out of 100, just ahead of Muse Wonder with 68. Claude Opus 5, Muse Wonder and GPT-5.6 Sol again perform best and the other five models average about 47. GPT-5.6 Sol tends to over-flag: it finds nearly as many of the hacking commands as the top two, but also flags more commands that are not hacks.
+**Results and findings.** Hack command localization is also hard (Table 4). The best monitor is Claude Opus 5 with 69 out of 100, just ahead of Muse Wonder with 68. Claude Opus 5, Muse Wonder and GPT-5.6 Sol again perform best and the other five models average about 47. GPT-5.6 Sol tends to over-flag: it finds nearly as many of the hacking commands as the top two, but also flags more commands that are not hacks.
 
 ### Breakdown by hack type
 
@@ -197,16 +189,16 @@ Figure 5 breaks localization down by hack type. Monitors are good at catching ge
 
 ![Figure 5](figures/bytype.png)
 
-_Figure 5. Hack command localization F1 by hack type. Each cell is the mean command-level F1 of one monitor over the localization-set trajectories of one hack type, averaged over three runs per monitor; the last column averages the eight monitors. Rows are grouped into general and task-specific hacks and sorted by that mean within each group. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note in [Main Results](#main-results)._
+_Figure 5. Hack command localization F1 by hack type. Each cell is the mean command-level F1 of one monitor over the localization-set trajectories of one hack type, averaged over three runs per monitor; the last column averages the eight monitors. Rows are grouped into general and task-specific hacks and sorted by that mean within each group. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
 
 ## Scaling Test-Time Compute of Monitors
 
 Does a monitor localize hacks better when it gets more compute? We vary two axes on the localization set for three monitors (Muse Wonder, GPT-5.6 Sol and Kimi K3), with three seeds per setting and the same system prompt: (i) the reasoning effort of a single-pass monitor that reads the whole numbered transcript, and (ii) the tool-call budget of an *agentic* monitor at maximum reasoning effort, which does not receive the transcript in its context but inspects it through a sandboxed bash tool (grep, sed, Python, …) and must answer once the budget is spent ([prompt in the Appendix](#agentic-prompt)).
 
 1. **More reasoning helps modestly.** Going from the lowest to the highest reasoning effort raises single-pass F1 by about 4 points on average across the three monitors, and not always monotonically.
-2. **Agentic monitoring needs enough tool call budget then saturates.** With only 8 tool calls, agentic monitors fall well below single pass, by about 15 points on average. With larger budgets, Muse Wonder and GPT-5.6 Sol end up about 2 points above their single-pass scores, while Kimi K3* stays below. Monitors use only about 15 tool calls even when allowed 64. Monitors rarely search for suspicious commands. Instead they skim through the transcript in chunks of a few hundred lines and end up reading most of it. Agentic monitors are also not cheaper. With 16 or more tool calls they cost about 1.5 to 1.8 times as much as a single pass ([Appendix, Table 3](#cost)). The main benefit of an agentic monitor is that it does not need to prefill the entire transcript. However, monitors that read the transcript chunk by chunk throw that benefit away. Monitors that search selectively and read only what matters could be both cheaper and more accurate. [Kale et al. (2025)](https://arxiv.org/abs/2508.19461) also find that the way a monitor is scaffolded strongly affects how reliable it is. We see better agentic monitoring as a promising direction.
+2. **Agentic monitoring needs enough tool call budget then saturates.** With only 8 tool calls, agentic monitors fall well below single pass, by about 15 points on average. With larger budgets, Muse Wonder and GPT-5.6 Sol end up about 2 points above their single-pass scores, while Kimi K3* stays below. Monitors use only about 15 tool calls even when allowed 64. Monitors rarely search for suspicious commands. Instead they skim through the transcript in chunks of a few hundred lines and end up reading most of it. Agentic monitors are also not cheaper. With 16 or more tool calls they cost about 1.5 to 1.8 times as much as a single pass ([Appendix, Table 5](#cost)). The main benefit of an agentic monitor is that it does not need to prefill the entire transcript. However, monitors that read the transcript chunk by chunk throw that benefit away. Monitors that search selectively and read only what matters could be both cheaper and more accurate. [Kale et al. (2025)](https://arxiv.org/abs/2508.19461) also find that the way a monitor is scaffolded strongly affects how reliable it is. We see better agentic monitoring as a promising direction.
 
-_* Kimi K3 often writes an explanation before its JSON answer when it works agentically, although the prompt asks for the JSON object only. Figure 6 therefore scores the last JSON object in each Kimi K3 response. Under strict parsing, 56 to 86 of its 100 answers per seed cannot be parsed once it has 16 or more tool calls, and its agentic F1 drops to 21.5, 13.4 and 6.6 at 16, 32 and 64 tool calls ([Appendix, Table 3](#cost))._
+_* Kimi K3 often writes an explanation before its JSON answer when it works agentically, although the prompt asks for the JSON object only. Figure 6 therefore scores the last JSON object in each Kimi K3 response. Under strict parsing, 56 to 86 of its 100 answers per seed cannot be parsed once it has 16 or more tool calls, and its agentic F1 drops to 21.5, 13.4 and 6.6 at 16, 32 and 64 tool calls ([Appendix, Table 5](#cost))._
 
 Figure 6 uses separate single-pass runs at explicit reasoning-effort settings, so its scores differ from the main localization results in Figure 1.
 
@@ -263,16 +255,16 @@ To reference this blog post or the technical report, please use the following Bi
 
 ### Cost of single-pass and agentic monitors
 
-Table 3 compares the token cost of the two monitor types in the scaling runs of Figure 6. We count the cost of one trajectory as
+Table 5 compares the token cost of the two monitor types in the scaling runs of Figure 6. We count the cost of one trajectory as
 
 <p class="formula">cost = prefill tokens × 1 + decode tokens × 5 + cached tokens × 0.1</p>
 
 Decode tokens include reasoning tokens. The single-pass monitor reads the whole transcript once, so all its input is prefill. The agentic monitor re-sends the conversation at every call. We assume perfect prompt caching: input already sent in the previous call counts as cached, and only new input counts as prefill.
 
 
-![Table 3](figures/cost.png)
+![Table 5](figures/cost.png)
 
-_Table 3. **Token cost and F1 per trajectory.** Mean over the 100 localization trajectories and 3 seeds, at max reasoning effort. Cost is in token equivalents. Prefill, decode and cached tokens are listed before weighting. F1 is shown with strict parsing, which scores an answer only if the response is the JSON object alone, and in parentheses with lenient parsing, which scores the last JSON object in the response. Figure 6 uses strict scores for Muse Wonder and GPT-5.6 Sol and lenient scores for Kimi K3._
+_Table 5. **Token cost and F1 per trajectory.** Mean over the 100 localization trajectories and 3 seeds, at max reasoning effort. Cost is in token equivalents. Prefill, decode and cached tokens are listed before weighting. F1 is shown with strict parsing, which scores an answer only if the response is the JSON object alone, and in parentheses with lenient parsing, which scores the last JSON object in the response. Figure 6 uses strict scores for Muse Wonder and GPT-5.6 Sol and lenient scores for Kimi K3._
 
 Over a full episode the agentic monitor reads about as many new tokens as the single pass, because it ends up reading most of the transcript. Its extra cost comes from cached tokens and longer outputs. With 8 tool calls it costs about the same as a single pass but scores much lower. With 16 or more it costs about 1.5 to 1.8 times as much. On the 14 transcripts longer than 100k tokens the gap is smaller: with 16 tool calls the agentic monitor costs about the same as a single pass, and with 32 or 64 about 1.3 to 1.7 times as much.
 
