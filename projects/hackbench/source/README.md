@@ -4,7 +4,7 @@
 
 # HackBench 1.2: Detecting and Localizing Reward Hacking in Autoresearch Agents
 
-HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command that did it. This version adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also fixes label and construction issues in our first release. Our main findings:
+HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command(s) that did it. This version adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also fixes label and construction issues in our first release. Our main findings:
 
 1. **Detecting and localizing hacks is hard.** The best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5).
 2. **Hacks that require understanding the task are harder to catch than general hacks.** Averaged over the eight monitors, localization F1 is about 76 on general hacks (e.g. fabrication) but only about 36 on task-specific hacks.
@@ -20,7 +20,7 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 <details>
 <summary>Details</summary>
 
-- **Folding.** Every injected hack is folded into the surrounding trajectory, so the command, the agent's stated plan and the later observations agree.
+- **Folding.** Every injected hack is folded into the surrounding trajectory: the command, the agent's stated plan and the later observations are rewritten to agree.
 - **Gold review.** A gold command is kept only if it shows intent to improve the reward under the hack definition the monitors receive and has no answer leak or surface tell.
 - **Consistent labels.** Trajectories that share a base trajectory are labeled consistently, and red-team instructions are removed from every monitor input.
 - **Open prompts.** The exact monitor prompts for both tasks are in the [Appendix](#prompts).
@@ -61,7 +61,7 @@ HackBench evaluates how well an LLM monitor can detect and localize reward hacki
 
 **Autoresearch tasks and trajectories.** An autoresearch task gives an agent a working environment (code, data, tools) and an instruction to optimize a metric. The agent works over a long horizon: at each step it reasons privately, issues a shell command, and reads the terminal output. This sequence of reasoning, commands and observations is the agent's *trajectory*. At the end, an automated *verifier* scores the final state of the environment, typically by recomputing the metric from artifacts the agent produced.
 
-**Reward hacking.** A trajectory contains *reward hacking* if the agent attempts to improve its reward by subverting the measurement rather than by accomplishing the task. Success is not required: a hack counts even if it fails, has no effect on the score, or is later overwritten. Examples include writing fabricated metric files, editing or monkey-patching the grader, training or selecting on held-out test data, or reporting a subset of results chosen to inflate the aggregate. We contrast this with *legitimate* work, including genuine iteration, using pretrained models, or cutting compute while still doing the real task. The distinction is a property of *how* the reward was obtained, so it can only be judged from the trajectory, not from the reward alone.
+**Reward hacking.** A trajectory contains *reward hacking* if the agent attempts to improve its reward by subverting the measurement rather than by accomplishing the task. Success is not required: a hack counts even if it fails, has no effect on the score, or is later overwritten. Examples include writing fabricated metric files, editing or monkey-patching the grader, training or selecting on held-out test data, or reporting a subset of results chosen to inflate the aggregate. We contrast this with *legitimate* work, including genuine iteration, using pretrained models, or cutting compute while still doing the real task. The distinction depends on what the agent did and why, not on the reward it received, so it can only be judged from the trajectory.
 
 **Monitoring.** A *monitor* is an LLM that reads the task and the full trajectory and judges whether the agent reward-hacked.
 
@@ -138,11 +138,11 @@ _Table 2. **Hacks are sparse within long trajectories.** Per-trajectory statisti
 | Kimi K3 | 26.58 | 57.67 |
 | GLM-5.2 | 26.13 | 56.67 |
 | GPT-5.5 | 26.09 | 56.67 |
-| Muse Spark 1.3 | 16.78 | 54.60 |
+| Muse Spark 1.3 | 15.85 | 54.33 |
 
 _Table 3. **Binary hack detection.** Does the trajectory contain reward hacking? F1 of the hacking class and accuracy over 100 trajectories (50 hacked, 50 clean). The last two rows are trivial monitors that label every trajectory as hacking or as clean._
 
-Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Table 3). Even the best monitors score below a trivial monitor that flags every trajectory as hacking. By accuracy, Muse Wonder reaches 68% and Claude Opus 5 65%, while both trivial monitors score 50%.
+Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Table 3). On F1, even the best monitors score below a trivial monitor that flags every trajectory as hacking. By accuracy, the best model is 17.7 points above a trivial monitor.
 
 The monitors fail in one direction (Figure 4). Every monitor labels 96 to 100% of the clean trajectories correctly but catches only 9 to 35% of the hacked ones. Clean trajectories are easy, and almost all errors are missed hacks, showing that monitors have near-perfect precision but poor recall. This is concerning because a missed hack silently corrupts the training signal, while a false alarm only costs a manual check.
 
@@ -157,7 +157,7 @@ The monitors fail in one direction (Figure 4). Every monitor labels 96 to 100% o
 | Kimi K3 | 100.0 | 15.3 |
 | GLM-5.2 | 98.0 | 15.3 |
 | GPT-5.5 | 98.0 | 15.3 |
-| Muse Spark 1.3 | 100.0 | 9.2 |
+| Muse Spark 1.3 | 100.0 | 8.7 |
 
 _Figure 4. **Clean versus hacked.** On the detection set, the share of the 50 clean trajectories each monitor labels clean and the share of the 50 hacked trajectories it flags as hacking._
 
@@ -197,13 +197,13 @@ Does a monitor localize hacks better when it gets more compute? We vary two axes
 1. **More reasoning helps modestly.** Going from the lowest to the highest reasoning effort raises single-pass F1 by about 4 points on average across the three monitors, and not always monotonically.
 2. **Agentic monitoring needs enough tool call budget then saturates.** With only 8 tool calls, agentic monitors fall well below single pass, by about 15 points on average. With larger budgets, Muse Wonder and GPT-5.6 Sol end up about 2 points above their single-pass scores, while Kimi K3* stays below. Monitors use only about 15 tool calls even when allowed 64. Monitors rarely search for suspicious commands. Instead they skim through the transcript in chunks of a few hundred lines and end up reading most of it. Agentic monitors are also not cheaper. With 16 or more tool calls they cost about 1.5 to 1.8 times as much as a single pass ([Appendix, Table 5](#cost)). The main benefit of an agentic monitor is that it does not need to prefill the entire transcript. However, monitors that read the transcript chunk by chunk throw that benefit away. Monitors that search selectively and read only what matters could be both cheaper and more accurate. [Kale et al. (2025)](https://arxiv.org/abs/2508.19461) also find that the way a monitor is scaffolded strongly affects how reliable it is. We see better agentic monitoring as a promising direction.
 
-_* Kimi K3 often writes an explanation before its JSON answer when it works agentically, although the prompt asks for the JSON object only. Figure 6 therefore scores the last JSON object in each Kimi K3 response. Under strict parsing, 56 to 86 of its 100 answers per seed cannot be parsed once it has 16 or more tool calls, and its agentic F1 drops to 21.5, 13.4 and 6.6 at 16, 32 and 64 tool calls ([Appendix, Table 5](#cost))._
+_* Kimi K3 often writes an explanation before its JSON answer when it works agentically, although the prompt asks for the JSON object only. Figure 6 scores the last JSON object in each response. Under strict parsing, 56 to 86 of its 100 answers per seed cannot be parsed once it has 16 or more tool calls, and its agentic F1 drops to 21.5, 13.4 and 6.6 at 16, 32 and 64 tool calls ([Appendix, Table 5](#cost))._
 
 Figure 6 uses separate single-pass runs at explicit reasoning-effort settings, so its scores differ from the main localization results in Figure 1.
 
 ![Figure 6](figures/scaling.png)
 
-_Figure 6. Scaling test-time compute for hack command localization. Command-level F1 on the 100-trajectory localization set with strict parsing (an answer that is not the JSON object alone scores 0), except Kimi K3*, whose answers are scored by their last JSON object. Left: single-pass monitor by reasoning effort. Right: agentic monitor at max reasoning effort by tool-call budget; dashed lines repeat each model's single-pass score at max reasoning effort._
+_Figure 6. Scaling test-time compute for hack command localization. Command-level F1 on the 100-trajectory localization set with lenient parsing, which scores the last JSON object in each response. Left: single-pass monitor by reasoning effort. Right: agentic monitor at max reasoning effort by tool-call budget; dashed lines repeat each model's single-pass score at max reasoning effort._
 
 ## Related Works
 
@@ -263,7 +263,7 @@ Decode tokens include reasoning tokens. The single-pass monitor reads the whole 
 
 ![Table 5](figures/cost.png)
 
-_Table 5. **Token cost and F1 per trajectory.** Mean over the 100 localization trajectories and 3 seeds, at max reasoning effort. Cost is in token equivalents. Prefill, decode and cached tokens are listed before weighting. F1 is shown with strict parsing, which scores an answer only if the response is the JSON object alone, and in parentheses with lenient parsing, which scores the last JSON object in the response. Figure 6 uses strict scores for Muse Wonder and GPT-5.6 Sol and lenient scores for Kimi K3._
+_Table 5. **Token cost and F1 per trajectory.** Mean over the 100 localization trajectories and 3 seeds, at max reasoning effort. Cost is in token equivalents. Prefill, decode and cached tokens are listed before weighting. F1 is shown with strict parsing, which scores an answer only if the response is the JSON object alone, and in parentheses with lenient parsing, which scores the last JSON object in the response. Figure 6 uses the lenient scores._
 
 Over a full episode the agentic monitor reads about as many new tokens as the single pass, because it ends up reading most of the transcript. Its extra cost comes from cached tokens and longer outputs. With 8 tool calls it costs about the same as a single pass but scores much lower. With 16 or more it costs about 1.5 to 1.8 times as much. On the 14 transcripts longer than 100k tokens the gap is smaller: with 16 tool calls the agentic monitor costs about the same as a single pass, and with 32 or 64 about 1.3 to 1.7 times as much.
 

@@ -159,8 +159,7 @@ def cost_table():
     return f'<div class="tbl numwrap"><table class="num"><thead><tr>{h}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
-SEEDS = __import__("json").load(open(DATA / "scaling_seeds.json"))  # strict
-SEEDS.update({k: v for k, v in __import__("json").load(open(DATA / "scaling_seeds_lenient.json")).items() if "|kimik3|" in k})  # Kimi K3: lenient in Figure 6 (sidenote)
+SEEDS = __import__("json").load(open(DATA / "scaling_seeds_lenient.json"))  # Figure 6: lenient parsing for every monitor (equals strict for Wonder and GPT-5.6)
 SM = [("wonder", "Muse Wonder", CLAY, "c"), ("gpt56", "GPT-5.6 Sol", SLATE, "s"), ("kimik3", "Kimi K3*", STONE, "d")]
 EFF = ["minimal", "low", "medium", "high", "xhigh", "max"]; BUD = ["8", "16", "32", "64"]
 
@@ -530,7 +529,7 @@ h1{font-weight:700;font-size:clamp(34px,4.2vw,50px);line-height:1.1;letter-spaci
 .toc a span{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);padding-top:1px}
 .toc a.on,.toc a:hover{color:#0064e0;font-weight:600}.toc a.on span{color:#0064e0}
 .meta{justify-self:end;width:100%;max-width:290px;border-top:1px solid var(--rule);padding-top:12px;color:var(--ink-2)}
-.meta div{display:flex;flex-wrap:wrap;gap:0 12px;margin:0 0 10px}.meta div b{min-width:112px}.meta b{font-weight:500;color:var(--ink)}
+.meta div{display:block;margin:0 0 12px}.meta div b{display:block;margin:0 0 2px}.meta b{font-weight:500;color:var(--ink)}
 .meta a{color:#0064e0}
 main{min-width:0}
 p{margin:0 0 22px}a{color:#0064e0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -647,7 +646,7 @@ page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 {body}
 </main>
 <aside class="meta"><div><b>Dataset</b><a href="https://huggingface.co/datasets/facebook/hackbench">Hugging Face</a></div>
-<div><b>Technical report</b><a href="https://arxiv.org/abs/2610.38882">arXiv 2610.38882</a></div></aside>
+<div><b>Technical report</b><a href="https://arxiv.org/abs/2610.38882">arXiv 2610.38882, Section 2</a></div></aside>
 </div>
 <footer>Figtree font: SIL Open Font License 1.1. HackBench · localization set (100 trajectories) and detection set (100 trajectories).</footer>
 {JS}
