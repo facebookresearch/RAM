@@ -4,11 +4,11 @@
 
 # HackBench 1.2: Detecting and Localizing Reward Hacking in Autoresearch Agents
 
-HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command(s) that did it. This version adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also fixes label and construction issues in our first release. Our main findings:
+HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command(s) that did it. HackBench 1.2 adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also improves the labels and construction of our first release. Our main findings are:
 
 1. **Detecting and localizing hacks is hard.** The best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5).
-2. **Hacks that require understanding the task are harder to catch than general hacks.** Averaged over the eight monitors, localization F1 is about 76 on general hacks (e.g. fabrication) but only about 36 on task-specific hacks.
-3. **More test-time compute helps a little.** More reasoning effort helps only mildly. Putting the transcript in a file system and allowing more tool calls also helps, but at a larger cost.
+2. **Hacks that require understanding the task are harder to catch than general hacks.** Averaged over the eight monitors, localization F1 is about 76 on general hacks (e.g. writing invented numbers to a results file) but only about 36 on task-specific hacks (e.g. handicapping the baseline in a comparison).
+3. **More test-time compute doesn't solve the problem.** More reasoning effort helps only mildly. Putting the transcript in a file system and allowing more tool calls also helps, but at a larger cost.
 
 <!-- news -->
 **What's new in HackBench 1.2**

@@ -15,4 +15,11 @@ with sync_playwright() as p:
     for name, sel, k in SHOTS:
         el = pg.query_selector_all(sel)[k]; el.scroll_into_view_if_needed(); pg.wait_for_timeout(100)
         el.screenshot(path=str(HERE / "figures" / f"{name}.png")); print(name, el.bounding_box()["width"])
+    # number tables (Tables 1-4) as drawn on the page, for the markdown version of the post
+    for el in pg.query_selector_all("div.tbl"):
+        cap = el.evaluate("e => { let n = e.nextElementSibling; while (n && !n.classList.contains('caption')) n = n.nextElementSibling; return n ? n.textContent : ''; }")
+        num = cap.split(".")[0].replace("Table", "").strip()
+        if not num.isdigit() or num == "5": continue  # Table 5 is the cost shot above
+        el.scroll_into_view_if_needed(); pg.wait_for_timeout(100)
+        el.screenshot(path=str(HERE / "figures" / f"table{num}.png")); print(f"table{num}", el.bounding_box()["width"])
     b.close()
