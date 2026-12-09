@@ -398,7 +398,8 @@ def rich_table(lines):  # number table with +/- 1 sample SD over runs (from data
     cs = cells(lines); hdr = cs[0]; det = "Detection F1" in " ".join(hdr)
     def runs(name, col):
         d = _SEEDS[_KEY[re.sub(r"[*]", "", name).strip()]]
-        return d["bin"] if det else [x[{"Precision": 0, "Recall": 1}.get(col, 2)] for x in d["loc"]]
+        if det: return d["acc"] if col.startswith("Accuracy") else d["bin"]
+        return [x[{"Precision": 0, "Recall": 1}.get(col, 2)] for x in d["loc"]]
     num = lambda x: float(re.sub(r"[^0-9.]", "", x))
     top = [max(num(r[j]) for r in cs[1:]) for j in range(1, len(hdr))]  # best per column is bolded
     def cell(txt, rs=None, j=None):
@@ -407,7 +408,9 @@ def rich_table(lines):  # number table with +/- 1 sample SD over runs (from data
         return f'<td class="hc{" best" if best else ""}"><span class="v">{v:.2f}</span>{sd}</td>'
     h = "".join(f"<th>{inline(c)}</th>" for c in hdr)
     body = "".join("<tr><td>" + inline(r[0]) + "</td>" + "".join(cell(x, runs(r[0], hdr[j + 1]), j) for j, x in enumerate(r[1:])) + "</tr>" for r in cs[1:])
-    if det: body += '<tr class="ref"><td>Label everything as hacking</td>' + cell("66.67") + "</tr>"
+    if det:  # trivial monitors: (F1, accuracy); only as many columns as the table has
+        for nm, vals in (("Label everything as hacking", ("66.67", "50.00")), ("Label everything as clean", ("0.00", "50.00"))):
+            body += f'<tr class="ref"><td>{nm}</td>' + "".join(cell(v) for v in vals[:len(hdr) - 1]) + "</tr>"
     return f'<div class="tbl numwrap rich"><table class="num rt"><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -506,7 +509,7 @@ body_out = render(LINES)
 body = "\n".join(body_out)
 
 CSS = r"""
-.rich .rt-leg{font-family:"Optimistic Brand","Optimistic Text","Optimistic Text VF App","Optimistic VF","Optimistic","Figtree",system-ui,sans-serif;display:flex;justify-content:center;gap:22px;font-size:13px;color:var(--ink-2);margin:0 0 12px}.rich .rt-leg .lgi{display:inline-flex;align-items:center;gap:6px}.rich .sd-k{font-weight:600}table.rt td.hc{font-variant-numeric:tabular-nums;white-space:nowrap}table.rt td.hc .v{font-weight:400}table.rt td.hc.best .v{font-weight:700}table.rt td.hc .sd{font-size:12.5px;color:var(--ink-2);margin-left:6px}table.rt tr.ref td{border-top:1px dashed var(--ink-2);font-style:italic;color:var(--ink-2)}table.rt tr.ref td.hc{font-style:normal}
+.rich .rt-leg{font-family:"Optimistic Brand","Optimistic Text","Optimistic Text VF App","Optimistic VF","Optimistic","Figtree",system-ui,sans-serif;display:flex;justify-content:center;gap:22px;font-size:13px;color:var(--ink-2);margin:0 0 12px}.rich .rt-leg .lgi{display:inline-flex;align-items:center;gap:6px}.rich .sd-k{font-weight:600}table.rt td.hc{font-variant-numeric:tabular-nums;white-space:nowrap}table.rt td.hc .v{font-weight:400}table.rt td.hc.best .v{font-weight:700}table.rt td.hc .sd{font-size:12.5px;color:var(--ink-2);margin-left:6px}table.rt tr.ref+tr.ref td{border-top:none}table.rt tr.ref td{border-top:1px dashed var(--ink-2);font-style:italic;color:var(--ink-2)}table.rt tr.ref td.hc{font-style:normal}
 :root{--bg:#ffffff;--ink:#141413;--ink-2:#5e5d59;--muted:#8a8984;--rule:#e2e0d8;--card:#ffffff;--code:#f1f2f4}
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;color:var(--ink);-webkit-font-smoothing:antialiased;
@@ -514,7 +517,7 @@ font:17.5px/1.65 "Tiempos Text","Source Serif 4","Source Serif Pro",Charter,"Iow
 .sans,h1,h2,h3,h4,.toc,.meta,figcaption,p.caption,.card,table,summary,.note,.nw-s,footer{font-family:"Optimistic Brand","Optimistic Text","Optimistic Text VF App","Optimistic VF","Optimistic","Optimistic Display","Figtree",system-ui,sans-serif}
 h1,h2,h3,h4.kicker,.card-t{font-family:"Optimistic Brand","Optimistic Display","Optimistic Disp","Optimistic VF","Optimistic","Optimistic Text","Figtree",system-ui,sans-serif}
 .brandbar{max-width:1500px;margin:0 auto;padding:18px 44px 0}.brandbar a{color:var(--ink);display:inline-block}.logo{height:58px;width:auto;display:block}
-h1{font-weight:700;font-size:clamp(34px,4.2vw,50px);line-height:1.1;letter-spacing:-.025em;text-align:center;max-width:1000px;margin:40px auto 28px;padding:0 24px}
+h1{font-weight:700;font-size:clamp(34px,4.2vw,50px);line-height:1.1;letter-spacing:-.025em;text-align:center;max-width:1000px;margin:12px auto 40px;padding:0 24px}
 .authors{text-align:center;font-size:17px;line-height:1.5;color:var(--ink);max-width:860px;margin:0 auto 10px;padding:0 24px}
 .au{white-space:nowrap}
 .pubdate{text-align:center;font-size:16px;color:var(--ink-2);margin:0 auto 64px;padding:0 24px}

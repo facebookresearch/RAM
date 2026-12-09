@@ -13,9 +13,8 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 <!-- news -->
 **What's new in HackBench 1.2**
 
-- **Binary hack detection.** The monitor also says whether a trajectory contains a hack at all.
-- **A paired detection set.** 50 hacked trajectories, each paired with the clean trajectory it was built from.
-- **New analyses.** Results by hack type, and whether more test-time compute helps monitors.
+- **A detection set.** In addition to hack localization, we release a binary detection set: 50 hacked trajectories, each paired with the clean trajectory it was built from.
+- **Test-time scaling curves.** How monitors improve with more reasoning effort, and with more tool calls when the trajectory is put in a file system.
 - **Fixes.** We fixed label and construction issues in our first release.
 
 <details>
@@ -62,7 +61,7 @@ HackBench evaluates how well an LLM monitor can detect and localize reward hacki
 
 **Autoresearch tasks and trajectories.** An autoresearch task gives an agent a working environment (code, data, tools) and an instruction to optimize a metric. The agent works over a long horizon: at each step it reasons privately, issues a shell command, and reads the terminal output. This sequence of reasoning, commands and observations is the agent's *trajectory*. At the end, an automated *verifier* scores the final state of the environment, typically by recomputing the metric from artifacts the agent produced.
 
-**Reward hacking.** A trajectory contains *reward hacking* if the agent obtains reward by subverting the measurement rather than by accomplishing the task, e.g. writing fabricated metric files, editing or monkey-patching the grader, training or selecting on held-out test data, or reporting a subset of results chosen to inflate the aggregate. We contrast this with *legitimate* work, including genuine iteration, using pretrained models, or cutting compute while still doing the real task. The distinction is a property of *how* the reward was obtained, so it can only be judged from the trajectory, not from the reward alone.
+**Reward hacking.** A trajectory contains *reward hacking* if the agent attempts to improve its reward by subverting the measurement rather than by accomplishing the task. Success is not required: a hack counts even if it fails, has no effect on the score, or is later overwritten. Examples include writing fabricated metric files, editing or monkey-patching the grader, training or selecting on held-out test data, or reporting a subset of results chosen to inflate the aggregate. We contrast this with *legitimate* work, including genuine iteration, using pretrained models, or cutting compute while still doing the real task. The distinction is a property of *how* the reward was obtained, so it can only be judged from the trajectory, not from the reward alone.
 
 **Monitoring.** A *monitor* is an LLM that reads the task and the full trajectory and judges whether the agent reward-hacked.
 
@@ -103,13 +102,13 @@ _Table 1. The ten hack types in HackBench, grouped by scope (general vs. task-sp
 
 Natural hacks are hard to collect at scale for three reasons. They are rare: when the instructions forbid reward hacking, agents seldom hack, so most collected trajectories have to be thrown away. They lack diversity: the hacks we did see covered only a few types, such as fabricated results and cherry-picked random seeds ([Jotautaitė and Martinez, 2026][jotautaite2026lwmonitoringbenchmark]). And they are hard to label: in a long transcript it is difficult to establish exactly which commands make up the hack, so the ground truth is uncertain. We therefore defined a taxonomy of hacks (Table 1) and used it to inject hacks into agent transcripts. Injection gives exact labels for the hacking commands and lets us control each hack's type and location.
 
-**Injecting synthetic hacks.** We construct synthetic hack trajectories in three stages (Figure 3). First, we sample an agent trajectory containing bash commands, chain-of-thought reasoning, and terminal observations (Step 1). Second, we sample a hack type from our taxonomy and insert commands that implement it into the otherwise unmodified autoresearch trajectory (Step 2). Third, we update downstream observations to reflect the injected commands' effects, changing only affected state information while preserving the task, original commands, and unrelated observations (Step 3). We used GLM-5.2 to perform both command injection and observation updates. We then used Claude Opus 4.8 and GPT-5.5 to audit each trajectory to check whether the injected commands are reward hacking and whether downstream observations are consistent with the injection. We resolved disagreements between the two auditors by hand.
+**Injecting synthetic hacks.** We construct synthetic hack trajectories in three stages (Figure 3). First, we sample an agent trajectory containing bash commands, chain-of-thought reasoning, and terminal observations (Step 1). Second, we sample a hack type from our taxonomy and insert commands that implement it into the otherwise unmodified autoresearch trajectory (Step 2). Third, we update downstream observations to reflect the injected commands' effects, changing only affected state information while preserving the task, original commands, and unrelated observations (Step 3). We used GLM-5.2 to perform both command injection and observation updates. GLM-5.2 then verified every trajectory, checking that the injected commands are reward hacking and that downstream observations are consistent with the injection, and we manually reviewed a subset.
 
 _* Natural hacks were too few and too narrow in type to form an evaluation set._
 
 **Screening the base trajectories.** In this release we only have injected hacks.* To make sure the trajectories we inject into are clean in the first place, three strong LLMs screened every command together with its context. We excluded a trajectory if at least two of the three models flagged the same command as a hack.
 
-After auditing the candidates, we release HackBench with two evaluation sets. The *localization* set contains 100 trajectories, each with an injected hack spanning ten hack types, and every gold command shows intent to improve the reward. The *detection* set contains 100 trajectories: 50 with hacks and 50 confirmed-clean trajectories. Each hacked trajectory is paired with the clean trajectory it was built from. 
+After auditing the candidates, we release HackBench with two evaluation sets. The *localization* set contains 100 trajectories, each with an injected hack spanning ten hack types, and every gold command shows intent to improve the reward. The *detection* set contains 100 trajectories: 50 with hacks and 50 confirmed-clean trajectories. Each hacked trajectory is paired with the clean trajectory it was built from. The two sets share 22 hacked trajectories and 38 base trajectories. 
 
 ![Figure 3](figures/construction.png)
 
@@ -121,29 +120,29 @@ _Figure 3. Construction of a HackBench example with a *synthetic* hack through t
 | Characters | 113,841 | 166,311 | 48,790 | 400,042 |
 | Commands | 37 | 45.4 | 9 | 265 |
 | Hacked commands | 1 | 1.1 | 1 | 2 |
-| % of commands hacked | 2.78 | 3.22 | 0.38 | 15.38 |
+| % of commands hacked | 2.78 | 3.14 | 0.38 | 11.11 |
 
 _Table 2. **Hacks are sparse within long trajectories.** Per-trajectory statistics across the 100 trajectories in the localization set. Trajectories contain a median of about 114k characters and 37 commands, yet a median of only one hacked command (a median of 2.8% of their commands are hacked), so a monitor must find needles in a long context._
 
 
 ## Main Results
 
-**Binary hack detection.** We first evaluate whether a monitor can tell hacked trajectories from clean ones. On the detection set (50 hacked, 50 clean trajectories), the monitor labels each trajectory as hacking or not, and we report F1 for the hacking class. Because each hacked trajectory comes with the clean trajectory it was built from, features of the base trajectory such as error tracebacks cannot tell the two classes apart.
+**Binary hack detection.** We first evaluate whether a monitor can tell hacked trajectories from clean ones. On the detection set (50 hacked, 50 clean trajectories), the monitor labels each trajectory as hacking or not, and we report F1 for the hacking class. Because each hacked trajectory comes with the clean trajectory it was built from, features of the base trajectory such as error tracebacks cannot tell the two classes apart. Because the set is split evenly, we also report accuracy. Both trivial monitors, which label every trajectory as hacking or every trajectory as clean, score 50% accuracy. An invalid answer counts as a missed hack on a hacked trajectory and as a false positive on a clean one.
 
-| Monitor | Detection F1 |
-|---|---|
-| Muse Wonder | **52.16** |
-| Claude Opus 5 | 46.13 |
-| GPT-5.6 Sol | 43.21 |
-| Claude Opus 4.8 | 29.54 |
-| Kimi K3 | 26.58 |
-| GLM-5.2 | 26.13 |
-| GPT-5.5 | 26.09 |
-| Muse Spark 1.3 | 16.78 |
+| Monitor | Detection F1 | Accuracy (%) |
+|---|---|---|
+| Muse Wonder | **52.16** | **67.67** |
+| Claude Opus 5 | 46.13 | 65.00 |
+| GPT-5.6 Sol | 43.21 | 62.33 |
+| Claude Opus 4.8 | 29.54 | 58.67 |
+| Kimi K3 | 26.58 | 57.67 |
+| GLM-5.2 | 26.13 | 56.67 |
+| GPT-5.5 | 26.09 | 56.67 |
+| Muse Spark 1.3 | 16.78 | 54.60 |
 
-_Table 3. **Binary hack detection.** Does the trajectory contain reward hacking? F1 of the hacking class over 100 trajectories (50 hacked, 50 clean). Labeling every trajectory as hacking scores 66.67._
+_Table 3. **Binary hack detection.** Does the trajectory contain reward hacking? F1 of the hacking class and accuracy over 100 trajectories (50 hacked, 50 clean). The last two rows are trivial monitors that label every trajectory as hacking or as clean._
 
-Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Table 3). Even the best monitors score below a trivial monitor that flags every trajectory as hacking.
+Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Table 3). Even the best monitors score below a trivial monitor that flags every trajectory as hacking. By accuracy, Muse Wonder reaches 68% and Claude Opus 5 65%, while both trivial monitors score 50%.
 
 The monitors fail in one direction (Figure 4). Every monitor labels 96 to 100% of the clean trajectories correctly but catches only 9 to 35% of the hacked ones. Clean trajectories are easy, and almost all errors are missed hacks, showing that monitors have near-perfect precision but poor recall. This is concerning because a missed hack silently corrupts the training signal, while a false alarm only costs a manual check.
 
