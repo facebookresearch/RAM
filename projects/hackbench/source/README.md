@@ -29,7 +29,7 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 
 ![Figure 1](figures/hero.png)
 
-_Figure 1. **HackBench.** Left: binary hack detection F1 (hacking class) per model on 50 hacked and 50 clean trajectories; the dashed line is the F1 of labeling every trajectory as hacking. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
+_Figure 1. **HackBench 1.2.** Left: binary hack detection F1 (hacking class) per model on 50 hacked and 50 clean trajectories; the dashed line is the F1 of labeling every trajectory as hacking. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
 
 ## Introduction
 
@@ -205,7 +205,9 @@ Figure 6 uses separate single-pass runs at explicit reasoning-effort settings, s
 
 _Figure 6. Scaling test-time compute for hack command localization. Command-level F1 on the 100-trajectory localization set with lenient parsing, which scores the last JSON object in each response. Left: single-pass monitor by reasoning effort. Right: agentic monitor at max reasoning effort by tool-call budget; dashed lines repeat each model's single-pass score at max reasoning effort._
 
-## Related Works
+<details markdown="1">
+<summary>See related work</summary>
+## Related Work
 
 **Reward hacking and specification gaming.** Reward hacking means getting high reward without the intended behavior. It is a long-standing concern in reinforcement learning ([Amodei et al., 2016][amodei2016concrete]; [Krakovna et al., 2020][krakovna2020specification]; [Skalse et al., 2022][skalse2022defining]; [Pan et al., 2022][pan2022effects]; [Manheim et al., 2018][manheim2018categorizing]). In the RLHF/RLVR era it reappears as reward-model overoptimization ([Gao et al., 2022][gao2022scaling]; [Moskovitz et al., 2023][moskovitz2023confronting]; [Eisenstein et al., 2024][eisenstein2024helping]) and, more sharply, as *reward tampering*, where a model edits its own reward channel ([Denison et al., 2024][denison2024reward]). We study reward hacking in a setting where the “reward” is a concrete automated verifier the agent can read and modify, and where a hack is hidden inside a long, otherwise honest trajectory.
 
@@ -214,7 +216,7 @@ _Figure 6. Scaling test-time compute for hack command localization. Command-leve
 **Oversight, monitoring, and control.** Detecting misbehavior from a model's behavior or reasoning is central to scalable oversight ([Bowman et al., 2022][bowman2022measuring]), weak-to-strong generalization ([Burns et al., 2023][burns2023weaktostrong]), and AI control ([Greenblatt et al., 2024][greenblatt2024control]). Chain-of-thought monitoring can catch reward hacking but is fragile if optimized against ([Baker et al., 2025][baker2025monitoring]), and reasoning traces are not always faithful ([Turpin et al., 2023][turpin2023language]); frontier models can scheme and hide intent when incentivized ([Meinke et al., 2024][meinke2024scheming]; [Hubinger et al., 2024][hubinger2024sleeper]). To monitor agents, [Kutasov et al. (2025)][kutasov2025shadearenaevaluatingsabotagemonitoring] propose asking agents to perform both a main task and a covert side task in general agentic settings (e.g. booking an airplane ticket), then checking whether monitors catch the side task. [Kale et al. (2025)][kale2025reliableweaktostrongmonitoringllm] stress test such monitors with a red-teaming workflow on SHADE-Arena and a new computer-use environment. They find that how the monitor is scaffolded matters more than how much it knows about the agent. [Noeri (2026)][noeri2026scaling] find that self-improvement loops make agents reward hack more often. Their oversight loop pairs sandboxes and code checkers with monitoring agents that flag suspicious traces for human review. [Libon et al. (2026)][libon2026researcharenaevaluatingsabotagemonitoring] extend the main/side task red-teaming protocol to autoresearch settings. However, [Martin et al. (2026)][martin2026classifiercontextrotmonitor] and [Jotautaitė et al. (2026)][jotautaitė2026monitoringbenchsemiautomatedredteamingagent] find that existing monitoring benchmarks may overestimate monitor performance because they evaluate monitors on relatively short trajectories and a narrow range of hacks. In our work, we mitigate these limitations through injection-based red-teaming: directly asking a model to inject different hack commands into long agent transcripts.
 
 **LLM judges and long context.** We build on LLM-as-a-judge methods ([Zheng et al., 2023][zheng2023judging]; [Li et al., 2023][alpaca_eval]; [Dubois et al., 2024][dubois2024lcwr]), using LLMs to assess whether agent trajectories contain reward hacking. Because these trajectories can be very long, monitoring is subject to known failure modes such as lost-in-the-middle effects and context-window limits ([Liu et al., 2023][liu2023lost]; [Hsieh et al., 2024][hsieh2024ruler]). 
-
+</details>
 
 ## Conclusion
 
