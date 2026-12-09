@@ -10,6 +10,7 @@ SHOTS = [("hero", "figure.wide:not(.img)", 0), ("overview", "figure.wide.img", 0
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1400, "height": 1000}, device_scale_factor=2)
     pg.goto(SRC.resolve().as_uri()); pg.wait_for_timeout(500)
+    pg.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")  # the appendix is folded on the page
     pg.add_style_tag(content="figcaption{display:none!important}.secbar{display:none!important}figure,.numwrap{background:#fff;padding:8px 0}")
     (HERE / "figures").mkdir(exist_ok=True)
     for name, sel, k in SHOTS:

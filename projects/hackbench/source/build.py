@@ -15,13 +15,17 @@ _SEEDS = json.loads((DATA / "seeds.json").read_text())
 NAMES = {"opus5": "Claude Opus 5", "wonder": "Muse Wonder", "gpt56": "GPT-5.6 Sol", "kimik3": "Kimi K3", "gpt55": "GPT-5.5",
          "glm52": "GLM-5.2", "spark13": "Muse Spark 1.3", "opus48": "Claude Opus 4.8"}
 _mean = lambda v: sum(v) / len(v)
-# DET rows: (name, mean F1, runs);  LOC rows: (name, mean P, mean R, mean F1, runs of F1)
-DET = sorted([(NAMES[k], _mean(d["bin"]), d["bin"]) for k, d in _SEEDS.items()], key=lambda t: -t[1])
+# DET rows: (name, mean error rate, runs of error rate), error rate = 100 - accuracy, ranked by error rate then F1;  LOC rows: (name, mean P, mean R, mean F1, runs of F1)
+_err = lambda d: [round(100 - a, 2) for a in d["acc"]]
+DET = [t[:3] for t in sorted([(NAMES[k], _mean(_err(d)), _err(d), _mean(d["bin"])) for k, d in _SEEDS.items()], key=lambda t: (t[1], -t[3]))]
 LOC = sorted([(NAMES[k] + ("*" if k == "opus48" else ""), _mean([x[0] for x in d["loc"]]), _mean([x[1] for x in d["loc"]]),
                _mean([x[2] for x in d["loc"]]), [x[2] for x in d["loc"]]) for k, d in _SEEDS.items()], key=lambda t: -t[3])
 
 
 CLAY, SLATE, STONE, GRID, INK2 = "#0064e0", "#1c2b33", "#93a7b8", "#e6e4dd", "#6b6a64"  # Meta blue, Meta dark, cool grey
+# one fixed color per model (Figures 1 and 6); checked for CVD separation, names stay on every bar as the second cue
+MODEL_COLOR = {"Muse Wonder": "#0064e0", "Muse Spark 1.3": "#7fb2f5", "Claude Opus 5": "#d9622b", "Claude Opus 4.8": "#f0a875",
+               "GPT-5.6 Sol": "#1c2b33", "GPT-5.5": "#55687a", "Kimi K3": "#1f9d55", "GLM-5.2": "#b5489e"}
 
 
 def card(title, sub, legend, svg, stack=False):
@@ -63,7 +67,7 @@ def bars(rows, ref=None, ref_label="", axis="F1", extra=None, width=None):
         y = top + i * (rh + gap)
         lo, hi = _sd(v, runs)
         cy = y + rh / 2; multi = hi > lo
-        bar = f'<path fill="{CLAY}" d="M{lw},{y} H{x(v) - 3:.1f} a3,3 0 0 1 3,3 V{y + rh - 3} a3,3 0 0 1 -3,3 H{lw} Z"/>'
+        bar = f'<path fill="{MODEL_COLOR.get(lab.rstrip("*"), CLAY)}" d="M{lw},{y} H{x(v) - 3:.1f} a3,3 0 0 1 3,3 V{y + rh - 3} a3,3 0 0 1 -3,3 H{lw} Z"/>'
         if ERR_STYLE == "range":  # dot-and-range: no bar, grey run range, mean dot, label right
             body = ((f'<line x1="{x(lo):.1f}" x2="{x(hi):.1f}" y1="{cy}" y2="{cy}" stroke="#c9d3dc" stroke-width="8" stroke-linecap="round"/>' if multi else "")
                     + "".join(f'<circle cx="{x(r):.1f}" cy="{cy}" r="2.6" fill="{SLATE}"/>' for r in (runs if multi else []))
@@ -160,7 +164,7 @@ def cost_table():
 
 
 SEEDS = __import__("json").load(open(DATA / "scaling_seeds_lenient.json"))  # Figure 6: lenient parsing for every monitor (equals strict for Wonder and GPT-5.6)
-SM = [("wonder", "Muse Wonder", CLAY, "c"), ("gpt56", "GPT-5.6 Sol", SLATE, "s"), ("kimik3", "Kimi K3*", STONE, "d")]
+SM = [("wonder", "Muse Wonder", MODEL_COLOR["Muse Wonder"], "c"), ("gpt56", "GPT-5.6 Sol", MODEL_COLOR["GPT-5.6 Sol"], "s"), ("kimik3", "Kimi K3*", MODEL_COLOR["Kimi K3"], "d")]
 EFF = ["minimal", "low", "medium", "high", "xhigh", "max"]; BUD = ["8", "16", "32", "64"]
 
 
@@ -207,24 +211,24 @@ LEG3 = [(n, {"c": DOT, "s": SQ, "d": DIA}[k](c)) for _, n, c, k in SM]
 WHISK = f'<line x1="1" x2="13" y1="5" y2="5" stroke="{SLATE}" stroke-width="1.5"/><line x1="1.75" x2="1.75" y1="1" y2="9" stroke="{SLATE}" stroke-width="1.5"/><line x1="12.25" x2="12.25" y1="1" y2="9" stroke="{SLATE}" stroke-width="1.5"/>'
 _runs = lambda r: ", ".join(f"{x:.2f}" for x in r)
 _tip = lambda n, what, m, r: f"{n}: {what} {m:.2f}" + (f" (mean of {len(r)} runs: {_runs(r)}; SD {_st.stdev(r):.2f})" if len(r) > 1 else " (one run)")
-DET_ROWS = [(n, m, _tip(n, "detection F1", m, r), r) for n, m, r in DET]
+DET_ROWS = [(n, m, _tip(n, "detection error rate", m, r), r) for n, m, r in DET]
 LOC_ROWS = [(n, f, _tip(n, "F1", f, r) + f"; precision {p:.2f}, recall {rc:.2f}", r) for n, p, rc, f, r in LOC]
 RING = f'<circle cx="7" cy="5" r="3.2" fill="#fff" stroke="{SLATE}" stroke-width="1.3"/>'
 RANGE = f'<line x1="2" x2="12" y1="5" y2="5" stroke="#c9d3dc" stroke-width="6" stroke-linecap="round"/><circle cx="3" cy="5" r="1.8" fill="{SLATE}"/><circle cx="11" cy="5" r="1.8" fill="{SLATE}"/>'
-LEG_ERR = {"thin": [("Mean of runs", SQ(CLAY))],
+LEG_ERR = {"thin": [("Mean of runs", SQ(INK2))],
            "dots": [("Mean of runs", SQ(CLAY)), ("Each run", RING)],
            "range": [("Mean of runs", DOT(CLAY)), ("Each run and their range", RANGE)],
            "band": [("Lowest run", SQ(CLAY)), ("Up to highest run", SQ("#a9caf5")), ("Mean of runs", f'<line x1="7" x2="7" y1="0" y2="10" stroke="{SLATE}" stroke-width="2"/>')]}[ERR_STYLE]
-LEG_DET = LEG_ERR + [("Label everything as hacking (66.7)", DASH(INK2))]
+LEG_DET = LEG_ERR + [("Chance (50)", DASH(INK2))]
 LEG_LOC = list(LEG_ERR)
 FIG1 = ('<figure class="wide"><div class="cards">'
-        + card("Binary hack detection", "Hacking-class F1 · 50 hacked + 50 clean", LEG_DET,
-               bars(DET_ROWS, ref=66.67, axis="Detection F1"))
-        + card("Hack command localization", "Command-level F1 · 100 hacked trajectories", LEG_LOC,
-               bars(LOC_ROWS, axis="Localization F1"))
+        + card("Binary hack detection", "", LEG_DET,
+               bars(DET_ROWS, ref=50, axis="Error rate (%) ↓"))
+        + card("Hack command localization", "", LEG_LOC,
+               bars(LOC_ROWS, axis="Localization F1 ↑"))
         + "</div>")
-DET_PLOT = ('<figure class="mid">' + card("Binary hack detection", "Hacking-class F1 · 50 hacked + 50 clean trajectories", LEG_DET,
-            bars(DET_ROWS, ref=66.67, axis="Detection F1", width=560 + 84 * 2)))  # same total width as Figure 6
+DET_PLOT = ('<figure class="mid">' + card("Binary hack detection", "Error rate · 50 hacked + 50 clean trajectories", LEG_DET,
+            bars(DET_ROWS, ref=50, axis="Error rate (%) ↓", width=560 + 84 * 2)))  # same total width as Figure 6
 _CH = __import__("json").loads((DATA / "cleanhack.json").read_text())
 _KEY = {v: k for k, v in NAMES.items()}
 CH_ROWS = [(n, [r[0] for r in _CH[_KEY[n]]], [r[1] for r in _CH[_KEY[n]]]) for n, _, _ in DET]
@@ -261,7 +265,7 @@ CH_PLOT = ('<figure class="mid">' + card("Clean versus hacked", "Binary hack det
            [("Clean trajectories labeled clean", SQ(STONE)), ("Hacked trajectories caught", SQ(RED))],
            pairbars(CH_ROWS)))
 LOC_PLOT = ('<figure class="mid">' + card("Hack command localization", "Command-level F1 · 100 hacked trajectories", LEG_LOC,
-            bars(LOC_ROWS, axis="Localization F1",
+            bars(LOC_ROWS, axis="Localization F1 ↑",
                  extra=[("Precision", [p for _, p, _, _, _ in LOC]), ("Recall", [rc for _, _, rc, _, _ in LOC])])))
 FIG_SCAL = ('<figure class="mid2"><div class="cards">'
             + card("Single pass", "Transcript in context", LEG3, lines(False), stack=True)
@@ -397,19 +401,23 @@ def rich_table(lines):  # number table with +/- 1 sample SD over runs (from data
     cs = cells(lines); hdr = cs[0]; det = "Detection F1" in " ".join(hdr)
     def runs(name, col):
         d = _SEEDS[_KEY[re.sub(r"[*]", "", name).strip()]]
-        if det: return d["acc"] if col.startswith("Accuracy") else d["bin"]
+        if det:
+            k = _KEY[re.sub(r"[*]", "", name).strip()]
+            return _err(d) if col.startswith("Error rate") else [r[1] for r in _CH[k]] if col.startswith("Hack recall") else d["bin"]
         return [x[{"Precision": 0, "Recall": 1}.get(col, 2)] for x in d["loc"]]
     num = lambda x: float(re.sub(r"[^0-9.]", "", x))
-    top = [max(num(r[j]) for r in cs[1:]) for j in range(1, len(hdr))]  # best per column is bolded
+    top = [(min if hdr[j].startswith("Error rate") else max)(num(r[j]) for r in cs[1:]) for j in range(1, len(hdr))]  # best per column is bolded (lowest error rate)
     def cell(txt, rs=None, j=None):
         v = num(txt); best = j is not None and v == top[j]
         sd = f'<span class="sd">±{_st.stdev(rs):.1f}</span>' if rs and len(rs) > 1 else ""
         return f'<td class="hc{" best" if best else ""}"><span class="v">{v:.2f}</span>{sd}</td>'
     h = "".join(f"<th>{inline(c)}</th>" for c in hdr)
     body = "".join("<tr><td>" + inline(r[0]) + "</td>" + "".join(cell(x, runs(r[0], hdr[j + 1]), j) for j, x in enumerate(r[1:])) + "</tr>" for r in cs[1:])
-    if det:  # trivial monitors: (F1, accuracy); only as many columns as the table has
-        for nm, vals in (("Label everything as hacking", ("66.67", "50.00")), ("Label everything as clean", ("0.00", "50.00"))):
-            body += f'<tr class="ref"><td>{nm}</td>' + "".join(cell(v) for v in vals[:len(hdr) - 1]) + "</tr>"
+    if det:  # trivial monitors, value per column header
+        REF = {"Label everything as hacking": {"Error rate": "50.00", "Hack recall": "100.00", "Detection F1": "66.67"},
+               "Label everything as clean": {"Error rate": "50.00", "Hack recall": "0.00", "Detection F1": "0.00"}}
+        for nm, vals in REF.items():
+            body += f'<tr class="ref"><td>{nm}</td>' + "".join(cell(next(v for c, v in vals.items() if col.startswith(c))) for col in hdr[1:]) + "</tr>"
     return f'<div class="tbl numwrap rich"><table class="num rt"><thead><tr>{h}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
@@ -550,7 +558,7 @@ figure.img{width:min(1080px,calc(100vw - 48px))}figure.mid{width:min(900px,calc(
 .lgi{display:inline-flex;align-items:center;gap:7px}
 svg.ch{width:100%;height:auto;display:block;font-family:"Optimistic Brand","Optimistic Text","Optimistic Text VF App","Optimistic VF","Optimistic","Optimistic Display","Figtree",system-ui,sans-serif}
 .ch text{font-size:12px;fill:var(--ink-2)}.ch .lb,.ch .vl,.ch .dl{fill:var(--ink)}.ch .vl{font-variant-numeric:tabular-nums}.ch .vl.in{fill:#fff;font-weight:600}.ch .vl.sm{font-size:11px}.ch .vl.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.ch .at{font-size:12.5px;fill:var(--ink-2)}.ch .hit{fill:transparent}.ch .hv:hover .hit{fill:#000;opacity:.035}
+.ch .at{font-size:12.5px;fill:var(--ink-2)}.cards .ch .at{font-size:16px;font-weight:600;fill:var(--ink)}.ch .hit{fill:transparent}.ch .hv:hover .hit{fill:#000;opacity:.035}
 .fig{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#fff}
 figcaption,p.caption{font-size:13.5px;line-height:1.55;color:var(--ink-2);margin:14px 0 0}
 p.caption{margin:12px 0 34px}figcaption b,p.caption b{font-weight:600;color:var(--ink)}
@@ -605,7 +613,7 @@ LOGO = _logo.replace("<svg ", '<svg class="logo" role="img" aria-label="Meta" fi
 CONTRIB = next((md[k + 1] for k, l in enumerate(md) if l.strip() == "## Contributors"), "").strip()
 toc_show = [(sid, t) for sid, t in toc if t not in ("Contributors", "More details", "Citation")]
 toc_html = "".join(f'<a href="#{sid}"><span>{k + 1:02d}</span>{e(t)}</a>' for k, (sid, t) in enumerate(toc_show))
-JS = """<script>document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.getAttribute('href').slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;}});});(()=>{
+JS = """<script>document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.getAttribute('href').slice(1));for(;d;d=d.parentElement){if(d.tagName==='DETAILS'){d.open=true;}}});});(()=>{
 const side=[...document.querySelectorAll('nav.toc a')], bar=document.getElementById('secbar'), list=[...document.querySelectorAll('#seclist a')];
 const btn=document.getElementById('secbtn'), num=document.getElementById('secnum'), cur=document.getElementById('seccur');
 const secs=list.map(a=>document.querySelector(a.getAttribute('href'))), toc=document.querySelector('nav.toc'), h1=document.querySelector('h1');

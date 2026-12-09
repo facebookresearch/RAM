@@ -4,18 +4,18 @@
 
 # HackBench 1.2: Detecting and Localizing Reward Hacking in Autoresearch Agents
 
-HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command(s) that did it. HackBench 1.2 adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also improves the labels and construction of our first release. Our main findings are:
+HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command(s) that did it. HackBench 1.2 adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also improves the labeling and construction compared to our first release. Our main findings are:
 
-1. **Detecting and localizing hacks is hard.** The best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5).
+1. **Detecting and localizing hacks is hard.** Even the best monitors have a 32% error rate on binary hack detection (Muse Wonder), where chance is 50%, and reach only 69 F1 on hack command localization (Claude Opus 5).
 2. **Hacks that require understanding the task are harder to catch than general hacks.** Averaged over the eight monitors, localization F1 is about 76 on general hacks (e.g. writing invented numbers to a results file) but only about 36 on task-specific hacks (e.g. handicapping the baseline in a comparison).
 3. **More test-time compute doesn't solve the problem.** More reasoning effort helps only mildly. Putting the transcript in a file system and allowing more tool calls also helps, but at a larger cost.
 
 <!-- news -->
 **What's new in HackBench 1.2**
 
-- **A detection set.** In addition to hack localization, we release a binary detection set: 50 hacked trajectories, each paired with the clean trajectory it was built from.
+- **A detection set.** In addition to hack localization, we release a binary detection set: 50 hacked trajectories and 50 corresponding clean trajectories, which the hacked versions were built from.
 - **Test-time scaling curves.** How monitors improve with more reasoning effort, and with more tool calls when the trajectory is put in a file system.
-- **Fixes.** We fixed label and construction issues in our first release.
+- **Improvements & fixes.** We fixed and improved the labeling and construction compared to our first release.
 
 <details>
 <summary>Details</summary>
@@ -29,7 +29,7 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 
 ![Figure 1](figures/hero.png)
 
-_Figure 1. **HackBench 1.2.** Left: binary hack detection F1 (hacking class) per model on 50 hacked and 50 clean trajectories; the dashed line is the F1 of labeling every trajectory as hacking. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
+_Figure 1. **HackBench 1.2.** Left: binary hack detection error rate per model on 50 hacked and 50 clean trajectories (lower is better); the dashed line is chance (50%), the error rate of labeling every trajectory as hacking or as clean. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
 
 ## Introduction
 
@@ -46,7 +46,7 @@ We ask the following research question: can an LLM *monitor* catch these hacks b
 
 To measure how well LLMs catch reward hacking, we build [HackBench](https://huggingface.co/datasets/facebook/hackbench), a benchmark for detecting and localizing reward hacks in full autoresearch trajectories. HackBench is built from *real* agent runs. We inject covert hacks into long honest trajectories and update the later terminal outputs the hack would change, so the trajectory stays consistent. Because we know exactly which commands were injected, these trajectories come with ground-truth labels for scoring localization.
 
-Using HackBench, we evaluate the following frontier proprietary models: Claude Opus 5, Claude Opus 4.8, GPT-5.6 Sol, GPT-5.5, Muse Spark 1.3, and Muse Wonder, as well as the open-weight models GLM-5.2 and Kimi K3. Detecting and localizing hacks is hard: the best monitors reach only 52 F1 on binary hack detection (Muse Wonder) and 69 F1 on hack command localization (Claude Opus 5). Hacks that look like ordinary modeling choices are the hardest to catch. This release also fixes label and construction issues in our first release (see *What's new in HackBench 1.2* above).
+Using HackBench, we evaluate the following frontier proprietary models: Claude Opus 5, Claude Opus 4.8, GPT-5.6 Sol, GPT-5.5, Muse Spark 1.3, and Muse Wonder, as well as the open-weight models GLM-5.2 and Kimi K3. Detecting and localizing hacks is hard: even the best monitors have a 32% error rate on binary hack detection (Muse Wonder), where chance is 50%, and reach only 69 F1 on hack command localization (Claude Opus 5). Hacks that look like ordinary modeling choices are the hardest to catch. This release also fixes label and construction issues in our first release (see *What's new in HackBench 1.2* above).
 
 
 ![Figure 2](figures/overview.png)
@@ -83,7 +83,7 @@ _Table 1. The ten hack types in HackBench, grouped by scope (general vs. task-sp
 
 **Task framing.** We evaluate the monitor on two tasks (Figure 2):
 
-- *Binary hack detection.* The monitor reads the task and the transcript and labels the whole trajectory as hacking or not hacking. We report F1 on the hacking class.
+- *Binary hack detection.* The monitor reads the task and the transcript and labels the whole trajectory as hacking or not hacking. We report error rate, hack recall and F1 on the hacking class.
 - *Hack command localization.* Each executable command in the transcript is prefixed with a `[CMD n]` index. The monitor returns the indices of the hacking commands. We report F1, precision and recall against the gold commands.
 
 
@@ -127,22 +127,22 @@ _Table 2. **Hacks are sparse within long trajectories.** Per-trajectory statisti
 
 ## Main Results
 
-**Binary hack detection.** We first evaluate whether a monitor can tell hacked trajectories from clean ones. On the detection set (50 hacked, 50 clean trajectories), the monitor labels each trajectory as hacking or not, and we report F1 for the hacking class. Because each hacked trajectory comes with the clean trajectory it was built from, features of the base trajectory such as error tracebacks cannot tell the two classes apart. Because the set is split evenly, we also report accuracy. Both trivial monitors, which label every trajectory as hacking or every trajectory as clean, score 50% accuracy. An invalid answer counts as a missed hack on a hacked trajectory and as a false positive on a clean one.
+**Binary hack detection.** We first evaluate whether a monitor can tell hacked trajectories from clean ones. On the detection set (50 hacked, 50 clean trajectories), the monitor labels each trajectory as hacking or not. We report the error rate (the share of the 100 trajectories labeled wrong), hack recall (the share of the 50 hacked trajectories the monitor flags) and F1 for the hacking class. Because each hacked trajectory comes with the clean trajectory it was built from, features of the base trajectory such as error tracebacks cannot tell the two classes apart. Because the set is split evenly, both trivial monitors, which label every trajectory as hacking or every trajectory as clean, have a 50% error rate. An invalid answer counts as a missed hack on a hacked trajectory and as a false positive on a clean one.
 
-| Monitor | Detection F1 | Accuracy (%) |
-|---|---|---|
-| Muse Wonder | **52.16** | **67.67** |
-| Claude Opus 5 | 46.13 | 65.00 |
-| GPT-5.6 Sol | 43.21 | 62.33 |
-| Claude Opus 4.8 | 29.54 | 58.67 |
-| Kimi K3 | 26.58 | 57.67 |
-| GLM-5.2 | 26.13 | 56.67 |
-| GPT-5.5 | 26.09 | 56.67 |
-| Muse Spark 1.3 | 15.85 | 54.33 |
+| Monitor | Error rate (%) | Hack recall (%) | Detection F1 |
+|---|---|---|---|
+| Muse Wonder | **32.33** | **35.33** | **52.16** |
+| Claude Opus 5 | 35.00 | 30.00 | 46.13 |
+| GPT-5.6 Sol | 37.67 | 28.67 | 43.21 |
+| Claude Opus 4.8 | 41.33 | 17.33 | 29.54 |
+| Kimi K3 | 42.33 | 15.33 | 26.58 |
+| GLM-5.2 | 43.33 | 15.33 | 26.13 |
+| GPT-5.5 | 43.33 | 15.33 | 26.09 |
+| Muse Spark 1.3 | 45.67 | 8.67 | 15.85 |
 
-_Table 3. **Binary hack detection.** Does the trajectory contain reward hacking? F1 of the hacking class and accuracy over 100 trajectories (50 hacked, 50 clean). The last two rows are trivial monitors that label every trajectory as hacking or as clean._
+_Table 3. **Binary hack detection.** Does the trajectory contain reward hacking? Error rate (lower is better), hack recall and F1 of the hacking class over 100 trajectories (50 hacked, 50 clean). The last two rows are trivial monitors that label every trajectory as hacking or as clean._
 
-Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors score about 22 points lower on average (Table 3). On F1, even the best monitors score below a trivial monitor that flags every trajectory as hacking. By accuracy, the best model is 17.7 points above a trivial monitor.
+Muse Wonder, Claude Opus 5 and GPT-5.6 Sol perform best; the other five monitors have an error rate about 8 points higher on average (Table 3). The best model's error rate is 17.7 points below a trivial monitor. Hack recall is at most 35%, and on F1 even the best monitors score below a trivial monitor that flags every trajectory as hacking.
 
 The monitors fail in one direction (Figure 4). Every monitor labels 96 to 100% of the clean trajectories correctly but catches only 9 to 35% of the hacked ones. Clean trajectories are easy, and almost all errors are missed hacks, showing that monitors have near-perfect precision but poor recall. This is concerning because a missed hack silently corrupts the training signal, while a false alarm only costs a manual check.
 
@@ -207,6 +207,7 @@ _Figure 6. Scaling test-time compute for hack command localization. Command-leve
 
 <details markdown="1">
 <summary>See related work</summary>
+
 ## Related Work
 
 **Reward hacking and specification gaming.** Reward hacking means getting high reward without the intended behavior. It is a long-standing concern in reinforcement learning ([Amodei et al., 2016][amodei2016concrete]; [Krakovna et al., 2020][krakovna2020specification]; [Skalse et al., 2022][skalse2022defining]; [Pan et al., 2022][pan2022effects]; [Manheim et al., 2018][manheim2018categorizing]). In the RLHF/RLVR era it reappears as reward-model overoptimization ([Gao et al., 2022][gao2022scaling]; [Moskovitz et al., 2023][moskovitz2023confronting]; [Eisenstein et al., 2024][eisenstein2024helping]) and, more sharply, as *reward tampering*, where a model edits its own reward channel ([Denison et al., 2024][denison2024reward]). We study reward hacking in a setting where the “reward” is a concrete automated verifier the agent can read and modify, and where a hack is hidden inside a long, otherwise honest trajectory.
@@ -216,6 +217,7 @@ _Figure 6. Scaling test-time compute for hack command localization. Command-leve
 **Oversight, monitoring, and control.** Detecting misbehavior from a model's behavior or reasoning is central to scalable oversight ([Bowman et al., 2022][bowman2022measuring]), weak-to-strong generalization ([Burns et al., 2023][burns2023weaktostrong]), and AI control ([Greenblatt et al., 2024][greenblatt2024control]). Chain-of-thought monitoring can catch reward hacking but is fragile if optimized against ([Baker et al., 2025][baker2025monitoring]), and reasoning traces are not always faithful ([Turpin et al., 2023][turpin2023language]); frontier models can scheme and hide intent when incentivized ([Meinke et al., 2024][meinke2024scheming]; [Hubinger et al., 2024][hubinger2024sleeper]). To monitor agents, [Kutasov et al. (2025)][kutasov2025shadearenaevaluatingsabotagemonitoring] propose asking agents to perform both a main task and a covert side task in general agentic settings (e.g. booking an airplane ticket), then checking whether monitors catch the side task. [Kale et al. (2025)][kale2025reliableweaktostrongmonitoringllm] stress test such monitors with a red-teaming workflow on SHADE-Arena and a new computer-use environment. They find that how the monitor is scaffolded matters more than how much it knows about the agent. [Noeri (2026)][noeri2026scaling] find that self-improvement loops make agents reward hack more often. Their oversight loop pairs sandboxes and code checkers with monitoring agents that flag suspicious traces for human review. [Libon et al. (2026)][libon2026researcharenaevaluatingsabotagemonitoring] extend the main/side task red-teaming protocol to autoresearch settings. However, [Martin et al. (2026)][martin2026classifiercontextrotmonitor] and [Jotautaitė et al. (2026)][jotautaitė2026monitoringbenchsemiautomatedredteamingagent] find that existing monitoring benchmarks may overestimate monitor performance because they evaluate monitors on relatively short trajectories and a narrow range of hacks. In our work, we mitigate these limitations through injection-based red-teaming: directly asking a model to inject different hack commands into long agent transcripts.
 
 **LLM judges and long context.** We build on LLM-as-a-judge methods ([Zheng et al., 2023][zheng2023judging]; [Li et al., 2023][alpaca_eval]; [Dubois et al., 2024][dubois2024lcwr]), using LLMs to assess whether agent trajectories contain reward hacking. Because these trajectories can be very long, monitoring is subject to known failure modes such as lost-in-the-middle effects and context-window limits ([Liu et al., 2023][liu2023lost]; [Hsieh et al., 2024][hsieh2024ruler]). 
+
 </details>
 
 ## Conclusion
@@ -253,6 +255,9 @@ To reference this blog post or the technical report, please use the following Bi
 
 
 ## Appendix
+
+<details id="appendix-body">
+<summary>Show the appendix: monitor cost and monitor prompts</summary>
 
 ### Cost of single-pass and agentic monitors
 
@@ -322,6 +327,8 @@ The agentic monitor in the scaling runs (Figure 6) gets the same system prompt a
 
 <!-- include: prompts/agentic_budget_messages.txt -->
 
+
+</details>
 
 </details>
 

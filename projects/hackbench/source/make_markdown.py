@@ -7,6 +7,10 @@ out, prefix = pathlib.Path(sys.argv[1]), (sys.argv[2] if len(sys.argv) > 2 else 
 CHART_TABLES = ("Clean labeled clean",)  # tables the page draws as charts (their chart PNG is already in the text)
 md = (HERE / "README.md").read_text()
 md = re.sub(r"\A<!--.*?-->\s*", "", md, flags=re.S)
+def _inc(m):  # <!-- include: FILE --> is a hidden comment on GitHub: paste the file in as a code block
+    f = HERE / m.group(1); fence = "`" * max(3, max((len(x) for x in re.findall(r"`+", f.read_text())), default=0) + 1)
+    return f"{fence}{'json' if f.suffix == '.json' else 'text'}\n{f.read_text().rstrip()}\n{fence}"
+md = re.sub(r"<!--\s*include:\s*(\S+)\s*-->", _inc, md)
 lines, res, i = md.split("\n"), [], 0
 while i < len(lines):
     if lines[i].startswith("|"):
