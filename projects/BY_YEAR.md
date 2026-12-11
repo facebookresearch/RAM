@@ -5,7 +5,7 @@
 
 Here we list projects undertaken in the RAM framework that are shared publicly, either in the form of papers, public tasks and/or shared model code. This directory also contains subfolders for some of the projects which are housed in the RAM repo, others are maintained via external websites.
 
-**Jump to:** [2026](#2026) (15) · [2025](#2025) (29) · [2024](#2024) (20) · [2023](#2023) (9)
+**Jump to:** [2026](#2026) (19) · [2025](#2025) (29) · [2024](#2024) (20) · [2023](#2023) (9)
 
 ## 2026
 
@@ -27,11 +27,23 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 - **AutoInteract** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autointeract/) [[tweet]](https://x.com/jaseweston/status/2108176858520924594)
   _Trains AIs to be better collaborators via RL with simulated humans in challenging multi-turn interactions._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Agents](README.md#agents) · [(Self-)Alignment](README.md#self-alignment)</sub>
 
+- **Agent Plasticity** [[paper]](https://arxiv.org/abs/2610.08902)
+  _Measures how efficiently agents turn experience into held-out gains; frontier models show sharply different trajectories._ <sub>[Agents](README.md#agents) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
+
+- **GitSwarm** [[paper]](https://arxiv.org/abs/2610.04862)
+  _Agents build on each other's work in a shared Git repo so inference compounds; solves all 30 IMOProofBench-Advanced problems._ <sub>[Agents](README.md#agents) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reasoning](README.md#reasoning)</sub>
+
 - **AutoBenchmark** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autobench/) [[tweet]](https://x.com/jaseweston/status/2105305463784935791)
   _Agents create benchmarks automatically; human-agent collaboration gives big wins, especially in ideation._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
+- **Thinking Before Thinking** [[paper]](https://arxiv.org/abs/2609.38147)
+  _Agentic meta-reasoning: a controller decides what work to build on, explore or stop, beating direct control on long runs._ <sub>[Agents](README.md#agents) · [Reasoning](README.md#reasoning)</sub>
+
 - **Unslopping AI** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/unslop/) [[tweet]](https://x.com/jaseweston/status/2104564368792854860)
   _Removes AI slop via RL with rubrics learned from the gap between expert human and model writing (RL-XAR)._ <sub>[(Self-)Alignment](README.md#self-alignment) · [Reward Models & Evaluation](README.md#reward-models--evaluation) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement)</sub>
+
+- **AI Research Preference Models** [[paper]](https://arxiv.org/abs/2608.13940)
+  _Predicts which candidate solutions are most promising before running them, so AI research agents spend compute better._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
 - **Autodata** [[paper]](https://arxiv.org/abs/2606.25996) [[blog]](https://facebookresearch.github.io/RAM/blogs/autodata/) [[tweet]](https://x.com/jaseweston/status/2070117091521204521)
   _An agentic data scientist that creates high quality data, converting inference compute into better training._ <sub>[Synthetic Data](README.md#synthetic-data) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement)</sub>
@@ -57,13 +69,10 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 ## 2025
 
 - **AI & Human Co-Improvement** [[paper]](https://arxiv.org/abs/2512.05356) [[tweet]](https://x.com/jaseweston/status/1996773506114101473)
-  _Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement)</sub>
+  _Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Surveys & Position Papers](README.md#surveys--position-papers)</sub>
 
 - **Experience Synthesis** [[paper]](https://arxiv.org/abs/2511.03773) [[tweets]](https://x.com/jaseweston/status/1986613046047846569)
   _Scaling training environments for RL by simulating them with reasoning LLMs._ <sub>[Agents](README.md#agents)</sub>
-
-- **RAM 2 Workshop at COLM 2025** [[website]](https://facebookresearch.github.io/RAM/workshop/COLM_2025/)
-  _Reasoning, Attention & Memory – 10 Years On: a retrospective on the decade since the first RAM workshop (NeurIPS 2015), and new directions for the next._ <sub>[Reasoning](README.md#reasoning) · [Memory & Architectures](README.md#memory--architectures)</sub>
 
 - **RESTRAIN** [[paper]](https://arxiv.org/abs/2510.02172) [[tweets]](https://x.com/jaseweston/status/1974000962219225271)
   _Self-training RL method that improves over other label-free / test-time training methods._ <sub>[Reasoning](README.md#reasoning)</sub>
@@ -134,6 +143,9 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 - **Solve & Verify** [[paper]](https://arxiv.org/abs/2502.14948)
   _A self-play framework for LLMs to learn how to code by writing code & unit tests._ <sub>[(Self-)Alignment](README.md#self-alignment)</sub>
 
+- **An Overview of LLMs for Statisticians** [[paper]](https://arxiv.org/abs/2502.17814)
+  _Survey (in The American Statistician) of where statistics can make LLMs more trustworthy, e.g. uncertainty quantification._ <sub>[Surveys & Position Papers](README.md#surveys--position-papers)</sub>
+
 - **Eval-Planner** [[paper]](https://arxiv.org/abs/2501.18099)
   _Learning powerful plan+execution CoTs for LLM-as-a-Judge critics, SOTA on RewardBench._ <sub>[Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
@@ -179,7 +191,7 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
   _LLMs that can judge their own judgments to self-improve both acting & evaluating actions._ <sub>[(Self-)Alignment](README.md#self-alignment)</sub>
 
 - **From decoding to meta-generation** [[paper]](https://arxiv.org/abs/2406.16838)
-  _Survey paper on reasoning methods._ <sub>[Reasoning](README.md#reasoning)</sub>
+  _Survey paper on reasoning methods._ <sub>[Reasoning](README.md#reasoning) · [Surveys & Position Papers](README.md#surveys--position-papers)</sub>
 
 - **Length Following** [[project]](length_instruct)
   _Method to make LLMs follow length instructions much better & remove length bias in evaluations._ <sub>[(Self-)Alignment](README.md#self-alignment)</sub>

@@ -5,7 +5,7 @@
 
 Here we list projects undertaken in the RAM framework that are shared publicly, either in the form of papers, public tasks and/or shared model code. This directory also contains subfolders for some of the projects which are housed in the RAM repo, others are maintained via external websites.
 
-**Jump to:** [Autoresearch & Co-Improvement](#autoresearch--co-improvement) · [Agents](#agents) · [Reward Models & Evaluation](#reward-models--evaluation) · [(Self-)Alignment](#self-alignment) · [Synthetic Data](#synthetic-data) · [Pre- and Mid-Training](#pre--and-mid-training) · [Reasoning](#reasoning) · [Memory & Architectures](#memory--architectures)
+**Jump to:** [Autoresearch & Co-Improvement](#autoresearch--co-improvement) · [Agents](#agents) · [Reward Models & Evaluation](#reward-models--evaluation) · [(Self-)Alignment](#self-alignment) · [Synthetic Data](#synthetic-data) · [Pre- and Mid-Training](#pre--and-mid-training) · [Reasoning](#reasoning) · [Surveys & Position Papers](#surveys--position-papers) · [Memory & Architectures](#memory--architectures)
 
 ## Autoresearch & Co-Improvement
 
@@ -18,11 +18,20 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 - **AutoInteract** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autointeract/) [[tweet]](https://x.com/jaseweston/status/2108176858520924594)
   _Trains AIs to be better collaborators via RL with simulated humans in challenging multi-turn interactions._
 
+- **Agent Plasticity** [[paper]](https://arxiv.org/abs/2610.08902)
+  _Measures how efficiently agents turn experience into held-out gains; frontier models show sharply different trajectories._
+
+- **GitSwarm** [[paper]](https://arxiv.org/abs/2610.04862)
+  _Agents build on each other's work in a shared Git repo so inference compounds; solves all 30 IMOProofBench-Advanced problems._
+
 - **AutoBenchmark** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autobench/) [[tweet]](https://x.com/jaseweston/status/2105305463784935791)
   _Agents create benchmarks automatically; human-agent collaboration gives big wins, especially in ideation._
 
 - **Unslopping AI** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/unslop/) [[tweet]](https://x.com/jaseweston/status/2104564368792854860)
   _Removes AI slop via RL with rubrics learned from the gap between expert human and model writing (RL-XAR)._
+
+- **AI Research Preference Models** [[paper]](https://arxiv.org/abs/2608.13940)
+  _Predicts which candidate solutions are most promising before running them, so AI research agents spend compute better._
 
 - **Autodata** [[paper]](https://arxiv.org/abs/2606.25996) [[blog]](https://facebookresearch.github.io/RAM/blogs/autodata/) [[tweet]](https://x.com/jaseweston/status/2070117091521204521)
   _An agentic data scientist that creates high quality data, converting inference compute into better training._
@@ -44,6 +53,15 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 - **AutoInteract** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autointeract/) [[tweet]](https://x.com/jaseweston/status/2108176858520924594)
   _Trains AIs to be better collaborators via RL with simulated humans in challenging multi-turn interactions._
 
+- **Agent Plasticity** [[paper]](https://arxiv.org/abs/2610.08902)
+  _Measures how efficiently agents turn experience into held-out gains; frontier models show sharply different trajectories._
+
+- **GitSwarm** [[paper]](https://arxiv.org/abs/2610.04862)
+  _Agents build on each other's work in a shared Git repo so inference compounds; solves all 30 IMOProofBench-Advanced problems._
+
+- **Thinking Before Thinking** [[paper]](https://arxiv.org/abs/2609.38147)
+  _Agentic meta-reasoning: a controller decides what work to build on, explore or stop, beating direct control on long runs._
+
 - **Experience Synthesis** [[paper]](https://arxiv.org/abs/2511.03773) [[tweets]](https://x.com/jaseweston/status/1986613046047846569)
   _Scaling training environments for RL by simulating them with reasoning LLMs._
 
@@ -64,11 +82,17 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 - **HackBench** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/hackbench/) [[dataset]](https://huggingface.co/datasets/facebook/hackbench) [[tweet]](https://x.com/jaseweston/status/2114709989826953719)
   _Benchmark for detecting & localizing reward hacking in autoresearch agents; frontier models fail._
 
+- **Agent Plasticity** [[paper]](https://arxiv.org/abs/2610.08902)
+  _Measures how efficiently agents turn experience into held-out gains; frontier models show sharply different trajectories._
+
 - **AutoBenchmark** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autobench/) [[tweet]](https://x.com/jaseweston/status/2105305463784935791)
   _Agents create benchmarks automatically; human-agent collaboration gives big wins, especially in ideation._
 
 - **Unslopping AI** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/unslop/) [[tweet]](https://x.com/jaseweston/status/2104564368792854860)
   _Removes AI slop via RL with rubrics learned from the gap between expert human and model writing (RL-XAR)._
+
+- **AI Research Preference Models** [[paper]](https://arxiv.org/abs/2608.13940)
+  _Predicts which candidate solutions are most promising before running them, so AI research agents spend compute better._
 
 - **RLLM** [[paper]](https://arxiv.org/abs/2603.18886) [[blog]](https://facebookresearch.github.io/RAM/blogs/rllm/) [[tweet]](https://x.com/jaseweston/status/2036119252214620513)
   _Unified Post-Training via On-Policy-Trained LM-as-RM._
@@ -229,9 +253,6 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 
 ## Reasoning
 
-- **RAM 2 Workshop at COLM 2025** [[website]](https://facebookresearch.github.io/RAM/workshop/COLM_2025/)
-  _Reasoning, Attention & Memory – 10 Years On: a retrospective on the decade since the first RAM workshop (NeurIPS 2015), and new directions for the next._
-
 #### _CoT and RL_
 
 - **Principia** [[paper]](https://arxiv.org/abs/2603.18886) [[blog]](https://facebookresearch.github.io/RAM/blogs/principia) [[tweet]](https://x.com/jaseweston/status/2040062089725645039)
@@ -289,6 +310,12 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 
 #### _inference_
 
+- **GitSwarm** [[paper]](https://arxiv.org/abs/2610.04862)
+  _Agents build on each other's work in a shared Git repo so inference compounds; solves all 30 IMOProofBench-Advanced problems._
+
+- **Thinking Before Thinking** [[paper]](https://arxiv.org/abs/2609.38147)
+  _Agentic meta-reasoning: a controller decides what work to build on, explore or stop, beating direct control on long runs._
+
 - **From decoding to meta-generation** [[paper]](https://arxiv.org/abs/2406.16838)
   _Survey paper on reasoning methods._
 
@@ -307,10 +334,18 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 - **Chain-of-Verification Reduces Hallucination** [[paper]](https://arxiv.org/abs/2309.11495)
   _Reduces hallucination by LLM self-identifying and verifying generated facts._
 
-## Memory & Architectures
+## Surveys & Position Papers
 
-- **RAM 2 Workshop at COLM 2025** [[website]](https://facebookresearch.github.io/RAM/workshop/COLM_2025/)
-  _Reasoning, Attention & Memory – 10 Years On: a retrospective on the decade since the first RAM workshop (NeurIPS 2015), and new directions for the next._
+- **AI & Human Co-Improvement** [[paper]](https://arxiv.org/abs/2512.05356) [[tweet]](https://x.com/jaseweston/status/1996773506114101473)
+  _Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence._
+
+- **An Overview of LLMs for Statisticians** [[paper]](https://arxiv.org/abs/2502.17814)
+  _Survey (in The American Statistician) of where statistics can make LLMs more trustworthy, e.g. uncertainty quantification._
+
+- **From decoding to meta-generation** [[paper]](https://arxiv.org/abs/2406.16838)
+  _Survey paper on reasoning methods._
+
+## Memory & Architectures
 
 #### _memory_
 
