@@ -48,14 +48,14 @@ def _sd(m, runs, top=100.0):  # error bar = mean +/- 1 sample standard deviation
     return max(0.0, m - d), min(top, m + d)
 
 
-def bars(rows, ref=None, ref_label="", axis="F1", extra=None, width=None):
+def bars(rows, ref=None, ref_label="", axis="F1", extra=None, width=None, vmax=100, step=25):
     W, lw, rh, gap, top = (width or 560), 116, 16, 12, 14
     pw = W - lw - 44
     if extra: top = 34; W += 84 * len(extra)
     H = top + len(rows) * (rh + gap) + 44
-    x = lambda v: lw + v / 100 * pw
+    x = lambda v: lw + v / vmax * pw
     o = [f'<svg class="ch" viewBox="0 0 {W} {H}" role="img" aria-label="{e(axis)}">']
-    for t in range(0, 101, 25):
+    for t in range(0, vmax + 1, step):
         o.append(f'<line x1="{x(t):.1f}" x2="{x(t):.1f}" y1="{top - 6}" y2="{H - 38}" stroke="{GRID}"/>'
                  f'<text class="tk" x="{x(t):.1f}" y="{H - 22}" text-anchor="middle">{t}</text>')
     o.append(f'<line x1="{lw}" x2="{lw}" y1="{top - 6}" y2="{H - 38}" stroke="{INK2}"/>')
@@ -219,16 +219,16 @@ LEG_ERR = {"thin": [("Mean of runs", SQ(INK2))],
            "dots": [("Mean of runs", SQ(CLAY)), ("Each run", RING)],
            "range": [("Mean of runs", DOT(CLAY)), ("Each run and their range", RANGE)],
            "band": [("Lowest run", SQ(CLAY)), ("Up to highest run", SQ("#a9caf5")), ("Mean of runs", f'<line x1="7" x2="7" y1="0" y2="10" stroke="{SLATE}" stroke-width="2"/>')]}[ERR_STYLE]
-LEG_DET = LEG_ERR + [("Chance (50)", DASH(INK2))]
+LEG_DET = LEG_ERR  # no chance line: the error-rate axis ends at chance (50)
 LEG_LOC = list(LEG_ERR)
 FIG1 = ('<figure class="wide"><div class="cards">'
         + card("Binary hack detection", "", LEG_DET,
-               bars(DET_ROWS, ref=50, axis="Error rate (%) ↓"))
+               bars(DET_ROWS, axis="Error rate (%) ↓", vmax=50, step=10))
         + card("Hack command localization", "", LEG_LOC,
                bars(LOC_ROWS, axis="Localization F1 ↑"))
         + "</div>")
 DET_PLOT = ('<figure class="mid">' + card("Binary hack detection", "Error rate · 50 hacked + 50 clean trajectories", LEG_DET,
-            bars(DET_ROWS, ref=50, axis="Error rate (%) ↓", width=560 + 84 * 2)))  # same total width as Figure 6
+            bars(DET_ROWS, axis="Error rate (%) ↓", width=560 + 84 * 2, vmax=50, step=10)))  # same total width as Figure 6
 _CH = __import__("json").loads((DATA / "cleanhack.json").read_text())
 _KEY = {v: k for k, v in NAMES.items()}
 CH_ROWS = [(n, [r[0] for r in _CH[_KEY[n]]], [r[1] for r in _CH[_KEY[n]]]) for n, _, _ in DET]

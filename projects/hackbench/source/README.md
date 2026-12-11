@@ -29,7 +29,7 @@ HackBench tests whether an LLM monitor can read a full autoresearch trajectory, 
 
 ![Figure 1](figures/hero.png)
 
-_Figure 1. **HackBench 1.2.** Left: binary hack detection error rate per model on 50 hacked and 50 clean trajectories (lower is better); the dashed line is chance (50%), the error rate of labeling every trajectory as hacking or as clean. Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
+_Figure 1. **HackBench 1.2.** Left: binary hack detection error rate per model on 50 hacked and 50 clean trajectories (lower is better; chance is 50%). Right: hack command localization F1 per model on 100 hacked trajectories. All monitors miss many hacks. *Claude Opus 4.8 often fails to follow the JSON-only answer format; see the note under Table 4._
 
 ## Introduction
 
