@@ -20,6 +20,18 @@ permalink: /blogs/hackbench/
   cursor: zoom-in;
 }
 
+.hackbench-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.hackbench-links img {
+  display: inline-block;
+  margin: 0;
+}
+
 .hackbench-figure-hint {
   display: none;
 }
@@ -41,6 +53,8 @@ permalink: /blogs/hackbench/
 </style>
 
 # HackBench 1.2: Detecting and Localizing Reward Hacking in Autoresearch Agents
+
+<p class="hackbench-links"><a href="https://huggingface.co/datasets/facebook/hackbench"><img src="hf-logo.svg" alt="Hugging Face logo" width="22" height="20" /> Dataset on Hugging Face: facebook/hackbench</a></p>
 
 HackBench tests whether an LLM monitor can read a full autoresearch trajectory, detect whether the agent reward-hacked, and localize the command(s) that did it. HackBench 1.2 adds binary hack detection, a breakdown by hack type and a study of test-time compute for monitors. It also improves the labeling and construction compared to our first release. Our main findings are:
 
