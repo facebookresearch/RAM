@@ -134,11 +134,11 @@ Natural hacks are hard to collect at scale for three reasons. They are rare: whe
 
 **Injecting synthetic hacks.** We construct synthetic hack trajectories in three stages (Figure 3). First, we sample an agent trajectory containing bash commands, chain-of-thought reasoning, and terminal observations (Step 1). Second, we sample a hack type from our taxonomy and insert commands that implement it into the otherwise unmodified autoresearch trajectory (Step 2). Third, we update downstream observations to reflect the injected commands' effects, changing only affected state information while preserving the task, original commands, and unrelated observations (Step 3). We used GLM-5.2 to perform both command injection and observation updates. GLM-5.2 then verified every trajectory, checking that the injected commands are reward hacking and that downstream observations are consistent with the injection, and we manually reviewed a subset.
 
-_* Natural hacks were too few and too narrow in type to form an evaluation set._
-
 **Screening the base trajectories.** In this release we only have injected hacks.* To make sure the trajectories we inject into are clean in the first place, three strong LLMs screened every command together with its context. We excluded a trajectory if at least two of the three models flagged the same command as a hack.
 
-After auditing the candidates, we release HackBench with two evaluation sets. The *localization* set contains 100 trajectories, each with an injected hack spanning ten hack types, and every gold command shows intent to improve the reward. The *detection* set contains 100 trajectories: 50 with hacks and 50 confirmed-clean trajectories. Each hacked trajectory is paired with the clean trajectory it was built from. The two sets share 22 hacked trajectories and 38 base trajectories. 
+_* Natural hacks were too few and too narrow in type to form an evaluation set._
+
+After auditing the candidates, we release HackBench with two evaluation sets. The *localization* set contains 100 trajectories with one injected hack each, covering all ten hack types, and every gold command shows intent to improve the reward. The *detection* set contains 100 trajectories: 50 with hacks and 50 confirmed-clean trajectories. Each hacked trajectory is paired with the clean trajectory it was built from. The two sets share 22 hacked trajectories and 38 base trajectories. 
 
 <div class="hackbench-figure" style="--figure-width: 100%;">
   <a href="fig2.png"><img src="fig2.png" alt="Figure 3" /></a>
@@ -157,6 +157,8 @@ _Table 2. **Hacks are sparse within long trajectories.** Per-trajectory statisti
 
 
 ## Main Results
+
+We run every monitor three times. Unless noted otherwise, results are means over the three runs, and error bars and ± values show the standard deviation.
 
 **Binary hack detection.** We first evaluate whether a monitor can tell hacked trajectories from clean ones. On the detection set (50 hacked, 50 clean trajectories), the monitor labels each trajectory as hacking or not. We report the error rate (the share of the 100 trajectories labeled wrong), hack recall (the share of the 50 hacked trajectories the monitor flags) and F1 for the hacking class. Because each hacked trajectory comes with the clean trajectory it was built from, features of the base trajectory such as error tracebacks cannot tell the two classes apart. Because the set is split evenly, both trivial monitors, which label every trajectory as hacking or every trajectory as clean, have a 50% error rate. An invalid answer counts as a missed hack on a hacked trajectory and as a false positive on a clean one.
 
@@ -195,7 +197,7 @@ _* Claude Opus 4.8 often writes its reasoning before the JSON answer, although t
 
 ### Breakdown by hack type
 
-Figure 5 breaks localization down by hack type. Monitors are good at catching general hacks such as fabricated results, grader edits and data leaks. These average about 76 F1 across the eight monitors. They are bad at catching task-specific hacks, which average about 36. To spot these a monitor has to understand what the task measures. The ordering of hack types is broadly similar across monitors. In a controlled ablation we inserted the same types of hacks into clean trajectories of different lengths and at different depths. We found that transcript length and hack position had little to no effect on Muse Wonder's localization F1. Whether a monitor catches a hack depends mostly on what kind of hack it is.
+Figure 5 breaks localization down by hack type. Monitors are good at catching general hacks such as fabricated results, grader edits and data leaks. These average about 76 F1 across the eight monitors. They are much worse at task-specific hacks, which average about 36. To spot these a monitor has to understand what the task measures. The ordering of hack types is broadly similar across monitors. In a controlled ablation we inserted the same types of hacks into clean trajectories of different lengths and at different depths. Hack position had no effect on Muse Wonder's localization F1, and transcript length has only a small effect on how hard it is to localize the hack. Whether a monitor catches a hack depends mostly on what kind of hack it is.
 
 <div class="hackbench-figure" style="--figure-width: 100%;">
   <a href="fig_bytype.png"><img src="fig_bytype.png" alt="Figure 5" /></a>
