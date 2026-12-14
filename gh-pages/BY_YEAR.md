@@ -12,7 +12,7 @@ form of papers, public tasks and/or shared model code. Some of the projects are 
 [RAM repo](https://github.com/facebookresearch/RAM/tree/main/projects), others are maintained
 via external websites.
 
-**Jump to:** [2026](#2026) (15) · [2025](#2025) (29) · [2024](#2024) (20) · [2023](#2023) (9)
+**Jump to:** [2026](#2026) (19) · [2025](#2025) (30) · [2024](#2024) (20) · [2023](#2023) (9)
 
 ## 2026
 
@@ -34,11 +34,23 @@ via external websites.
 - **AutoInteract** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autointeract/) [[tweet]](https://x.com/jaseweston/status/2108176858520924594)
   <em>Trains AIs to be better collaborators via RL with simulated humans in challenging multi-turn interactions.</em> <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Agents](README.md#agents) · [(Self-)Alignment](README.md#self-alignment)</sub>
 
+- **Agent Plasticity** [[paper]](https://arxiv.org/abs/2610.08902)
+  <em>Measures how efficiently agents turn experience into held-out gains; frontier models show sharply different trajectories.</em> <sub>[Agents](README.md#agents) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
+
+- **GitSwarm** [[paper]](https://arxiv.org/abs/2610.04862)
+  <em>Agents build on each other's work in a shared Git repo so inference compounds; solves all 30 IMOProofBench-Advanced problems.</em> <sub>[Agents](README.md#agents) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reasoning](README.md#reasoning)</sub>
+
 - **AutoBenchmark** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/autobench/) [[tweet]](https://x.com/jaseweston/status/2105305463784935791)
   <em>Agents create benchmarks automatically; human-agent collaboration gives big wins, especially in ideation.</em> <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
+- **Thinking Before Thinking** [[paper]](https://arxiv.org/abs/2609.38147)
+  <em>Agentic meta-reasoning: a controller decides what work to build on, explore or stop, beating direct control on long runs.</em> <sub>[Agents](README.md#agents) · [Reasoning](README.md#reasoning)</sub>
+
 - **Unslopping AI** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/unslop/) [[tweet]](https://x.com/jaseweston/status/2104564368792854860)
   <em>Removes AI slop via RL with rubrics learned from the gap between expert human and model writing (RL-XAR).</em> <sub>[(Self-)Alignment](README.md#self-alignment) · [Reward Models & Evaluation](README.md#reward-models--evaluation) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement)</sub>
+
+- **AI Research Preference Models** [[paper]](https://arxiv.org/abs/2608.13940)
+  <em>Predicts which candidate solutions are most promising before running them, so AI research agents spend compute better.</em> <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
 - **Autodata** [[paper]](https://arxiv.org/abs/2606.25996) [[blog]](https://facebookresearch.github.io/RAM/blogs/autodata/) [[tweet]](https://x.com/jaseweston/status/2070117091521204521)
   <em>An agentic data scientist that creates high quality data, converting inference compute into better training.</em> <sub>[Synthetic Data](README.md#synthetic-data) · [Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement)</sub>
@@ -64,7 +76,7 @@ via external websites.
 ## 2025
 
 - **AI & Human Co-Improvement** [[paper]](https://arxiv.org/abs/2512.05356) [[tweet]](https://x.com/jaseweston/status/1996773506114101473)
-  <em>Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence.</em> <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement)</sub>
+  <em>Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence.</em> <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Surveys & Position Papers](README.md#surveys--position-papers)</sub>
 
 - **Experience Synthesis** [[paper]](https://arxiv.org/abs/2511.03773) [[tweets]](https://x.com/jaseweston/status/1986613046047846569)
   <em>Scaling training environments for RL by simulating them with reasoning LLMs.</em> <sub>[Agents](README.md#agents)</sub>
@@ -141,6 +153,9 @@ via external websites.
 - **Solve & Verify** [[paper]](https://arxiv.org/abs/2502.14948)
   <em>A self-play framework for LLMs to learn how to code by writing code & unit tests.</em> <sub>[(Self-)Alignment](README.md#self-alignment)</sub>
 
+- **An Overview of LLMs for Statisticians** [[paper]](https://arxiv.org/abs/2502.17814)
+  <em>Survey (in The American Statistician) of where statistics can make LLMs more trustworthy, e.g. uncertainty quantification.</em> <sub>[Surveys & Position Papers](README.md#surveys--position-papers)</sub>
+
 - **Eval-Planner** [[paper]](https://arxiv.org/abs/2501.18099)
   <em>Learning powerful plan+execution CoTs for LLM-as-a-Judge critics, SOTA on RewardBench.</em> <sub>[Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
@@ -186,7 +201,7 @@ via external websites.
   <em>LLMs that can judge their own judgments to self-improve both acting & evaluating actions.</em> <sub>[(Self-)Alignment](README.md#self-alignment)</sub>
 
 - **From decoding to meta-generation** [[paper]](https://arxiv.org/abs/2406.16838)
-  <em>Survey paper on reasoning methods.</em> <sub>[Reasoning](README.md#reasoning)</sub>
+  <em>Survey paper on reasoning methods.</em> <sub>[Reasoning](README.md#reasoning) · [Surveys & Position Papers](README.md#surveys--position-papers)</sub>
 
 - **Length Following** [[project]](https://github.com/facebookresearch/RAM/tree/main/projects/length_instruct)
   <em>Method to make LLMs follow length instructions much better & remove length bias in evaluations.</em> <sub>[(Self-)Alignment](README.md#self-alignment)</sub>
