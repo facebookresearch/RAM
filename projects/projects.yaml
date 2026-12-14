@@ -33,7 +33,8 @@ website:
 # Order of sections and subsections in the topic view.
 # Autoresearch and Agents are pinned first; the rest are ordered most-recent-first
 # by the average date of each section's 5 newest projects (as of Nov 2026),
-# except Synthetic Data (placed by hand after (Self-)Alignment) and
+# except Synthetic Data (placed by hand after (Self-)Alignment),
+# Surveys & Position Papers (added Dec 2026, placed by hand second-to-last) and
 # Memory & Architectures (placed by hand last).
 sections:
   - title: "Autoresearch & Co-Improvement"
@@ -54,6 +55,7 @@ sections:
       - "CoT and RL"
       - "other algorithms"
       - "inference"
+  - title: "Surveys & Position Papers"
   - title: "Memory & Architectures"
     subsections:
       - "memory"
@@ -124,6 +126,26 @@ projects:
       - "Agents"
       - "(Self-)Alignment / (self-)alignment optimization techniques"
 
+  - name: "Agent Plasticity"
+    date: "2026-10"
+    links:
+      paper: https://arxiv.org/abs/2610.08902
+    blurb: "Measures how efficiently agents turn experience into held-out gains; frontier models show sharply different trajectories."
+    topics:
+      - "Agents"
+      - "Autoresearch & Co-Improvement"
+      - "Reward Models & Evaluation"
+
+  - name: "GitSwarm"
+    date: "2026-10"
+    links:
+      paper: https://arxiv.org/abs/2610.04862
+    blurb: "Agents build on each other's work in a shared Git repo so inference compounds; solves all 30 IMOProofBench-Advanced problems."
+    topics:
+      - "Agents"
+      - "Autoresearch & Co-Improvement"
+      - "Reasoning / inference"
+
   - name: "AutoBenchmark"
     date: "2026-09"
     links:
@@ -134,6 +156,15 @@ projects:
     topics:
       - "Autoresearch & Co-Improvement"
       - "Reward Models & Evaluation"
+
+  - name: "Thinking Before Thinking"
+    date: "2026-09"
+    links:
+      paper: https://arxiv.org/abs/2609.38147
+    blurb: "Agentic meta-reasoning: a controller decides what work to build on, explore or stop, beating direct control on long runs."
+    topics:
+      - "Agents"
+      - "Reasoning / inference"
 
   - name: "Unslopping AI"
     date: "2026-09"
@@ -146,6 +177,15 @@ projects:
       - "(Self-)Alignment / (self-)alignment optimization techniques"
       - "Reward Models & Evaluation"
       - "Autoresearch & Co-Improvement"
+
+  - name: "AI Research Preference Models"
+    date: "2026-08"
+    links:
+      paper: https://arxiv.org/abs/2608.13940
+    blurb: "Predicts which candidate solutions are most promising before running them, so AI research agents spend compute better."
+    topics:
+      - "Autoresearch & Co-Improvement"
+      - "Reward Models & Evaluation"
 
   - name: "Autodata"
     date: "2026-06"
@@ -166,6 +206,7 @@ projects:
     blurb: "Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence."
     topics:
       - "Autoresearch & Co-Improvement"
+      - "Surveys & Position Papers"
 
   - name: "RAM 2 Workshop at COLM 2025"
     date: "2025-10"
@@ -333,6 +374,7 @@ projects:
     blurb: "Survey paper on reasoning methods."
     topics:
       - "Reasoning / inference"
+      - "Surveys & Position Papers"
 
   - name: "System 2 Attention"
     date: "2023-11"
@@ -708,3 +750,11 @@ projects:
     blurb: "Novel MoE architecture that is very efficient during training."
     topics:
       - "Memory & Architectures / architectures"
+
+  - name: "An Overview of LLMs for Statisticians"
+    date: "2025-02"
+    links:
+      paper: https://arxiv.org/abs/2502.17814
+    blurb: "Survey (in The American Statistician) of where statistics can make LLMs more trustworthy, e.g. uncertainty quantification."
+    topics:
+      - "Surveys & Position Papers"
