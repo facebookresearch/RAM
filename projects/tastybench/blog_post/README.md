@@ -130,8 +130,10 @@ We evaluate each idea by implementing it under the same conditions for every pla
 A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise (which we measure).
 
 
-We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself? TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
-
+We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself? 
+<!--
+TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
+-->
 
 ### Task 1: Can the model recognize which ideas work?
 
