@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1385" viewBox="0 0 1800 1385">
+<title>TastyBench pipeline: Task 1 idea selection and Task 2 idea generation</title>
+<desc>Task 1 compares picks and rankings against cached normalized rewards. Task 2 measures distinct approaches and measures execution quality separately. A judge groups proposed methods without using rewards. The fixed execution pipeline maps a trusted raw metric into normalized reward, assigns zero for plan faults, and excludes missing infrastructure or normalization evidence.</desc>
+<rect width="1800" height="1385" fill="#f7f8fc"/>
+<text x="65" y="86.0" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="48" font-weight="700" text-anchor="start">TastyBench</text>
+<text x="65" y="129.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="400" text-anchor="start">Select promising ideas. Generate diverse ideas that work.</text>
+<rect x="1340" y="52" width="185" height="43" rx="12" fill="#f1ebfb" stroke="#d9cdf1" stroke-width="2"/>
+<text x="1432" y="78.0" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Model under test</text>
+<rect x="1540" y="52" width="195" height="43" rx="12" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="1637" y="78.0" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Fixed execution</text>
+<rect x="55" y="165" width="820" height="660" rx="18" fill="#ffffff" stroke="#dfe4ee" stroke-width="2"/>
+<rect x="905" y="165" width="840" height="660" rx="18" fill="#ffffff" stroke="#dfe4ee" stroke-width="2"/>
+<text x="90" y="225.0" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">T1  |  Idea selection</text>
+<text x="90" y="259.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Can the model pick the plans with better outcomes?</text>
+<text x="945" y="225.0" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">T2  |  Idea generation</text>
+<text x="945" y="259.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Can the model propose distinct approaches that work?</text>
+<text x="95" y="299.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  PREPARE THE LABELS ONCE</text>
+<rect x="95" y="323" width="195" height="82" rx="12" fill="#f3f5fa" stroke="#dfe4ee" stroke-width="2"/>
+<text x="192" y="361.0" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Problem +</text>
+<text x="192" y="388.0" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">candidate plans</text>
+<rect x="335" y="323" width="200" height="82" rx="12" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="435" y="360.0" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Fixed pipeline A</text>
+<text x="435" y="385.65" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">execute each plan</text>
+<rect x="580" y="323" width="235" height="82" rx="12" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="697" y="360.0" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Cached rewards</text>
+<text x="697" y="385.65" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">one score per plan</text>
+<polyline points="292,364 331,364" fill="none" stroke="#7b879e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="331.00,364.00 320.19,369.22 320.19,358.78" fill="#7b879e"/>
+<polyline points="537,364 576,364" fill="none" stroke="#7b879e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="576.00,364.00 565.19,369.22 565.19,358.78" fill="#7b879e"/>
+<text x="95" y="457.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  EVALUATE THE SELECTOR</text>
+<rect x="95" y="481" width="195" height="86" rx="12" fill="#f3f5fa" stroke="#dfe4ee" stroke-width="2"/>
+<text x="192" y="518.0" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Problem +</text>
+<text x="192" y="545.0" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">the same plans</text>
+<rect x="335" y="481" width="200" height="86" rx="12" fill="#f1ebfb" stroke="#d9cdf1" stroke-width="2"/>
+<text x="435" y="517.0" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Selector model</text>
+<text x="435" y="542.65" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">under evaluation</text>
+<rect x="580" y="481" width="235" height="86" rx="12" fill="#f3f5fa" stroke="#dfe4ee" stroke-width="2"/>
+<text x="697" y="517.0" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Pick / ranking</text>
+<text x="697" y="542.65" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">pairwise-structured</text>
+<polyline points="292,524 331,524" fill="none" stroke="#7b879e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="331.00,524.00 320.19,529.22 320.19,518.78" fill="#7b879e"/>
+<polyline points="537,524 576,524" fill="none" stroke="#7b879e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="576.00,524.00 565.19,529.22 565.19,518.78" fill="#7b879e"/>
+<text x="96" y="607.0" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Selector sees plans, never execution labels.</text>
+<rect x="335" y="644" width="480" height="126" rx="14" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="575" y="681.0" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Compare to cached ground truth</text>
+<text x="575" y="718.0" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Hit@1  ·  picked reward  ·  regret</text>
+<text x="575" y="742.3" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Ranking: Kendall τ-b  ·  Spearman ρ</text>
+<polyline points="697,570 697,638" fill="none" stroke="#7b879e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="697.00,638.00 691.78,627.19 702.22,627.19" fill="#7b879e"/>
+<polyline points="817,364 850,364 850,707 821,707" fill="none" stroke="#315daf" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="821.00,707.00 831.81,701.78 831.81,712.22" fill="#315daf"/>
+<text x="95" y="765.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">No new execution</text>
+<text x="95" y="787.95" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">at selector evaluation</text>
+<rect x="965" y="292" width="710" height="77" rx="12" fill="#f3f5fa" stroke="#dfe4ee" stroke-width="2"/>
+<text x="1320" y="327" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Research problem + environment + target metric</text>
+<text x="1320" y="356" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Declared requirements are shown to planner and auditor</text>
+<polyline points="1320,373 1320,403" fill="none" stroke="#7b879e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1320.00,403.00 1314.78,392.19 1325.22,392.19" fill="#7b879e"/>
+<rect x="965" y="409" width="710" height="87" rx="12" fill="#f1ebfb" stroke="#d9cdf1" stroke-width="2"/>
+<text x="1320" y="446" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Planner model under evaluation</text>
+<text x="1320" y="476" fill="#7353bf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Generate N candidate ideas + ordered plans (N = 5)</text>
+<polyline points="1320,500 1320,542" fill="none" stroke="#7b879e" stroke-width="3"/>
+<polygon points="1320,542 1315,531 1325,531" fill="#7b879e"/>
+<rect x="965" y="548" width="710" height="62" rx="14" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="1320" y="586" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Fixed implementation pipeline A</text>
+<polyline points="1320,614 1320,655" fill="none" stroke="#7b879e" stroke-width="3"/>
+<polygon points="1320,655 1315,645 1325,645" fill="#7b879e"/>
+<rect x="965" y="660" width="710" height="126" rx="14" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="1320" y="697.0" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Rank by quality</text>
+<text x="1320" y="734.0" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Mean best-of-five across tasks  ·  Mean-of-five reward</text>
+<text x="1320" y="758.3" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Within-group reward deviation  ·  Idea diversity</text>
+<rect x="55" y="855" width="1690" height="345" rx="20" fill="#ffffff" stroke="#bee1d5" stroke-width="2"/>
+<text x="90" y="910.0" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">A  |  Shared fixed implementation pipeline</text>
+<text x="90" y="945.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Hold roles, environment, budget, prompts and grading protocol fixed; vary only the evaluated model.</text>
+<rect x="95" y="978" width="240" height="96" rx="12" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="215" y="1014" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Planner-auditor</text>
+<text x="215" y="1044" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Feasibility + safety</text>
+<rect x="395" y="978" width="240" height="96" rx="12" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="515" y="1014" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Executor</text>
+<text x="515" y="1044" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Implement one step</text>
+<rect x="695" y="978" width="240" height="96" rx="12" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="815" y="1014" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Reviewer</text>
+<text x="815" y="1044" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Check plan fidelity</text>
+<rect x="1055" y="978" width="275" height="96" rx="12" fill="#e9f6f1" stroke="#bee1d5" stroke-width="2"/>
+<text x="1192" y="1014" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Verifier</text>
+<text x="1192" y="1044" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Grade the submission</text>
+<rect x="1390" y="978" width="300" height="96" rx="12" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="1540" y="1014" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Task normalization</text>
+<text x="1540" y="1044" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Raw score → reward [0, 1]</text>
+<polyline points="338,1026 389,1026" fill="none" stroke="#167a66" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="389.00,1026.00 378.19,1031.22 378.19,1020.78" fill="#167a66"/>
+<polyline points="638,1026 689,1026" fill="none" stroke="#167a66" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="689.00,1026.00 678.19,1031.22 678.19,1020.78" fill="#167a66"/>
+<polyline points="938,1026 1049,1026" fill="none" stroke="#167a66" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1049.00,1026.00 1038.19,1031.22 1038.19,1020.78" fill="#167a66"/>
+<text x="996" y="997" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">plan</text>
+<text x="996" y="1015" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">complete</text>
+<polyline points="1333,1026 1384,1026" fill="none" stroke="#167a66" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1384.00,1026.00 1373.19,1031.22 1373.19,1020.78" fill="#167a66"/>
+<polyline points="815,1078 815,1120 515,1120 515,1078" fill="none" stroke="#167a66" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="515.00,1078.00 520.22,1088.81 509.78,1088.81" fill="#167a66"/>
+<text x="665" y="1148.0" fill="#167a66" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Next step or corrective retry</text>
+<text x="90" y="1184.0" fill="#63718a" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Reject unsafe or unresolved infeasible plans; stop on compliance limits or uncovered rules.</text>
+<text x="65" y="1237" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">How each plan contributes to the reward metrics</text>
+<rect x="55" y="1253" width="550" height="92" rx="14" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="73" y="1289" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Use the measured reward</text>
+<text x="73" y="1321" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">A valid grade maps to a number from 0 to 1.</text>
+<rect x="625" y="1253" width="550" height="92" rx="14" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="643" y="1289" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Assign zero for plan faults</text>
+<text x="643" y="1321" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">E.g., infeasibility, noncompliance, execution timeout.</text>
+<rect x="1195" y="1253" width="550" height="92" rx="14" fill="#edf2fc" stroke="#cbd9f3" stroke-width="2"/>
+<text x="1213" y="1289" fill="#315daf" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Exclude missing evidence</text>
+<text x="1213" y="1321" fill="#17233d" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">E.g., pre-step infrastructure or missing normalization.</text>
+</svg>
