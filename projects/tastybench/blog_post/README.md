@@ -41,7 +41,7 @@ published: false
 }
 </style>
 
-# TastyBench: End-to-End Research Idea Evaluation
+# TastyBench: Do These Ideas _Actually_ Work?
 
 <p class="tb-subtitle"><em>Do These Ideas Actually Work?</em></p>
 
@@ -49,7 +49,7 @@ Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 **[Dataset on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
 
-**TastyBench tests whether AI models can generate research ideas that work and recognize which ideas are worth running.** Rather than judge how promising a proposal sounds, we follow its step-by-step implementation plan with a fixed execution pipeline and grade the submission with task-specific code. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench. The dataset includes the plans, their scores, and the saved rankings needed to replay the headline results.
+We introduce TastyBench, a new benchmark that evaluates AI models' ability to select (task 1) and generate (task 2) research ideas through their implemented outcomes. A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
 
 Our main contributions are:
 
