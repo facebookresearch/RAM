@@ -49,13 +49,11 @@ Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 **[Dataset on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
 
-## Overview
-
 **TastyBench tests whether AI models can generate research ideas that work and recognize which ideas are worth running.** Rather than judge how promising a proposal sounds, we follow its step-by-step implementation plan with a fixed execution pipeline and grade the submission with task-specific code. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench. The dataset includes the plans, their scores, and the saved rankings needed to replay the headline results.
 
-## Headline results
+Our main contributions are:
 
-**Task 1 — Idea selection.** Models rank five fixed plans without seeing their scores. On MLE-bench, four of five selectors were within **2.1 percentage points** of a tie-aware random pick. Opus 5.5 reached **47.1% Hit@1**, compared with **41.1%** for chance.
+— **Idea ranking task: Can models tell which ideas will work?** The selector sees five proposed methods and their implementation plans for the same task, but not their execution scores. We ask it to rank the plans, then check whether its first pick actually earned the highest reward (**Hit@1**). Ties count as hits, so the dashed line shows the chance of picking any plan tied for best. **On MLE-bench, four of five selectors came within 2.1 percentage points of chance.** Opus 5.5 had the highest observed Hit@1 at **47.1%**, against a tie-aware random baseline of **41.1%**. Even strong models struggled to identify the plans that would work best once implemented.
 
 <a id="fig-headline-task1"></a>
 
@@ -65,7 +63,7 @@ Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-**Task 2 — Idea generation.** Models propose five plans per task, and we compare the best outcome in each batch. **Muse Wonder** had the highest observed best-of-five reward on AIRS-Bench; **Kimi K3** led on MLGym and MLE-bench.
+- **Idea generation task: Can models generate ideas worth running?** Each planner proposes five ideas per task and writes an implementation plan for each. We use the same execution and grading protocol for all planners. **Best-of-five** takes the highest normalized reward in each batch and averages it across tasks. **Muse Wonder** had the highest observed score on AIRS-Bench (**0.635**); **Kimi K3** led on MLGym (**0.391**) and MLE-bench (**0.472**).
 
 <a id="fig-headline-task2"></a>
 
@@ -75,7 +73,13 @@ Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-## From ideas to outcomes
+- We show that **Generating a standout idea and spotting one are different skills.** On AIRS-Bench, Muse Spark 1.3’s best-of-five reward was higher than GPT-5.6 Sol’s (**0.619 vs. 0.560**). But when both models ranked the same candidate sets in Task 1, GPT-5.6 Sol picked a winner more often (**35.3% vs. 28.2% Hit@1**).
+
+- We **Release our pipeline** that turns proposals into measured results. A polished proposal can sound better than it performs. And if the agent implementing it switches methods when it hits a snag, even a good score can tell us little about the original idea. TastyBench is designed to separate those effects:
+
+  - **A plan makes the idea testable.** “Use an ensemble” is a suggestion. Specifying which models to train, how to combine them, and what to do within the compute budget makes it an experiment the executor can follow.
+  - **A fixed auditor, executor, and reviewer keep the comparison fair.** The auditor checks feasibility and safety before compute is spent. The executor implements one step at a time within the task budget, and the reviewer checks for changes that would turn the plan into a different experiment.
+  - **A fixed, task-specific verifier scores the submission.** Models know the target metric, but hidden evaluation data aren’t provided in their instructions. The verifier grades what was submitted, not how convincing the proposal sounded. The resulting rewards tell us how well ideas worked in Task 2 and give us the answer key for Task 1.
 
 <a id="fig-pipeline"></a>
 
@@ -86,6 +90,8 @@ Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
 _Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades submissions; approach-diversity judges group methods without seeing the grades._
+
+- Finally, we **Release TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings needed to replay the headline results.
 
 ## Why evaluate an idea end to end?
 
