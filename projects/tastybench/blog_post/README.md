@@ -41,7 +41,7 @@ published: true
 }
 </style>
 
-# TastyBench: Do These Ideas _Actually_ Work?
+# TastyBench: Do These Research Ideas _Actually_ Work?
 
 <p class="tb-subtitle"><em>An end-to-end research idea evaluation benchmark for measuring whether ideas *actually* work</em></p>
 
@@ -111,7 +111,7 @@ Our main contributions are:
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades submissions; approach-diversity judges group methods without seeing the grades._
+_Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
 -->
 
 
@@ -139,9 +139,13 @@ A selector receives the problem and each candidate’s proposed method and imple
 
 We compare the selector’s ranking with the saved execution rewards for those exact plans: **Hit@1** tells us how often the selector finds a best idea. **Picked normalized reward** tells us how well the chosen idea performed, and **regret** tells us how much reward the selector left on the table. A near miss and a poor pick both score zero on Hit@1, but their regrets can be very different. The full-ranking metrics assess what happens beyond the top pick: Kendall’s τ-b measures ordering agreement with ties, Spearman’s ρ compares rank positions, and pairwise agreement counts how often the selector correctly orders two ideas with different rewards.
 
+
+<details markdown="1">
+<summary>Further Details</summary>
 A tied maximum counts as a correct pick. With five scored ideas, a uniform random pick has Hit@1 equal to the fraction tied for best, picked reward equal to the group mean, and expected regret equal to the best reward minus the mean. A uniform random ranking has expected Kendall’s τ-b and Spearman’s ρ of 0 and expected pairwise agreement of 0.5, on groups where those metrics are defined. An all-tied group has no ranking to recover. [Definitions, ranges, and baselines](../docs/TASK1_RESULTS.md#metrics-and-denominators).
 
 Task 1 evaluates selectors using scores saved when the benchmark plans were executed. The reported runs use **one canonical whole-group order** and balance A/B placement within each pair. A separate experiment with multiple whole-group orders would measure sensitivity to how the full set is presented.
+</details>
 
 ### Task 2: Can the model generate ideas that work?
 
@@ -149,7 +153,11 @@ A planner receives the research problem, environment, and target metric, then pr
 
 For **execution quality**, **mean best-of-five normalized reward** measures how strong the best idea in each batch tends to be: one standout can lift it. **Mean-of-five** measures the quality of a typical idea in the batch, and **within-group reward spread** measures how much performance varies across the five ideas for the same task. A small spread can mean all five ideas are strong or all five are weak, so we measure it alongside the mean.
 
-**Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas. [Definitions and ranges](../docs/TASK2_RESULTS.md#metrics-and-limits).
+
+<details markdown="1">
+<summary>Further Details</summary>
+**Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas. 
+</details>
 
 The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Another could choose well among existing plans without generating equally strong ones. Evaluating both makes that distinction clear.
 
@@ -163,7 +171,7 @@ The two tasks measure different abilities. A model could generate an excellent p
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 1. **From ideas to outcomes.** Task 1 evaluates ranking ideas via pre-computed execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades submissions; approach-diversity judges group methods without seeing the grades._
+_Figure 1.  **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
 
 
 ## Keeping the implementation faithful
@@ -182,9 +190,10 @@ The reviewer checks whether the implementation follows the proposed method. The 
 
 A failure can itself be informative: a plan may be infeasible, unsafe, noncompliant, or unable to finish within its stated budget. The scoring policy treats an infrastructure failure before the first executor step as missing evidence and records failures after implementation begins under the stated outcome rules.
 
-## A bank spanning three research settings
+## The TastyBench Pipeline can be used to evaluate ideas in various research settings
 
-The benchmark bank contains **2,325 plans across 93 tasks**. Each of five planners generated five plans per task:
+The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
+The released benchmark bank contains **2,325 plans across 93 tasks**. Each of five planners generated five plans per task:
 
 - **[MLGym](https://arxiv.org/abs/2502.14499):** 14 task configurations and 350 plans across diverse ML research settings.
 - **[AIRS-Bench](https://arxiv.org/abs/2602.06855):** 17 configurations and 425 plans derived from machine-learning research tasks.
