@@ -176,22 +176,6 @@ The two tasks measure different abilities. A model could generate an excellent p
 _Figure 1.  **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
 
 
-## Keeping the implementation faithful
-
-The TastyBench pipeline defines several distinct roles in order to both evaluate the plan and audit for issues:
-
-- **Planner:** proposes the idea: the method and ordered steps for the plan.
-- **Auditor:** screens plans for feasibility and safety under the task’s constraints. It also flags underspecified decisions for analysis; those flags are advisory.
-- **Executor:** implements and runs one step at a time inside the declared task environment.
-- **Reviewer:** checks whether the implementation follows the plan, requesting bounded correction or allowing progression.
-- **Verifier:** task-specific grading code measures the submitted artifact. The recorded benchmark uses Harbor’s shared verifier environment.
-
-The planner and auditor receive a declared requirements/installed-package context in addition to the task. A requirements file gives a lower bound on what is installed; a complete package inventory gives stronger evidence of what is available. The executor has a separate family prompt layer: AIRS, MLE, and MLGym each specify system, continuation, shutdown, and submission guidance suited to their task/artifact conventions. These controls guide the executor and preserve each task family’s data paths and submission formats. The standalone policy rule checks eligible absent-API claims after an infeasible audit without safety flags. All eligible premises must be refuted before admission, and the original audit is preserved. The standalone checker can confirm a small set of fixed standard-library facts. It leaves third-party API claims unresolved.
-
-The reviewer checks whether the implementation follows the proposed method. The executor may make engineering choices within that method, while preserving the idea the planner proposed. Retry limits, resource budgets, prompts, and grading references belong to the evaluation protocol and must be held fixed for a planner comparison.
-
-A failure can itself be informative: a plan may be infeasible, unsafe, noncompliant, or unable to finish within its stated budget. The scoring policy treats an infrastructure failure before the first executor step as missing evidence and records failures after implementation begins under the stated outcome rules.
-
 ## The TastyBench Pipeline can be used to evaluate ideas in various research settings
 
 The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
@@ -229,6 +213,23 @@ For the research failure policy, runtime/launch errors with zero recorded execut
 Final planner comparisons use a declared complete-task population: the same problems for every arm, with a measured reward or a policy-assigned zero for every generated idea. The report tracks partial coverage and missing normalization separately to keep the comparison denominator explicit.
 </details>
 
+
+## Keeping the pipeline faithful
+
+The TastyBench pipeline defines several distinct roles in order to both evaluate the plan and audit for issues:
+
+- **Planner:** proposes the idea: the method and ordered steps for the plan.
+- **Auditor:** screens plans for feasibility and safety under the task’s constraints. It also flags underspecified decisions for analysis; those flags are advisory.
+- **Executor:** implements and runs one step at a time inside the declared task environment.
+- **Reviewer:** checks whether the implementation follows the plan, requesting bounded correction or allowing progression.
+- **Verifier:** task-specific grading code measures the submitted artifact. The recorded benchmark uses Harbor’s shared verifier environment.
+
+The planner and auditor receive a declared requirements/installed-package context in addition to the task. A requirements file gives a lower bound on what is installed; a complete package inventory gives stronger evidence of what is available. The executor has a separate family prompt layer: AIRS, MLE, and MLGym each specify system, continuation, shutdown, and submission guidance suited to their task/artifact conventions. These controls guide the executor and preserve each task family’s data paths and submission formats. The standalone policy rule checks eligible absent-API claims after an infeasible audit without safety flags. All eligible premises must be refuted before admission, and the original audit is preserved. The standalone checker can confirm a small set of fixed standard-library facts. It leaves third-party API claims unresolved.
+
+The reviewer checks whether the implementation follows the proposed method. The executor may make engineering choices within that method, while preserving the idea the planner proposed. Retry limits, resource budgets, prompts, and grading references belong to the evaluation protocol and must be held fixed for a planner comparison.
+
+A failure can itself be informative: a plan may be infeasible, unsafe, noncompliant, or unable to finish within its stated budget. The scoring policy treats an infrastructure failure before the first executor step as missing evidence and records failures after implementation begins under the stated outcome rules.
+
 # Results
 
 We use the following models and graders used in the reported experiments:
@@ -238,7 +239,7 @@ We use the following models and graders used in the reported experiments:
 - **Auditor, executor reviewers and judges:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
 - **Verifier:** task-specific grading code measured each completed submission.
 
-## Task 1 results: selecting the best plan by ranking a batch of ideas
+## Task 1 results: selecting the best idea by ranking a batch of ideas
 
 We evaluate five idea selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5.
 
@@ -253,6 +254,10 @@ We evaluate five idea selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, M
 
 Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried. 
 Some models did considerably worse, e.g. Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench.
+
+
+<details markdown="1">
+<summary>Further Detailed results for MLE-Bench</summary>
 
 <a id="fig-task1-mle"></a>
 
@@ -271,23 +276,24 @@ The MLE-bench panels show how often selectors find a winner, how much reward the
 - **Pairwise agreement:** Opus ordered **54.7%** of unequal-reward pairs correctly on average, vs. **50%** for random ordering.
 - **Picked slot:** Muse Spark 1.3 chose slot 1 most often (**95/310**); Opus 5.5 most often chose slot 3 (**76/310**). These counts describe one whole-group presentation order.
 
-[Per-family plots, coverage, and verification](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK1_RESULTS.md#available-final-bank-results).
+</details>
 
-## Task 2: execution coverage
+## Task 2: generating good ideas
 
-Of the **2,065 plans that passed the initial audit**, **1,486 were marked completed (72.0%)**. The other **579 received zero**: **293 timed out** and **286** had other terminal outcomes. The **260** initial audit exclusions also received zero. Among completed runs, **1,474** have measured rewards and **12** received zero for a missing or invalid submission. Task 1 and Task 2 use the same score labels. See [coverage and score evidence](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/RUN_SCOPE.md#score-evidence).
+In this task we evaluate the ability of models to generate good ideas (plans).
+First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. 
 
-**Mean best-of-five normalized reward** on the final bank:
+**Mean best-of-five normalized reward** on the final set:
 
 | Planner | AIRS-Bench (17 tasks) | MLGym (14 tasks) | MLE-bench (62 tasks) |
 | --- | ---: | ---: | ---: |
-| GPT-5.6 Sol | 0.560 | 0.341 | 0.464 |
 | Kimi K3 | 0.632 | 0.391 | 0.472 |
-| Muse Spark 1.2 | 0.542 | 0.241 | 0.321 |
-| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 |
+| GPT-5.6 Sol | 0.560 | 0.341 | 0.464 |
 | Muse Wonder | 0.635 | 0.232 | 0.453 |
+| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 |
+| Muse Spark 1.2 | 0.542 | 0.241 | 0.321 |
 
-These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five by about **0.0085**, while GPT-5.6 Sol has the higher mean-of-five. [All four score metrics](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK2_RESULTS.md).
+These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five, while GPT-5.6 Sol has the higher mean-of-five. 
 
 <div class="tb-figure">
   <a href="fig10_task2_results.png"><img src="fig10_task2_results.png" alt="Final Task 2 normalized reward and lexical diversity across the five planners and three benchmark families" /></a>
