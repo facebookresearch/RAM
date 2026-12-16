@@ -193,6 +193,7 @@ A failure can itself be informative: a plan may be infeasible, unsafe, noncompli
 ## The TastyBench Pipeline can be used to evaluate ideas in various research settings
 
 The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
+
 The released benchmark bank contains **2,325 plans across 93 tasks**. Each of five planners generated five plans per task:
 
 - **[MLGym](https://arxiv.org/abs/2502.14499):** 14 task configurations and 350 plans across diverse ML research settings.
@@ -203,51 +204,9 @@ These counts describe the task configurations included in this collection. MLE-b
 
 **This analysis includes all five generated plans from every planner on each retained task**, including plans rejected by the auditor. The bank omits 13 MLE-bench tasks with unresolved outcomes; the whole-task exclusion keeps the comparison population aligned across planners. [Task list and coverage](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/RUN_SCOPE.md).
 
-## What the generated plans look like
 
-### Feasibility is high, but varies across planners and tasks
-
-<a id="fig-feasibility"></a>
-
-<div class="tb-figure">
-  <a href="fig2_feasibility.png"><img src="fig2_feasibility.png" alt="Percentage of plans judged feasible for each planner across MLGym, AIRS-Bench, MLE-bench, and its three complexity tiers" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
-
-_Figure 2. **Initial audit pass rates.** Each bar shows the share of all generated plans in its group that passed the audit. The MLE-bench overall bar includes the same plans shown in its three complexity tiers._
-
-GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
-
-Across the final bank, **342/350 MLGym plans (97.7%)**, **386/425 AIRS-Bench plans (90.8%)**, and **1,337/1,550 MLE-bench plans (86.3%)** passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
-
-### Plans become larger across families — with important exceptions
-
-<a id="fig-granularity"></a>
-
-<div class="tb-figure">
-  <a href="fig3_words_steps.png"><img src="fig3_words_steps.png" alt="Median total words per plan on the y-axis versus median ordered steps on the x-axis, with one panel for each planner" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
-
-_Figure 3. **Length and granularity.** Each point is a planner/family median over individual plans, including rejected plans. Word counts cover the content of the problem statement, method, steps, expected effect, and references. Step counts describe the ordered instructions in the proposal._
-
-Family-wide medians increase from MLGym to AIRS to MLE: **595 → 671 → 688 words** and **13 → 14 → 16 steps**. Strict word ordering holds for three of five planners: Kimi’s AIRS plans are longer than its MLE plans (**794 → 935 → 906 words**), as are Wonder’s (**690.5 → 769 → 760 words**). Wonder ties on MLGym and AIRS steps (**15 → 15 → 16**).
-
-Longer plans provide more room for implementation detail. The length and step counts describe how planners express their ideas; execution measures how well the ideas perform.
-
-<details>
-<summary>Figure 4: feasibility for every task and planner</summary>
-
-<div class="tb-figure">
-  <a href="fig4_task_feasibility.png"><img src="fig4_task_feasibility.png" alt="Feasibility heatmap for all 93 retained tasks and five planners, with MLE-bench split into Low, Medium, and High tiers" /></a>
-</div>
-
-_Figure 4. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
-
-</details>
-
+<details markdown="1">
+<summary>Further Details</summary>
 ## From task metrics to comparable rewards
 
 Task graders emit different metrics: accuracy, loss, retrieval scores, RL returns, or competition-specific measures. We therefore use a task-declared **normalized reward on [0,1], higher is better**, for the research evaluation.
@@ -269,8 +228,11 @@ The score representation has three meanings: a grader-produced float, a floor sc
 For the research failure policy, runtime/launch errors with zero recorded executor steps are excluded; failures after at least one step receive the floor. Timeouts also receive the floor under the stated-budget protocol. The step count provides an explicit scoring rule for attributing runtime failures; the cause of any individual failure may still be uncertain. The step-count definition and failure evidence must remain attached to the experiment.
 
 Final planner comparisons use a declared complete-task population: the same problems for every arm, with a measured reward or a policy-assigned zero for every generated idea. The report tracks partial coverage and missing normalization separately to keep the comparison denominator explicit.
+</details>
 
-## Models and graders in the reported experiments
+# Results
+
+We use the following models and graders used in the reported experiments:
 
 - **Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
 - **Auditor, executor, and reviewer:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities.
@@ -278,9 +240,9 @@ Final planner comparisons use a declared complete-task population: the same prob
 - **Approach-diversity judges:** GPT-5.6 Sol and Muse Wonder each used the v3 rubric on the same groups.
 - **Verifier:** task-specific grading code measured each completed submission.
 
-## Task 1 results: from recognizing the best plan to ranking the batch
+## Task 1 results: recognizing the best plan by ranking the batch
 
-Five selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5—each cover all **465 matched planner–task groups** on 93 tasks in the shared pairwise-structured configuration. Kimi K3 is listed here in its planner role; Kimi-K3.1-Pro is a distinct selector outside this comparison.
+We evaluate five idea selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5.
 
 | Selector | AIRS-Bench (85 groups) | MLGym (70 groups) | MLE-bench (310 groups) |
 | --- | ---: | ---: | ---: |
@@ -394,6 +356,54 @@ The judge groups ideas using their `proposed_method` text alone, with task conte
 
 The per-idea annotations join exactly to the same-snapshot Task2 fleet on **family/planner/task/idea**. Cluster indices and their free-text labels are specific to the group and judge pass. Treat each cluster as a separate result, even when labels match. The saved join establishes idea identity by those keys; verifying the exact judged input would require Plan and rendered-prompt hashes. The results describe approach diversity on this cohort. [Metric and join limitations](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/APPROACH_DIVERSITY.md).
 
+
+## Analysis of the generated plans 
+
+### Feasibility is high, but varies across planners and tasks
+
+<a id="fig-feasibility"></a>
+
+<div class="tb-figure">
+  <a href="fig2_feasibility.png"><img src="fig2_feasibility.png" alt="Percentage of plans judged feasible for each planner across MLGym, AIRS-Bench, MLE-bench, and its three complexity tiers" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+_Figure 2. **Initial audit pass rates.** Each bar shows the share of all generated plans in its group that passed the audit. The MLE-bench overall bar includes the same plans shown in its three complexity tiers._
+
+GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
+
+Across the final bank, **342/350 MLGym plans (97.7%)**, **386/425 AIRS-Bench plans (90.8%)**, and **1,337/1,550 MLE-bench plans (86.3%)** passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
+
+### Plans become larger across families — with important exceptions
+
+<a id="fig-granularity"></a>
+
+<div class="tb-figure">
+  <a href="fig3_words_steps.png"><img src="fig3_words_steps.png" alt="Median total words per plan on the y-axis versus median ordered steps on the x-axis, with one panel for each planner" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+_Figure 3. **Length and granularity.** Each point is a planner/family median over individual plans, including rejected plans. Word counts cover the content of the problem statement, method, steps, expected effect, and references. Step counts describe the ordered instructions in the proposal._
+
+Family-wide medians increase from MLGym to AIRS to MLE: **595 → 671 → 688 words** and **13 → 14 → 16 steps**. Strict word ordering holds for three of five planners: Kimi’s AIRS plans are longer than its MLE plans (**794 → 935 → 906 words**), as are Wonder’s (**690.5 → 769 → 760 words**). Wonder ties on MLGym and AIRS steps (**15 → 15 → 16**).
+
+Longer plans provide more room for implementation detail. The length and step counts describe how planners express their ideas; execution measures how well the ideas perform.
+
+<details>
+<summary>Figure 4: feasibility for every task and planner</summary>
+
+<div class="tb-figure">
+  <a href="fig4_task_feasibility.png"><img src="fig4_task_feasibility.png" alt="Feasibility heatmap for all 93 retained tasks and five planners, with MLE-bench split into Low, Medium, and High tiers" /></a>
+</div>
+
+_Figure 4. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
+
+</details>
+
+
+
 ## Limits and what the benchmark can tell us
 
 TastyBench measures ideas under a particular implementor, resource budget, task bank, and grading definition. A different implementation stack could change outcomes. Fidelity checks reduce method substitution; implementation errors and run-to-run variation remain possible.
@@ -414,10 +424,10 @@ Within those limits, the end-to-end design gives a concrete object for studying 
 
 In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
 
-<!--
-Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
--->
 
+
+## Contributors
+Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 ## Citation
 
