@@ -47,6 +47,36 @@ published: false
 
 Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
+**[Dataset on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
+
+## Overview
+
+**TastyBench tests whether AI models can generate research ideas that work and recognize which ideas are worth running.** Rather than judge how promising a proposal sounds, we follow its step-by-step implementation plan with a fixed execution pipeline and grade the submission with task-specific code. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench. The dataset includes the plans, their scores, and the saved rankings needed to replay the headline results.
+
+## Headline results
+
+**Task 1 — Idea selection.** Models rank five fixed plans without seeing their scores. On MLE-bench, four of five selectors were within **2.1 percentage points** of a tie-aware random pick. Opus 5.5 reached **47.1% Hit@1**, compared with **41.1%** for chance.
+
+<a id="fig-headline-task1"></a>
+
+<div class="tb-figure">
+  <a href="tastybench-task1-hit-at-1.svg"><img src="tastybench-task1-hit-at-1.png" alt="Task 1 Hit@1 for five selectors across three benchmark families. Dashed lines show tie-aware chance. On MLE-bench, scores range from 39.0% to 47.1%, with chance at 41.1%." width="1856" height="744" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+**Task 2 — Idea generation.** Models propose five plans per task, and we compare the best outcome in each batch. **Muse Wonder** had the highest observed best-of-five reward on AIRS-Bench; **Kimi K3** led on MLGym and MLE-bench.
+
+<a id="fig-headline-task2"></a>
+
+<div class="tb-figure">
+  <a href="tastybench-task2-best-of-five.svg"><img src="tastybench-task2-best-of-five.png" alt="Task 2 mean best-of-five normalized reward for five planners. Muse Wonder leads AIRS-Bench at 0.635; Kimi K3 leads MLGym at 0.391 and MLE-bench at 0.472." width="1856" height="744" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+## From ideas to outcomes
+
 <a id="fig-pipeline"></a>
 
 <div class="tb-figure">
@@ -56,14 +86,6 @@ Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
 _Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades submissions; approach-diversity judges group methods without seeing the grades._
-
-## Overview
-
-An AI model can produce a research proposal that sounds plausible, explains a method clearly, and promises a useful improvement. Implementation tests those promises. It can expose missing decisions, unrealistic compute assumptions, or disappointing performance on the target metric.
-
-We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** and **generate** research ideas through their implemented outcomes. For each candidate, the planner supplies both a research idea and a detailed implementation plan. A fixed executor pipeline follows the plan, and a task-specific grader measures the result.
-
-This separates two questions that are easy to conflate: can a model recognize the better ideas in a set, and can it generate better ideas itself? TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
 
 ## Why evaluate an idea end to end?
 
