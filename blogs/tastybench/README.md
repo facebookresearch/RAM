@@ -2,7 +2,7 @@
 title: "TastyBench: End-to-End Research Idea Evaluation — Do These Ideas Actually Work?"
 description: "TastyBench evaluates AI-generated research ideas by implementing them with a fixed pipeline and measuring their outcomes, separating idea selection from idea generation."
 permalink: /blogs/tastybench/
-published: false
+published: true
 ---
 
 <style>
