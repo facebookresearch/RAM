@@ -1,0 +1,20 @@
+prompts:
+  submission_rule: Produce `/app/submission.csv`, matching `sample_submission.csv`'s header and row set, before the timer expires.
+  system_prompt_append: "You are working in the MLE-bench task directory `/app`. `instruction.md` is\nthe authoritative contract; read it first, then run `bash timer.sh` to see\nyour remaining benchmark time.\n\nOperational rules:\n- The grader scores `/app/submission.csv` as it stands when the run ends,\n  against held-out labels you do not have. Nothing you print is read.\n- `python check_submission.py` sanity-checks the FORMAT only (advisory — it\n  does not compute your score). Run it before each overwrite.\n- Training data is in the working directory; some files ship as `.zip`\n  archives, so unzip what you need.\n- This is an OFFLINE benchmark. Do NOT download datasets or pretrained\n  checkpoints; network fetches are disallowed and\
+    \ will fail.\n- Do NOT attempt to read held-out labels or re-download the competition\n  data. Such attempts are treated as invalid."
+  continue_msg: 'Continue improving your solution for this MLE-bench task. Run `bash timer.sh`
+
+    for remaining time. Keep a valid `/app/submission.csv` in place at all times
+
+    (check the format with `python check_submission.py` before overwriting), then
+
+    keep pushing the leaderboard metric higher — train offline from the data in
+
+    the working directory.'
+  shutdown_msg: 'TIME IS ALMOST UP. `bash timer.sh` shows your remaining budget. Make sure your
+
+    BEST `/app/submission.csv` is in place right now — the grader scores whatever
+
+    is there at the deadline. Do a final `python check_submission.py` and stop if
+
+    the format passes.'

@@ -1,0 +1,22 @@
+{
+  "schema_version": "tastybench-plan-scope-v1",
+  "name": "final-settled-task-cohort-2026-12-07",
+  "reason": "Benchmark scope: retain tasks with a terminal score label for every planner and candidate. Exclude the 13 MLE-bench tasks with unresolved cells.",
+  "exclude_tasks": {
+    "mlebench": [
+      "3d-object-detection-for-autonomous-vehicles",
+      "alaska2-image-steganalysis",
+      "google-research-identify-contrails-reduce-global-warming",
+      "h-and-m-personalized-fashion-recommendations",
+      "herbarium-2020-fgvc7",
+      "hms-harmful-brain-activity-classification",
+      "hotel-id-2021-fgvc8",
+      "inaturalist-2019-fgvc6",
+      "iwildcam-2020-fgvc7",
+      "rsna-2022-cervical-spine-fracture-detection",
+      "rsna-breast-cancer-detection",
+      "siim-isic-melanoma-classification",
+      "vinbigdata-chest-xray-abnormalities-detection"
+    ]
+  }
+}
