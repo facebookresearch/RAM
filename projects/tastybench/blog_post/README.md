@@ -57,11 +57,11 @@ An AI model can produce a research proposal that sounds plausible, explains a me
 We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** (task 1) and **generate** (task 2) research ideas through their end-to-end implemented outcomes.  A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
 
 Our main contributions:
-- The TastyBench pipeline can be applied to underlying research tasks of choice -- and can hence be updated to remain challenging to frontier models.
+- The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
 - In our evaluations we find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance. 
 - Further, delivering a standout idea amongst multiple attempts is a different skill to delivering a set of relatively good ideas -- idea diversity matters, and current models could do better, e.g. multiple proposals tend to explore very similar approaches.
 
-We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings needed to replay the headline results.
+We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
 
 <!--
@@ -168,13 +168,13 @@ _Figure 1. **From ideas to outcomes.** Task 1 evaluates ranking ideas via pre-co
 
 ## Keeping the implementation faithful
 
-The pipeline has distinct roles:
+The TastyBench pipeline defines several distinct roles in order to both evaluate the plan and audit for issues:
 
-- **Planner:** proposes the method and ordered steps.
+- **Planner:** proposes the idea: the method and ordered steps for the plan.
 - **Auditor:** screens plans for feasibility and safety under the task’s constraints. It also flags underspecified decisions for analysis; those flags are advisory.
 - **Executor:** implements and runs one step at a time inside the declared task environment.
 - **Reviewer:** checks whether the implementation follows the plan, requesting bounded correction or allowing progression.
-- **Verifier:** task-specific grading code measures the submitted artifact. The recorded benchmark used Harbor’s shared verifier environment. The diagram shows the logical grading step in the recorded workflow.
+- **Verifier:** task-specific grading code measures the submitted artifact. The recorded benchmark uses Harbor’s shared verifier environment.
 
 The planner and auditor receive a declared requirements/installed-package context in addition to the task. A requirements file gives a lower bound on what is installed; a complete package inventory gives stronger evidence of what is available. The executor has a separate family prompt layer: AIRS, MLE, and MLGym each specify system, continuation, shutdown, and submission guidance suited to their task/artifact conventions. These controls guide the executor and preserve each task family’s data paths and submission formats. The standalone policy rule checks eligible absent-API claims after an infeasible audit without safety flags. All eligible premises must be refuted before admission, and the original audit is preserved. The standalone checker can confirm a small set of fixed standard-library facts. It leaves third-party API claims unresolved.
 
