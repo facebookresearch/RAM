@@ -137,7 +137,7 @@ TastyBench makes each question an explicit evaluation task and connects both to 
 
 ### Task 1: Can the model recognize which ideas work?
 
-A selector receives the problem and each candidate’s proposed method and implementation plan, without seeing the execution scores. The comparison uses **pairwise-structured** selection: both A/B orientations are judged for each pair, and preferences are aggregated into a ranking.
+A selector receives the problem and each candidate’s proposed method and implementation plan, without seeing the execution scores. The comparison uses **pairwise** selection: both A/B orientations are judged for each pair, and preferences are aggregated into a ranking.
 
 We compare the selector’s ranking with the saved execution rewards for those exact plans: **Hit@1** tells us how often the selector finds a best idea. **Picked normalized reward** tells us how well the chosen idea performed, and **regret** tells us how much reward the selector left on the table. A near miss and a poor pick both score zero on Hit@1, but their regrets can be very different. The full-ranking metrics assess what happens beyond the top pick: Kendall’s τ-b measures ordering agreement with ties, Spearman’s ρ compares rank positions, and pairwise agreement counts how often the selector correctly orders two ideas with different rewards.
 
@@ -151,7 +151,7 @@ Task 1 evaluates selectors using scores saved when the benchmark plans were exec
 
 ### Task 2: Can the model generate ideas that work?
 
-A planner receives the research problem, environment, and target metric, then proposes five independent ideas and writes an implementation plan for each. The fixed pipeline follows each plan independently to test its proposed method.
+A planner receives the research problem, environment, and target metric, then proposes (generates) five independent ideas and writes an implementation plan for each. The fixed pipeline follows each plan independently to test its proposed method.
 
 For **execution quality**, **mean best-of-five normalized reward** measures how strong the best idea in each batch tends to be: one standout can lift it. **Mean-of-five** measures the quality of a typical idea in the batch, and **within-group reward spread** measures how much performance varies across the five ideas for the same task. A small spread can mean all five ideas are strong or all five are weak, so we measure it alongside the mean.
 
@@ -236,10 +236,9 @@ Final planner comparisons use a declared complete-task population: the same prob
 
 We use the following models and graders used in the reported experiments:
 
-- **Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
-- **Auditor, executor, and reviewer:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities.
-- **Task 1 selectors:** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, and Opus 5.5 ranked the saved plans in all three families.
-- **Approach-diversity judges:** GPT-5.6 Sol and Muse Wonder each used the v3 rubric on the same groups.
+- **Idea Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
+- **Idea Selectors (task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, and Opus 5.5 ranked the saved plans in all three families.
+- **Auditor, executor reviewers and judges:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
 - **Verifier:** task-specific grading code measured each completed submission.
 
 ## Task 1 results: recognizing the best plan by ranking the batch
