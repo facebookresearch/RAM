@@ -1,5 +1,5 @@
 ---
-title: "Do These Ideas Actually Work? End-to-End Research Idea Evaluation with TastyBench"
+title: "TastyBench: End-to-End Research Idea Evaluation — Do These Ideas Actually Work?"
 description: "TastyBench evaluates AI-generated research ideas by implementing them with a fixed pipeline and measuring their outcomes, separating idea selection from idea generation."
 permalink: /blogs/tastybench/
 published: false
@@ -41,9 +41,11 @@ published: false
 }
 </style>
 
-# Do These Ideas Actually Work?
+# TastyBench: End-to-End Research Idea Evaluation
 
-<p class="tb-subtitle"><em>End-to-End Research Idea Evaluation with TastyBench</em></p>
+<p class="tb-subtitle"><em>Do These Ideas Actually Work?</em></p>
+
+Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 <a id="fig-pipeline"></a>
 
@@ -347,3 +349,17 @@ Within those limits, the end-to-end design gives a concrete object for studying 
 **Why measure both?** Generating strong candidates and recognizing them are distinct. On AIRS-Bench, Muse Spark 1.3’s plans had a higher mean best-of-five reward than GPT-5.6 Sol’s (**0.619 vs. 0.560**). In the separate selection task, GPT-5.6 Sol more often identified a best plan when both selectors ranked the same groups from all five planners (**35.3% vs. 28.2% Hit@1**). These are point estimates for the tested tasks and five-idea budget, not a general ranking of the models.
 
 In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
+
+## Citation
+
+If you use TastyBench in your work, please cite the benchmark blog post:
+
+```bibtex
+@misc{golovneva2026tastybench,
+  title        = {{TastyBench}: End-to-End Research Idea Evaluation -- Do These Ideas Actually Work?},
+  author       = {Olga Golovneva and Eryk Helenowski and Han Fang and Ilia Kulikov and Jason Weston},
+  year         = {2026},
+  howpublished = {Blog post},
+  url          = {https://facebookresearch.github.io/RAM/blogs/tastybench/}
+}
+```

@@ -1,5 +1,7 @@
 # TastyBench: End-to-End Research Idea Evaluation --  *Do These Ideas Actually Work?*
 
+Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
+
 We introduce TastyBench, a new benchmark that evaluates AI models' ability to **select** (task 1) and **generate** (task 2) research ideas through their implemented outcomes. A planner receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan. A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs. TastyBench evaluates through measured performance rather than using expert ratings, conference acceptance, or citation counts as proxies for whether the idea works, as in other proposed approaches.
 
 This standalone package provides offline evaluation, public-provider planning/auditing/selection, and prepared-task preflight for public Harbor. The [blog](blog_post/README.md) explains the motivation, methods, and findings. This README covers the benchmark, runnable workflows, and results.
@@ -224,3 +226,17 @@ uv run --no-sync isort --check-only tastybench tests examples scripts
 ```
 
 The source code is MIT-licensed. The generated plan dataset is distributed separately under CC BY-NC 4.0 and the dataset’s access conditions; upstream task data retain their own terms.
+
+## Citation
+
+If you use TastyBench in your work, please cite the benchmark blog post:
+
+```bibtex
+@misc{golovneva2026tastybench,
+  title        = {{TastyBench}: End-to-End Research Idea Evaluation -- Do These Ideas Actually Work?},
+  author       = {Olga Golovneva and Eryk Helenowski and Han Fang and Ilia Kulikov and Jason Weston},
+  year         = {2026},
+  howpublished = {Blog post},
+  url          = {https://facebookresearch.github.io/RAM/blogs/tastybench/}
+}
+```
