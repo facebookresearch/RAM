@@ -202,9 +202,6 @@ The released benchmark bank contains **2,325 plans across 93 tasks**. Each of fi
 - **[AIRS-Bench](https://arxiv.org/abs/2602.06855):** 17 configurations and 425 plans derived from machine-learning research tasks.
 - **[MLE-bench](https://arxiv.org/abs/2410.07095):** 62 competition configurations and 1,550 plans, divided into Low 21, Medium 32, and High 9 complexity tiers.
 
-These counts describe the task configurations included in this collection. MLE-bench contributes the most tasks. The standalone adapter can preflight prepared task specifications; see the [Harbor preflight guide](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/FULL_EXECUTION.md).
-
-**This analysis includes all five generated plans from every planner on each retained task**, including plans rejected by the auditor. The bank omits 13 MLE-bench tasks with unresolved outcomes; the whole-task exclusion keeps the comparison population aligned across planners. [Task list and coverage](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/RUN_SCOPE.md).
 
 
 <details markdown="1">
@@ -241,22 +238,21 @@ We use the following models and graders used in the reported experiments:
 - **Auditor, executor reviewers and judges:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
 - **Verifier:** task-specific grading code measured each completed submission.
 
-## Task 1 results: recognizing the best plan by ranking the batch
+## Task 1 results: selecting the best plan by ranking a batch of ideas
 
 We evaluate five idea selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5.
 
-| Selector | AIRS-Bench (85 groups) | MLGym (70 groups) | MLE-bench (310 groups) |
+| Selector | AIRS-Bench  | MLGym | MLE-bench |
 | --- | ---: | ---: | ---: |
-| GPT-5.6 Sol | 35.3% | 61.4% | 41.3% |
-| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% |
-| Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
-| Muse Wonder | 35.3% | 61.4% | 41.0% |
 | Opus 5.5 | 37.6% | 64.3% | 47.1% |
+| GPT-5.6 Sol | 35.3% | 61.4% | 41.3% |
+| Muse Wonder | 35.3% | 61.4% | 41.0% |
+| Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
+| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% |
 | Uniform-random pick (ties included) | 25.4% | 58.3% | 41.1% |
 
-Opus 5.5 selected a highest-scoring idea in **32/85 AIRS-Bench groups (37.6%)**, **45/70 MLGym groups (64.3%)**, and **146/310 MLE-bench groups (47.1%)**. These are the highest Hit@1 point estimates for each family. In an all-tied group, every pick earns Hit@1 and the ranking metrics are undefined. There were **4/85** all-tied AIRS-Bench groups, **30/70** MLGym groups, and **67/310** MLE-bench groups. The random baseline averages the fraction of ideas tied for best: 20% when exactly one is best, and higher when several tie.
-
-Opus 5.5 used the Claude CLI rather than the provider API, with a generic system prompt and ten disallowed tools. The CLI extracted JSON from surrounding reply text on **9,287 of 9,324 recorded calls (99.6%)**. The [transport breakdown](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK1_RESULTS.md#selector-transport) describes the settings and counts. The saved selections can be replayed offline; the package’s selector does not reproduce this CLI setup.
+Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried. 
+Some models did considerably worse, e.g. Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench.
 
 <a id="fig-task1-mle"></a>
 
