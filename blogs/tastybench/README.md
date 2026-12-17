@@ -58,7 +58,7 @@ We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **
 
 Our main contributions:
 - The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
-- In our evaluations we find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance. 
+- In our evaluations we find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance.
 - Further, delivering a standout idea amongst multiple attempts is a different skill to delivering a set of relatively good ideas -- idea diversity matters, and current models could do better, e.g. multiple proposals tend to explore very similar approaches.
 
 We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
@@ -82,25 +82,15 @@ Our main contributions are:
 - Finally, we **Release TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings needed to replay the headline results.
 -->
 
-<!--
-<a id="fig-headline-task1"></a>
+<a id="fig-headline-results"></a>
 
 <div class="tb-figure">
-  <a href="tastybench-task1-hit-at-1.svg"><img src="tastybench-task1-hit-at-1.png" alt="Task 1 Hit@1 for five selectors across three benchmark families. Dashed lines show tie-aware chance. On MLE-bench, scores range from 39.0% to 47.1%, with chance at 41.1%." width="1856" height="744" /></a>
+  <a href="tastybench-headline-results.png"><img src="tastybench-headline-results.png" alt="Two bar charts ranking models by task-weighted performance. For selection, Opus 5.5 leads at 48.0% Hit@1, Kimi-K3.1-Pro reaches 42.6%, and tie-aware chance is 40.8%. For generation, Kimi K3 leads at 0.489 mean best-of-five normalized reward." width="1680" height="652" /></a>
 </div>
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
--->
 
-<!--
-<a id="fig-headline-task2"></a>
-
-<div class="tb-figure">
-  <a href="tastybench-task2-best-of-five.svg"><img src="tastybench-task2-best-of-five.png" alt="Task 2 mean best-of-five normalized reward for five planners. Muse Wonder leads AIRS-Bench at 0.635; Kimi K3 leads MLGym at 0.391 and MLE-bench at 0.472." width="1856" height="744" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
--->
+_Figure 1. **Evaluating models on idea selection (left) and idea generation (right).** We weight each task equally across three prompt sources: AIRS-Bench, MLGym, and MLE-bench. Left: how often a selector picked a highest-scoring plan (Hit@1), with a dashed tie-aware chance line. Right: the average reward of each planner’s best plan out of five._
 
 <!--
 <a id="fig-pipeline"></a>
@@ -130,7 +120,7 @@ We evaluate each idea by implementing it under the same conditions for every pla
 A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise (which we measure).
 
 
-We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself? 
+We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself?
 <!--
 TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
 -->
@@ -158,7 +148,7 @@ For **execution quality**, **mean best-of-five normalized reward** measures how 
 
 <details markdown="1">
 <summary>Further Details</summary>
-**Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas. 
+**Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas.
 </details>
 
 The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Another could choose well among existing plans without generating equally strong ones. Evaluating both makes that distinction clear.
@@ -173,7 +163,7 @@ The two tasks measure different abilities. A model could generate an excellent p
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 1.  **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
+_Figure 2.  **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
 
 
 ## The TastyBench Pipeline can be used to evaluate ideas in various research settings
@@ -235,26 +225,26 @@ A failure can itself be informative: a plan may be infeasible, unsafe, noncompli
 We use the following models and graders used in the reported experiments:
 
 - **Idea Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
-- **Idea Selectors (task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, and Opus 5.5 ranked the saved plans in all three families.
+- **Idea Selectors (task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, Opus 5.5, and Kimi-K3.1-Pro ranked the saved plans in all three families.
 - **Auditor, executor reviewers and judges:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
 - **Verifier:** task-specific grading code measured each completed submission.
 
 ## Task 1 results: selecting the best idea by ranking a batch of ideas
 
-We evaluate five idea selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5.
+We evaluate six idea selectors on the same 465 planner–task groups.
 
 | Selector | AIRS-Bench  | MLGym | MLE-bench |
 | --- | ---: | ---: | ---: |
 | Opus 5.5 | 37.6% | 64.3% | 47.1% |
 | GPT-5.6 Sol | 35.3% | 61.4% | 41.3% |
 | Muse Wonder | 35.3% | 61.4% | 41.0% |
-| Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
+| Kimi-K3.1-Pro | 34.1% | 58.6% | 41.3% |
 | Muse Spark 1.2 | 29.4% | 54.3% | 39.0% |
+| Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
 | Uniform-random pick (ties included) | 25.4% | 58.3% | 41.1% |
 
-Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried. 
-Some models did considerably worse, e.g. Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench.
-
+Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried.
+Kimi-K3.1-Pro reached **42.6% Hit@1** across all groups, compared with **40.8%** tie-aware chance, and was close to chance on both MLGym and MLE-bench. Its pooled Kendall’s τ-b was **0.057 on AIRS-Bench**, **0.035 on MLGym**, and **0.046 on MLE-bench**; all-tied groups are excluded from this metric.
 
 <details markdown="1">
 <summary>Further Detailed results for MLE-Bench</summary>
@@ -262,10 +252,10 @@ Some models did considerably worse, e.g. Muse Spark 1.2 achieves only 29.4% on  
 <a id="fig-task1-mle"></a>
 
 <div class="tb-figure">
-  <a href="fig11_task1_final_bank_mlebench.png"><img src="fig11_task1_final_bank_mlebench.png" alt="Matched MLE-bench Task 1 metrics for five selectors, by source planner" /></a>
+  <a href="fig11_task1_final_bank_mlebench.png"><img src="fig11_task1_final_bank_mlebench.png" alt="Matched MLE-bench Task 1 metrics for six selectors, by source planner" /></a>
 </div>
 
-_Figure 5. MLE-bench Task 1. In the metric panels, each marker identifies a selector and the horizontal axis shows the source planner. The vertical scales are tightened to show the observed differences. In the heatmap, rows are presentation slots and columns are source planners grouped by selector; cells show pick counts._
+_Figure 3. MLE-bench Task 1. In the metric panels, each marker identifies a selector and the horizontal axis shows the source planner. The vertical scales are tightened to show the observed differences. In the heatmap, rows are presentation slots and columns are source planners grouped by selector; cells show pick counts._
 
 The MLE-bench panels show how often selectors find a winner, how much reward they recover, and how well they order the full set:
 
@@ -281,57 +271,62 @@ The MLE-bench panels show how often selectors find a winner, how much reward the
 ## Task 2: generating good ideas
 
 In this task we evaluate the ability of models to generate good ideas (plans).
-First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. 
+First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission.
 
 **Mean best-of-five normalized reward** on the final set:
 
 | Planner | AIRS-Bench (17 tasks) | MLGym (14 tasks) | MLE-bench (62 tasks) |
 | --- | ---: | ---: | ---: |
-| Kimi K3 | 0.632 | 0.391 | 0.472 |
-| GPT-5.6 Sol | 0.560 | 0.341 | 0.464 |
 | Muse Wonder | 0.635 | 0.232 | 0.453 |
+| Kimi K3 | 0.632 | 0.391 | 0.472 |
 | Muse Spark 1.3 | 0.619 | 0.276 | 0.411 |
+| GPT-5.6 Sol | 0.560 | 0.341 | 0.464 |
 | Muse Spark 1.2 | 0.542 | 0.241 | 0.321 |
 
-These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five, while GPT-5.6 Sol has the higher mean-of-five. 
+These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five, while GPT-5.6 Sol has the higher mean-of-five.
 
 <div class="tb-figure">
   <a href="fig10_task2_results.png"><img src="fig10_task2_results.png" alt="Final Task 2 normalized reward and lexical diversity across the five planners and three benchmark families" /></a>
 </div>
 
-_Figure 6. Final Task 2 results on 93 tasks. Best-of-five, mean-of-five, and within-task reward spread use normalized reward. Lexical diversity quantifies the word-trigram distance between method descriptions._
+_Figure 4. Final Task 2 results on 93 tasks. Best-of-five, mean-of-five, and within-task reward spread use normalized reward. Lexical diversity quantifies the word-trigram distance between method descriptions._
 
-Figure 6 shows where the planners’ strongest ideas, typical ideas, and variation tell different stories:
+Figure 4 shows where the planners’ strongest ideas, typical ideas, and variation tell different stories:
 
 - **Best-of-five reward:** Kimi K3 led on MLGym (**0.391**). The top two were much closer on AIRS-Bench (Muse Wonder and Kimi K3) and MLE-bench (Kimi K3 and GPT-5.6 Sol).
 - **Mean-of-five reward:** On MLE-bench, GPT-5.6 Sol led on mean-of-five (**0.310**) even though Kimi K3 led on best-of-five. On AIRS-Bench, Muse Spark 1.2 had the lowest best-of-five (**0.542**) but the second-highest mean-of-five (**0.410**).
 - **Within-group reward spread:** Kimi K3 had the widest spread in all three families: its five ideas differed most in execution reward on the same task. Muse Wonder combined the highest mean reward with a smaller spread than Kimi on AIRS-Bench, showing that strong batches can also be more consistent.
 - **Lexical diversity:** Scores clustered between **1.372 and 1.402** out of a maximum of **√2 ≈ 1.414**, even where rewards differed substantially. The method descriptions were widely separated by word trigrams across the board; the approach-diversity analysis below groups ideas by method.
 
-## MLE-bench by task difficulty
+<a id="mle-bench-by-task-difficulty"></a>
 
-The retained MLE-bench tasks split into **21 Low, 32 Medium, and 9 High** using the [upstream difficulty tiers](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/PLAN_ANALYSIS.md#metric-definition-lock). The table averages Task 1 over the same five selectors and five source planners in each tier, and Task 2 over the same five planners. These are descriptive comparisons of different task sets.
+<details markdown="1">
+<summary>Further details: MLE-bench by task difficulty</summary>
+
+The retained MLE-bench tasks split into **21 Low, 32 Medium, and 9 High** using the [upstream difficulty tiers](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/PLAN_ANALYSIS.md#metric-definition-lock). The table averages Task 1 over the same six selectors and five source planners in each tier, and Task 2 over the same five planners. These are descriptive comparisons of different task sets.
 
 | Metric | Low (21 tasks) | Medium (32 tasks) | High (9 tasks) |
 | --- | ---: | ---: | ---: |
-| Task 1: Hit@1 | 37.5% | 43.1% | 48.9% |
+| Task 1: Hit@1 | 36.8% | 43.1% | 49.6% |
 | Task 1: tie-aware random pick | 33.0% | 43.6% | 51.1% |
-| Task 1: picked normalized reward | 0.438 | 0.159 | 0.277 |
-| Task 1: regret (lower is better) | 0.220 | 0.112 | 0.147 |
-| Task 1: Kendall’s τ-b | 0.061 | 0.032 | 0.025 |
-| Task 1: Spearman’s ρ | 0.076 | 0.035 | 0.035 |
-| Task 1: pairwise agreement | 53.1% | 52.2% | 52.2% |
+| Task 1: picked normalized reward | 0.437 | 0.156 | 0.280 |
+| Task 1: regret (lower is better) | 0.221 | 0.115 | 0.145 |
+| Task 1: Kendall’s τ-b | 0.057 | 0.034 | 0.036 |
+| Task 1: Spearman’s ρ | 0.072 | 0.038 | 0.047 |
+| Task 1: pairwise agreement | 52.9% | 52.3% | 52.8% |
 | Task 2: mean best-of-five reward | 0.658 | 0.271 | 0.424 |
 | Task 2: mean-of-five reward | 0.429 | 0.155 | 0.268 |
 | Task 2: within-group reward standard deviation | 0.204 | 0.089 | 0.132 |
 | Task 2: lexical method diversity | 1.388 | 1.387 | 1.387 |
 | Completion among plans that passed audit | 75.9% | 62.1% | 65.5% |
 
-**Task 1: A high raw Hit@1 need not mean a larger gain over chance.** High had the highest mean Hit@1 (**48.9%**) and the highest tie-aware chance rate (**51.1%**). Low had the largest gain over chance (**37.5% vs. 33.0%**). Low, Medium, and High had **11, 42, and 14** all-tied groups, so full-ranking metrics use **94, 118, and 31** groups per selector, respectively.
+**Task 1: A high raw Hit@1 need not mean a larger gain over chance.** High had the highest mean Hit@1 (**49.6%**) and the highest tie-aware chance rate (**51.1%**). Low had the largest gain over chance (**36.8% vs. 33.0%**). Low, Medium, and High had **11, 42, and 14** all-tied groups, so full-ranking metrics use **94, 118, and 31** groups per selector, respectively.
 
 **Task 2: Medium had the lowest execution rewards in this bank.** Mean best-of-five reward was **0.658 on Low**, **0.271 on Medium**, and **0.424 on High**. Mean-of-five reward and within-group reward spread followed the same ordering, while lexical diversity stayed near **1.39** across tiers. Completion among audit-passing plans was also lowest on Medium. These are task-relative rewards: each task has its own reference distribution, and the High tier contains nine tasks, so the pattern describes the retained bank rather than a general ordering of task difficulty.
 
 [Per-selector Task 1 breakdown](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK1_RESULTS.md#mle-bench-by-task-difficulty) · [Per-planner Task 2 breakdown](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK2_RESULTS.md#mle-bench-by-task-difficulty).
+
+</details>
 
 ## Approach diversity: how many distinct methods do five ideas contain?
 
@@ -343,7 +338,7 @@ GPT-5.6 Sol and Muse Wonder each judged all **93 tasks, 465 groups, and 2,325 id
   <a href="fig8_approach_diversity.png"><img src="fig8_approach_diversity.png" alt="Mean number of distinct research approaches per planner and task family in the 93-task benchmark bank" /></a>
 </div>
 
-_Figure 7. **Distinct approaches per planner and family.** GPT-5.6 Sol groups each set of proposed methods. We average the count over each planner’s task groups within a family. [Muse Wonder’s independent pass](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/assets/approach_diversity_muse_wonder_summary.json) produced the same number of clusters on **394 of 465 groups (84.7%)** and was within one cluster on **454 of 465 (97.6%)**. Cohen’s κ was **0.706** (unweighted) and **0.809** (quadratic-weighted). These statistics compare counts; comparing cluster membership requires comparing the partitions._
+_Figure 5. **Distinct approaches per planner and family.** GPT-5.6 Sol groups each set of proposed methods. We average the count over each planner’s task groups within a family. [Muse Wonder’s independent pass](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/assets/approach_diversity_muse_wonder_summary.json) produced the same number of clusters on **394 of 465 groups (84.7%)** and was within one cluster on **454 of 465 (97.6%)**. Cohen’s κ was **0.706** (unweighted) and **0.809** (quadratic-weighted). These statistics compare counts; comparing cluster membership requires comparing the partitions._
 
 The GPT-5.6 Sol pass found an average of **1.92 approaches on AIRS-Bench (`K/5 = 0.384`)**, **1.10 on MLGym (`0.220`)**, and **1.59 on MLE-bench (`0.317`)**. On MLGym, every batch from Muse Spark 1.2 and Muse Spark 1.3 was grouped into one approach. AIRS-Bench had the highest mean count under this rubric, with 57 of 85 groups containing at least two approaches.
 
@@ -351,7 +346,7 @@ The GPT-5.6 Sol pass found an average of **1.92 approaches on AIRS-Bench (`K/5 =
   <a href="fig9_approach_cluster_counts.png"><img src="fig9_approach_cluster_counts.png" alt="Number of planner-task groups with one through five distinct approaches, colored by source planner model, separately for MLGym, AIRS-Bench, MLE-bench, and pooled" /></a>
 </div>
 
-_Figure 8. **Approach-count distribution by prompt source and pooled.** The x-axis is distinct approaches **K=1–5**, the y-axis is **number of groups**, and colors identify source planner models. Each family/model distribution sums to its judged task count: 14 MLGym, 17 AIRS-Bench, or 62 MLE-bench. Each pooled model distribution sums to **93 groups**. The pooled panel sums the same family counts, with the largest contribution coming from MLE-bench._
+_Figure 6. **Approach-count distribution by prompt source and pooled.** The x-axis is distinct approaches **K=1–5**, the y-axis is **number of groups**, and colors identify source planner models. Each family/model distribution sums to its judged task count: 14 MLGym, 17 AIRS-Bench, or 62 MLE-bench. Each pooled model distribution sums to **93 groups**. The pooled panel sums the same family counts, with the largest contribution coming from MLE-bench._
 
 Across planner batches, one-approach groups account for **32.9% on AIRS-Bench**, **91.4% on MLGym**, and **62.6% on MLE-bench**. Only **two groups** had five distinct approaches, both on MLE-bench. A one-cluster group still contains five proposed ideas; the rubric groups them as variants of the same method.
 
@@ -360,7 +355,7 @@ The judge groups ideas using their `proposed_method` text alone, with task conte
 The per-idea annotations join exactly to the same-snapshot Task2 fleet on **family/planner/task/idea**. Cluster indices and their free-text labels are specific to the group and judge pass. Treat each cluster as a separate result, even when labels match. The saved join establishes idea identity by those keys; verifying the exact judged input would require Plan and rendered-prompt hashes. The results describe approach diversity on this cohort. [Metric and join limitations](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/APPROACH_DIVERSITY.md).
 
 
-## Analysis of the generated plans 
+## Analysis of the generated plans
 
 ### Feasibility is high, but varies across planners and tasks
 
@@ -372,7 +367,7 @@ The per-idea annotations join exactly to the same-snapshot Task2 fleet on **fami
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 2. **Initial audit pass rates.** Each bar shows the share of all generated plans in its group that passed the audit. The MLE-bench overall bar includes the same plans shown in its three complexity tiers._
+_Figure 7. **Initial audit pass rates.** Each bar shows the share of all generated plans in its group that passed the audit. The MLE-bench overall bar includes the same plans shown in its three complexity tiers._
 
 GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
 
@@ -388,20 +383,20 @@ Across the final bank, **342/350 MLGym plans (97.7%)**, **386/425 AIRS-Bench pla
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 3. **Length and granularity.** Each point is a planner/family median over individual plans, including rejected plans. Word counts cover the content of the problem statement, method, steps, expected effect, and references. Step counts describe the ordered instructions in the proposal._
+_Figure 8. **Length and granularity.** Each point is a planner/family median over individual plans, including rejected plans. Word counts cover the content of the problem statement, method, steps, expected effect, and references. Step counts describe the ordered instructions in the proposal._
 
 Family-wide medians increase from MLGym to AIRS to MLE: **595 → 671 → 688 words** and **13 → 14 → 16 steps**. Strict word ordering holds for three of five planners: Kimi’s AIRS plans are longer than its MLE plans (**794 → 935 → 906 words**), as are Wonder’s (**690.5 → 769 → 760 words**). Wonder ties on MLGym and AIRS steps (**15 → 15 → 16**).
 
 Longer plans provide more room for implementation detail. The length and step counts describe how planners express their ideas; execution measures how well the ideas perform.
 
 <details>
-<summary>Figure 4: feasibility for every task and planner</summary>
+<summary>Figure 9: feasibility for every task and planner</summary>
 
 <div class="tb-figure">
   <a href="fig4_task_feasibility.png"><img src="fig4_task_feasibility.png" alt="Feasibility heatmap for all 93 retained tasks and five planners, with MLE-bench split into Low, Medium, and High tiers" /></a>
 </div>
 
-_Figure 4. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
+_Figure 9. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
 
 </details>
 
@@ -417,7 +412,7 @@ Within those limits, the end-to-end design gives a concrete object for studying 
 
 ## Conclusion
 
-**Task 1: Finding a winner and limiting the cost of a miss are different skills.** Opus 5.5 had the highest Hit@1 in all three families. Its largest margin over a tie-aware random pick was on AIRS-Bench (**37.6% vs. 25.4%**), even though its highest raw Hit@1 was on MLGym, where tied rewards make a winning pick more likely by chance. On MLE-bench, Opus found a best-scoring plan more often than GPT-5.6 Sol (**47.1% vs. 41.3%**), but GPT-5.6 Sol picked plans with a higher mean reward (**0.283 vs. 0.274**) and lower mean regret (**0.141 vs. 0.150**). Four of the five selectors were within 2.1 percentage points of the tie-aware chance baseline (**41.1%**). On this task family, even strong LLMs still struggled to pick the most promising ideas reliably.
+**Task 1: Finding a winner and limiting the cost of a miss are different skills.** Opus 5.5 had the highest Hit@1 in all three families. Its largest margin over a tie-aware random pick was on AIRS-Bench (**37.6% vs. 25.4%**), even though its highest raw Hit@1 was on MLGym, where tied rewards make a winning pick more likely by chance. On MLE-bench, Opus found a best-scoring plan more often than GPT-5.6 Sol (**47.1% vs. 41.3%**), but GPT-5.6 Sol picked plans with a higher mean reward (**0.283 vs. 0.274**) and lower mean regret (**0.141 vs. 0.150**). Five of the six selectors were within 2.1 percentage points of the tie-aware chance baseline (**41.1%**). On this task family, even strong LLMs still struggled to pick the most promising ideas reliably.
 
 **Task 2: A standout idea and a strong batch are different outcomes.** On mean best-of-five reward, Muse Wonder led on AIRS-Bench and Kimi K3 led on MLGym and MLE-bench. On MLE-bench, GPT-5.6 Sol led on mean-of-five instead (**0.310 vs. Kimi K3’s 0.296**). Best-of-five measures how strong the best option in a batch tends to be; mean reward and spread show how the five options typically perform and how much they vary.
 
@@ -438,7 +433,7 @@ If you use TastyBench in your work, please cite the benchmark blog post:
 
 ```bibtex
 @misc{golovneva2026tastybench,
-  title        = {{TastyBench}: End-to-End Research Idea Evaluation -- Do These Ideas Actually Work?},
+  title        = "{TastyBench}: End-to-End Research Idea Evaluation -- Do These Ideas Actually Work?",
   author       = {Olga Golovneva and Eryk Helenowski and Han Fang and Ilia Kulikov and Jason Weston},
   year         = {2026},
   howpublished = {Blog post},
