@@ -1,4 +1,4 @@
-# TastyBench: End-to-End Research Idea Evaluation --  *Do These Ideas Actually Work?*
+# TastyBench: End-to-End Research Idea Evaluation --  *Do These Research Ideas Actually Work?*
 
 Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
@@ -96,11 +96,11 @@ uv run --no-sync hf download facebook/TastyBench \
   --repo-type dataset --local-dir /tmp/new-tastybench-data
 ```
 
-Without `--revision`, this downloads from the default branch. For the tables below, add `--revision c8171c51fe984a86dae3b308727e9b263c7ac4e4`. Use a new download directory when switching revisions. The scored export stores `normalized_reward` and its evidence category in each plan row. The two replay commands below require a revision containing those scores, `replay.jsonl`, and `replay_manifest.json`. A plans-only revision can be inspected but cannot be replayed. A fresh checkout does not include these data files.
+Without `--revision`, this downloads from the default branch. For the tables below, add `--revision 6fb9adcc976c3566e65396d776cfd1911eeebc10`. Use a new download directory when switching revisions. The scored export stores `normalized_reward` and its evidence category in each plan row. The two replay commands below require a revision containing those scores, `replay.jsonl`, and `replay_manifest.json`. A plans-only revision can be inspected but cannot be replayed. A fresh checkout does not include these data files.
 
 ### Reproduce Task 1 scores
 
-Use the download directory directly. Add `--table` to print the headline and MLE-bench difficulty tables in the same order and precision as the blog. Use `--table` alone for terminal output, or combine it with `--output` to also save the full JSON report. The full report includes Hit@1, tie-aware chance, picked reward, regret, Kendall’s τ-b, Spearman’s ρ, pairwise agreement, coverage, and pick-slot counts. It compares saved single-order rankings with the five scores per group, without calling the selectors again.
+Use the download directory directly. Add `--table` to print the headline and MLE-bench difficulty tables. Use `--table` alone for terminal output, or combine it with `--output` to also save the full JSON report. The full report includes Hit@1, tie-aware chance, picked reward, regret, Kendall’s τ-b, Spearman’s ρ, pairwise agreement, coverage, and pick-slot counts. It compares saved single-order rankings with the five scores per group, without calling the selectors again.
 
 ```bash
 uv run --no-sync python -m scripts.replay_scored_release /tmp/new-tastybench-data \
@@ -161,7 +161,7 @@ For the reported experiments, we used these models and graders:
 
 1. **Planner:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder. Each generated five plans per task.
 2. **Auditor+Executor+Reviewer:** GPT-5.6 Sol.
-3. **Selector (Task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, and Opus 5.5.
+3. **Selector (Task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, Opus 5.5, and Kimi-K3.1-Pro.
 4. **Approach-diversity judges:** GPT-5.6 Sol and Muse Wonder each used the [v3 rubric](docs/APPROACH_DIVERSITY.md) on all 93 tasks.
 
 
@@ -176,6 +176,7 @@ The table compares selectors’ **Hit@1** on the same candidate groups:
 | Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
 | Muse Wonder | 35.3% | 61.4% | 41.0% |
 | Opus 5.5 | 37.6% | 64.3% | 47.1% |
+| Kimi-K3.1-Pro | 34.1% | 58.6% | 41.3% |
 | Tie-aware chance | 25.4% | 58.3% | 41.1% |
 
 Opus 5.5 used the Claude CLI rather than the provider API, with a generic system prompt and ten tools disallowed. The CLI extracted a JSON object from surrounding reply text on 9,287 of 9,324 recorded calls (99.6%). [Task 1 results](docs/TASK1_RESULTS.md) give the family breakdown and offline replay; the package’s `select` command does not reproduce the CLI setup.
