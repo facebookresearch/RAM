@@ -35,6 +35,8 @@ SELECTOR_SLOTS = (
 )
 FILES = {f"data/{f}/{p}.jsonl" for f in selection.FAMILIES for p in selection.PLANNERS}
 SCHEMA = "tastybench-scored-plans-v1"
+KIMI_SELECTOR_SLOT = "kimi_k31_pro"
+KIMI_SELECTOR_FILE = "replay_task1_kimi_k31_pro.jsonl"
 TIERS = ("Low", "Medium", "High")
 
 
@@ -45,6 +47,38 @@ def require(condition, message):
 
 def read_rows(blob):
     return [selection._json(line) for line in blob.split(b"\n") if line.strip()]
+
+
+def _load_kimi_rankings(root, digest, decisions):
+    path = root / KIMI_SELECTOR_FILE
+    require(path.resolve() == path and path.is_file(), "invalid Kimi replay input path")
+    blob = path.read_bytes()
+    require(hashlib.sha256(blob).hexdigest() == digest, "Kimi replay checksum mismatch")
+    seen = set()
+    for row in read_rows(blob):
+        require(
+            set(row) == {"family", "planner_id", "task_id", "plan_hashes", "ranking"},
+            "unexpected Kimi replay row fields",
+        )
+        key = (row["family"], row["planner_id"], row["task_id"])
+        require(
+            key in decisions and key not in seen,
+            "unexpected or duplicate Kimi replay group",
+        )
+        require(
+            row["plan_hashes"] == decisions[key]["plan_hashes"],
+            "Kimi replay plan hashes disagree",
+        )
+        ranking = row["ranking"]
+        require(
+            isinstance(ranking, list)
+            and all(type(i) is int for i in ranking)
+            and sorted(ranking) == list(range(5)),
+            "invalid Kimi saved ranking",
+        )
+        decisions[key]["rankings"][KIMI_SELECTOR_SLOT] = ranking
+        seen.add(key)
+    require(seen == decisions.keys(), "missing Kimi replay groups")
 
 
 def load(root):
@@ -156,6 +190,13 @@ def load(root):
         )
         decisions[key] = row
     require(decisions.keys() == groups.keys(), "missing replay groups")
+    if "task1_selector_extensions" in manifest:
+        extra = manifest["task1_selector_extensions"]
+        require(
+            isinstance(extra, dict) and set(extra) == {KIMI_SELECTOR_FILE},
+            "unexpected Task 1 selector extension",
+        )
+        _load_kimi_rankings(root, extra[KIMI_SELECTOR_FILE], decisions)
     for family, (_, n) in generation.FAMILIES.items():
         sets = [
             {t for f, p, t in groups if (f, p) == (family, planner)}
@@ -170,7 +211,10 @@ def load(root):
 
 def task1(keys, groups, decisions):
     reports = {}
-    for slot in SELECTOR_SLOTS:
+    slots = SELECTOR_SLOTS
+    if KIMI_SELECTOR_SLOT in next(iter(decisions.values()))["rankings"]:
+        slots = (*slots, KIMI_SELECTOR_SLOT)
+    for slot in slots:
         results = {}
         for key in keys:
             ranking = decisions[key]["rankings"][slot]
@@ -401,7 +445,7 @@ def format_tables(report):
         return "—" if value is None else format(value, spec)
 
     if report["task"] == "1":
-        selectors = [selection.SELECTORS[slot] for slot in SELECTOR_SLOTS]
+        selectors = list(families[order[0]])
 
         def group_count(scores):
             return scores[selectors[0]]["pooled"]["n_ok"]

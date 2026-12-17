@@ -113,6 +113,53 @@ def test_downloaded_replay_scores_both_tasks(scored):
     assert second["judge_count_agreement"]["n_exact"] == 18
 
 
+def _write_kimi(scored, defect=None):
+    base = replay.read_rows((scored / "replay.jsonl").read_bytes())
+    fields = ("family", "planner_id", "task_id", "plan_hashes")
+    rows = [{**{k: r[k] for k in fields}, "ranking": [0, 1, 2, 3, 4]} for r in base]
+    if defect == "missing":
+        rows.pop()
+    elif defect == "duplicate":
+        rows.append(rows[0])
+    elif defect == "wrong_plan":
+        rows[0]["plan_hashes"][0] = "0" * 64
+    elif defect == "bad_rank":
+        rows[0]["ranking"][0] = True
+    path = scored / replay.KIMI_SELECTOR_FILE
+    _write_rows(path, rows)
+    manifest = scored / "replay_manifest.json"
+    meta = json.loads(manifest.read_bytes())
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    meta["task1_selector_extensions"] = {
+        path.name: "0" * 64 if defect == "checksum" else digest
+    }
+    manifest.write_text(json.dumps(meta), encoding="utf-8")
+
+
+def test_optional_kimi_rankings_keep_existing_results(scored):
+    before = replay.replay(scored, "1")
+    task2 = replay.replay(scored, "2")
+    _write_kimi(scored)
+    after = replay.replay(scored, "1")
+    for family, selectors in after["families"].items():
+        kimi = selectors.pop("Kimi-K3.1-Pro")["pooled"]
+        assert kimi["metrics"]["hit_at_1"] == {"mean": 0, "n": kimi["n_ok"]}
+        assert selectors == before["families"][family]
+    assert "Kimi-K3.1-Pro" in after["mlebench_by_difficulty"]["Low"]
+    assert "Kimi-K3.1-Pro" in after["complete_task_diagnostic"]["mlebench"]
+    assert replay.replay(scored, "2") == task2
+    assert "Kimi-K3.1-Pro" in replay.format_tables(replay.replay(scored, "1"))
+
+
+@pytest.mark.parametrize(
+    "defect", ["missing", "duplicate", "wrong_plan", "bad_rank", "checksum"]
+)
+def test_invalid_kimi_rankings_are_rejected(scored, defect):
+    _write_kimi(scored, defect)
+    with pytest.raises(ValueError, match="Kimi"):
+        replay.replay(scored, "1")
+
+
 @pytest.mark.parametrize(
     "bad_input",
     ["unsealed_change", "foreign_rank", "wrong_plan_binding", "missing_group"],
