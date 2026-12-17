@@ -133,11 +133,11 @@ Ground truth is execution-derived **normalized reward**. In the reported `pairwi
 | --- | --- |
 | Planners | GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder |
 | Auditor, executor, and reviewer | GPT-5.6 Sol, in three distinct roles with fixed prompts and decision rules |
-| Task 1 selectors | GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, Opus 5.5 |
+| Task 1 selectors | GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, Opus 5.5, Kimi-K3.1-Pro |
 | Approach-diversity judges | GPT-5.6 Sol and Muse Wonder, in separate v3 judging passes |
 | Verifier | Task-specific grading code; the frozen research runs recorded Harbor shared mode |
 
-Kimi K3 (`kimi_k3`) generated plans. The distinct Kimi-K3.1-Pro selector (`kimi_k31_pro`) has no result in the [reported comparison](TASK1_RESULTS.md). If included in a future comparison, that cell would be cross-model, not a same-model diagonal.
+Kimi K3 (`kimi_k3`) generated plans. The distinct Kimi-K3.1-Pro selector (`kimi_k31_pro`) ranked plans in the [reported comparison](TASK1_RESULTS.md). Its results on Kimi K3 plans are cross-model, not a same-model comparison.
 
 ### Metrics
 
@@ -164,8 +164,8 @@ The [frozen bank](RUN_SCOPE.md) contains **93 tasks, 465 planner–task groups, 
 | --- | ---: | ---: | ---: | ---: |
 | AIRS-Bench | 17 | 85 | 425 | 4 |
 | MLGym | 14 | 70 | 350 | 30 |
-| MLE-bench | 62 | 310 | 1,550 | 90 |
-| **Total** | **93** | **465** | **2,325** | **124** |
+| MLE-bench | 62 | 310 | 1,550 | 67 |
+| **Total** | **93** | **465** | **2,325** | **101** |
 
 The 62 retained MLE-bench tasks span **21 Low, 32 Medium, and 9 High** upstream difficulty tiers; the benchmark excludes 13 other MLE-bench tasks as whole tasks. The separate [judged approach-diversity analysis](APPROACH_DIVERSITY.md) covers the same **93 tasks, 465 groups, and 2,325 ideas** per judge.
 

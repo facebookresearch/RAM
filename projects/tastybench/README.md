@@ -96,7 +96,9 @@ uv run --no-sync hf download facebook/TastyBench \
   --repo-type dataset --local-dir /tmp/new-tastybench-data
 ```
 
-Without `--revision`, this downloads from the default branch. For the tables below, add `--revision 6fb9adcc976c3566e65396d776cfd1911eeebc10`. Use a new download directory when switching revisions. The scored export stores `normalized_reward` and its evidence category in each plan row. The two replay commands below require a revision containing those scores, `replay.jsonl`, and `replay_manifest.json`. A plans-only revision can be inspected but cannot be replayed. A fresh checkout does not include these data files.
+Without `--revision`, this downloads from the default branch. For the tables below, add `--revision 6fb9adcc976c3566e65396d776cfd1911eeebc10`. Use a new download directory when switching revisions. The scored export stores `normalized_reward` and its evidence category in each plan row. The two replay commands below require the scored shards, `replay.jsonl`, and `replay_manifest.json`. The pinned release includes Kimi-K3.1-Pro’s rankings in the checksummed `replay_task1_kimi_k31_pro.jsonl` file; earlier revisions replay only the original five selectors. A plans-only revision can be inspected but cannot be replayed. A fresh checkout does not include these data files.
+
+Use `hf download` for this scored release. The separate `tastybench download` command requires an explicit repository that contains a strict scoring bundle (`dataset.json`).
 
 ### Reproduce Task 1 scores
 

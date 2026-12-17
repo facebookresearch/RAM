@@ -1,6 +1,8 @@
 # Harbor preflight and run configuration
 
-The standalone package provides read-only preflight for a reviewed implementation pipeline. It targets public Harbor `0.24.0` and OpenCode `1.19.5`; neither the SDK nor a private integration is vendored. Offline scoring and explicitly requested `generate`, `audit`, and `select` remain available.
+In this release, `run-trial`, `run-fleet`, and `replicate` are read-only preflight commands. They validate inputs but do not launch execution: the package does not include a live executor broker. The preflight targets public Harbor `0.24.0` and OpenCode `1.19.5`. Offline scoring and explicitly requested `generate`, `audit`, and `select` remain available.
+
+The reported 93-task benchmark used `method_swap_v2` without API-check admission. The standalone `ExecutionSettings` instead validates `method_swap_v2_apicheck`; a successful preflight does not reproduce the historical execution setup.
 
 ```bash
 cd projects/tastybench

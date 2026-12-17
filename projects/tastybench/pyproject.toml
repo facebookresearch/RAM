@@ -40,7 +40,7 @@ tastybench = "tastybench.cli:main"
 packages = ["tastybench"]
 
 [tool.hatch.build.targets.sdist]
-include = ["tastybench", "tests", "docs", "examples", "configs", "scripts", "assets", "blog_post", "uv.lock", "pyproject.toml", "README.md", "AGENTS.md"]
+include = ["tastybench", "tests", "docs", "examples", "scripts", "assets", "blog_post", "uv.lock", "pyproject.toml", "README.md", "AGENTS.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

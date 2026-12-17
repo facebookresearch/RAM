@@ -113,9 +113,11 @@ def _parser() -> argparse.ArgumentParser:
     )
     bundle.add_argument("--output-dir", type=Path, required=True)
     download = commands.add_parser(
-        "download", help="Explicit HF download; accepts existing gated access only"
+        "download", help="Download a strict scoring bundle from Hugging Face"
     )
-    download.add_argument("--repo-id", default="facebook/TastyBench")
+    download.add_argument(
+        "--repo-id", required=True, help="Dataset repo with dataset.json"
+    )
     download.add_argument("--revision", required=True)
     download.add_argument("--output-dir", type=Path, required=True)
     imported = commands.add_parser(

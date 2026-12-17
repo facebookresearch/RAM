@@ -33,6 +33,62 @@ assert not {"tastybench.providers", "tastybench.model_cli", "harbor", "huggingfa
     )
 
 
+def test_download_requires_bundle_repo_and_redirects_scored_release(tmp_path, capsys):
+    out = tmp_path / "download"
+    args = ["download", "--revision", "revision", "--output-dir", str(out)]
+    with pytest.raises(SystemExit) as missing:
+        main(args)
+    assert missing.value.code == 2
+    assert "--repo-id" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as scored:
+        main([*args, "--repo-id", "facebook/TastyBench"])
+    assert scored.value.code == 2
+    assert (
+        "hf download facebook/TastyBench --repo-type dataset" in capsys.readouterr().err
+    )
+    assert not out.exists()
+
+
+def test_download_explicit_bundle_repo(bundle, tmp_path, monkeypatch, capsys):
+    import shutil
+    from types import SimpleNamespace
+
+    out = tmp_path / "download"
+
+    def snapshot_download(**kwargs):
+        assert kwargs["repo_id"] == "example/scoring-bundle"
+        assert kwargs["revision"] == "pinned"
+        assert kwargs["repo_type"] == "dataset"
+        assert set(kwargs["allow_patterns"]) == {
+            "dataset.json",
+            "problems.jsonl",
+            "plans.jsonl",
+            "outcomes.jsonl",
+        }
+        shutil.copytree(bundle, kwargs["local_dir"])
+
+    monkeypatch.setitem(
+        sys.modules,
+        "huggingface_hub",
+        SimpleNamespace(snapshot_download=snapshot_download),
+    )
+    assert (
+        main(
+            [
+                "download",
+                "--repo-id",
+                "example/scoring-bundle",
+                "--revision",
+                "pinned",
+                "--output-dir",
+                str(out),
+            ]
+        )
+        == 0
+    )
+    assert json.loads(capsys.readouterr().out)["n_plans"] == 5
+
+
 def test_validate_and_score(bundle, tmp_path, capsys):
     assert main(["validate", str(bundle)]) == 0
     assert json.loads(capsys.readouterr().out)["n_plans"] == 5

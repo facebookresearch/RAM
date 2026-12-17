@@ -1,7 +1,6 @@
 {
   "kind": "final_live_prompt_set",
   "protocol": "final_v2",
-  "source_revision": "8e13ea037ce141124b0f25b136c15006b6c0f9bf",
   "templates": [
     {
       "file": "planner_generate_plan.md",
@@ -72,13 +71,10 @@
     {
       "file": "diversity_judge_cluster_methods.md",
       "source_kind": "run_prompt_snapshot",
-      "source_path": "runs/prompts/approach_diversity_v3.md",
-      "source_repository": null,
-      "source_revision": null,
       "source_sha256": "7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410",
       "package_sha256": "7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410",
       "sanitations": []
     }
   ],
-  "scope": "Six final role Markdown templates plus API-check premise extraction and approach-diversity judging (eight Markdown resources), and three executor-family overlays. Diversity prompt is an observed run-file snapshot, not a PR85 source file; only pairwise-structured Task 1 selection is bundled for new calls."
+  "scope": "Six final role Markdown templates plus API-check premise extraction and approach-diversity judging (eight Markdown resources), and three executor-family overlays. The diversity prompt preserves the observed judging snapshot; only pairwise-structured Task 1 selection is bundled for new calls."
 }

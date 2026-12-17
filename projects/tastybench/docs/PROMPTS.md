@@ -21,7 +21,7 @@ The observed source and packaged file hashes are recorded in `provenance.json`. 
 
 Model-facing role templates are identified by `final_v2`; the execution judge policy is `method_swap_v2_apicheck`. An explicit override is labeled `custom`. Resumption requires the matching prompt, settings, and input fingerprints.
 
-The approach-diversity prompt has a separately recorded observed file hash. A prompt version in a saved diversity result is not proof of its per-call rendered input. The inventory has eight Markdown prompts and three family overlays.
+The approach-diversity prompt is a historical snapshot and has a separately recorded observed file hash. This package does not render it with `str.format()` or launch new diversity judgments. The JSON example and the reference to the earlier v2 rule are preserved verbatim so the hash still identifies the observed file. A prompt version in a saved diversity result is not proof of its per-call rendered input. The inventory has eight Markdown prompts and three family overlays.
 
 ## Separate YAML layer: all four keys matter
 

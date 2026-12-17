@@ -139,12 +139,18 @@ def save_dataset(dataset: BenchmarkDataset, root: Path) -> None:
 
 def download_dataset(
     *,
-    repo_id: str = "facebook/TastyBench",
+    repo_id: str,
     revision: str,
     local_dir: Path,
     token: str | bool | None = None,
 ) -> BenchmarkDataset:
-    """Explicit download, pinned by revision, using the user's HF credentials."""
+    """Download a strict scoring bundle using the user's HF credentials."""
+    if repo_id.casefold() == "facebook/tastybench":
+        raise ValueError(
+            "facebook/TastyBench is a scored release, not a strict scoring bundle; "
+            "use `hf download facebook/TastyBench --repo-type dataset` "
+            "and `python -m scripts.replay_scored_release`"
+        )
     try:
         from huggingface_hub import snapshot_download
     except ImportError as exc:
