@@ -438,7 +438,7 @@ If you use TastyBench in your work, please cite the benchmark blog post:
 
 ```bibtex
 @misc{golovneva2026tastybench,
-  title        = {{TastyBench}: End-to-End Research Idea Evaluation -- Do These Ideas Actually Work?},
+  title        = "{TastyBench}: End-to-End Research Idea Evaluation -- Do These Ideas Actually Work?",
   author       = {Olga Golovneva and Eryk Helenowski and Han Fang and Ilia Kulikov and Jason Weston},
   year         = {2026},
   howpublished = {Blog post},
