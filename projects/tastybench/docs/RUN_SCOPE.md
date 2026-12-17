@@ -13,7 +13,7 @@ MLE-bench retains 21 Low, 32 Medium, and 9 High tasks. Descriptive [plan analysi
 
 ## Scored populations
 
-- **Task 1:** Five selectors, including Opus 5.5, each cover the same 465 planner–task groups in the [pairwise-structured comparison](TASK1_RESULTS.md).
+- **Task 1:** Six selectors, including Opus 5.5 and Kimi-K3.1-Pro, each cover the same 465 planner–task groups in the [pairwise-structured comparison](TASK1_RESULTS.md).
 - **Task 2 execution quality:** The [2,325 score labels](TASK2_RESULTS.md) cover all 465 groups: **1,474 measured rewards** and **851 assigned zeros**.
 - **Approach diversity:** Each [v3 judge pass](APPROACH_DIVERSITY.md) covers the full bank: 93 tasks, 465 groups, and 2,325 ideas.
 

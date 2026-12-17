@@ -6,7 +6,8 @@
     "Muse Spark 1.2",
     "Muse Spark 1.3",
     "Muse Wonder",
-    "Opus 5.5"
+    "Opus 5.5",
+    "Kimi-K3.1-Pro"
   ],
   "population": "Group A: all five generated ideas have scores on the same tasks for every planner, within each family",
   "config": "pairwise-structured",
@@ -2343,6 +2344,465 @@
             }
           },
           "rankings_source_sha256": "d0dd131a79ad5849e2222afda142f7a8cf52fad11377305d7e645393b56ab09e"
+        },
+        {
+          "selector": "Kimi-K3.1-Pro",
+          "source_configurations": [
+            "pairwise-structured"
+          ],
+          "n_expected": 85,
+          "n_ok": 85,
+          "n_observed": 85,
+          "n_selector_error": 0,
+          "coverage": "complete",
+          "by_planner": [
+            {
+              "planner": "GPT-5.6 Sol",
+              "n_expected": 17,
+              "n_observed": 17,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 17,
+              "n_all_tied": 1,
+              "n_unique_top": 14,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.3565121770364278,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.20299661123067994,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.09016207387880938,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.10775859886104316,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5360367063492063,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2705882352941177,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.2705882352941177,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.32127138622303886,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.2382374020440689,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 16
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.3125,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.225,
+                  "n": 16
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.35714285714285715,
+                "n": 14
+              },
+              "picked_position_counts": [
+                5,
+                1,
+                5,
+                4,
+                2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Kimi K3",
+              "n_expected": 17,
+              "n_observed": 17,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 17,
+              "n_all_tied": 0,
+              "n_unique_top": 15,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.25884583912535297,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.3730884655627513,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": -0.024080355369010382,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": -0.026754084083240842,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.46479925303454717,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.25882352941176473,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.25882352941176473,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4019535615826971,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.22998074310540714,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 17
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.25882352941176473,
+                  "n": 17
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.4,
+                "n": 15
+              },
+              "picked_position_counts": [
+                4,
+                5,
+                4,
+                1,
+                3
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Spark 1.2",
+              "n_expected": 17,
+              "n_observed": 17,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 17,
+              "n_all_tied": 2,
+              "n_unique_top": 15,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.41586714814919273,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.12596012406421017,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.1584591121930141,
+                  "n": 15
+                },
+                "spearman_rho": {
+                  "mean": 0.1913039458151662,
+                  "n": 15
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5864550264550265,
+                  "n": 15
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.29411764705882354,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.29411764705882354,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.40950190419246324,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.1323253680209397,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 15
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 15
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 15
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.26666666666666666,
+                  "n": 15
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 15
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.26666666666666666,
+                "n": 15
+              },
+              "picked_position_counts": [
+                6,
+                3,
+                4,
+                2,
+                2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Spark 1.3",
+              "n_expected": 17,
+              "n_observed": 17,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 17,
+              "n_all_tied": 1,
+              "n_unique_top": 16,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.29411764705882354,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4905864831373672,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.12795449686147928,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.029206047462509686,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.005798810997368693,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5235119047619048,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.24705882352941178,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.24705882352941178,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4031698313119696,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.21537114868687687,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 16
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.25,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 16
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.25,
+                "n": 16
+              },
+              "picked_position_counts": [
+                4,
+                4,
+                4,
+                4,
+                1
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Wonder",
+              "n_expected": 17,
+              "n_observed": 17,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 17,
+              "n_all_tied": 0,
+              "n_unique_top": 17,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4940797051169965,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.14113048965301261,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.04335031692875433,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": 0.06671464684080904,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.519234360410831,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.2,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.48488345235186814,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.15032674241814103,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 17
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 17
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.35294117647058826,
+                "n": 17
+              },
+              "picked_position_counts": [
+                4,
+                6,
+                1,
+                4,
+                2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            }
+          ],
+          "rankings_source_sha256": "7a7cc74906c926bce23d281b4bd0600d6195e626a2cc737ed51929b045005fe3"
         }
       ],
       "matched_successful_subset": [
@@ -2771,6 +3231,91 @@
                 6,
                 5,
                 1
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 17,
+              "n_all_tied": 1,
+              "n_unique_top": 14,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.3565121770364278,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.20299661123067994,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.09016207387880938,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.10775859886104316,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5360367063492063,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2705882352941177,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.2705882352941177,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.32127138622303886,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.2382374020440689,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 16
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.3125,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.225,
+                  "n": 16
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.35714285714285715,
+                "n": 14
+              },
+              "picked_position_counts": [
+                5,
+                1,
+                5,
+                4,
+                2
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -3205,6 +3750,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 17,
+              "n_all_tied": 0,
+              "n_unique_top": 15,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.25884583912535297,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.3730884655627513,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": -0.024080355369010382,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": -0.026754084083240842,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.46479925303454717,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.25882352941176473,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.25882352941176473,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4019535615826971,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.22998074310540714,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 17
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.25882352941176473,
+                  "n": 17
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.4,
+                "n": 15
+              },
+              "picked_position_counts": [
+                4,
+                5,
+                4,
+                1,
+                3
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         },
@@ -3633,6 +4263,91 @@
                 1,
                 6,
                 1
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 17,
+              "n_all_tied": 2,
+              "n_unique_top": 15,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.41586714814919273,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.12596012406421017,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.1584591121930141,
+                  "n": 15
+                },
+                "spearman_rho": {
+                  "mean": 0.1913039458151662,
+                  "n": 15
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5864550264550265,
+                  "n": 15
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.29411764705882354,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.29411764705882354,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.40950190419246324,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.1323253680209397,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 15
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 15
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 15
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.26666666666666666,
+                  "n": 15
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 15
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.26666666666666666,
+                "n": 15
+              },
+              "picked_position_counts": [
+                6,
+                3,
+                4,
+                2,
+                2
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -4067,6 +4782,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 17,
+              "n_all_tied": 1,
+              "n_unique_top": 16,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.29411764705882354,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4905864831373672,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.12795449686147928,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.029206047462509686,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.005798810997368693,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5235119047619048,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.24705882352941178,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.24705882352941178,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4031698313119696,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.21537114868687687,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 16
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 16
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.25,
+                  "n": 16
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 16
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.25,
+                "n": 16
+              },
+              "picked_position_counts": [
+                4,
+                4,
+                4,
+                4,
+                1
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         },
@@ -4495,6 +5295,91 @@
                 3,
                 3,
                 3
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 17,
+              "n_all_tied": 0,
+              "n_unique_top": 17,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.4940797051169965,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.14113048965301261,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.04335031692875433,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": 0.06671464684080904,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.519234360410831,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 17
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.2,
+                  "n": 17
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.48488345235186814,
+                  "n": 17
+                },
+                "regret": {
+                  "mean": 0.15032674241814103,
+                  "n": 17
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 17
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 17
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.35294117647058826,
+                  "n": 17
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 17
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.35294117647058826,
+                "n": 17
+              },
+              "picked_position_counts": [
+                4,
+                6,
+                1,
+                4,
+                2
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -6826,6 +7711,465 @@
             }
           },
           "rankings_source_sha256": "a65906cebe2b140ac03545c8594e8f97a69c0acd7e897451a12a0f28fe8b2f06"
+        },
+        {
+          "selector": "Kimi-K3.1-Pro",
+          "source_configurations": [
+            "pairwise-structured"
+          ],
+          "n_expected": 70,
+          "n_ok": 70,
+          "n_observed": 70,
+          "n_selector_error": 0,
+          "coverage": "complete",
+          "by_planner": [
+            {
+              "planner": "GPT-5.6 Sol",
+              "n_expected": 14,
+              "n_observed": 14,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 14,
+              "n_all_tied": 6,
+              "n_unique_top": 6,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.6428571428571429,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.22108571469507707,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.11969502094775127,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": -0.035059642383320086,
+                  "n": 8
+                },
+                "spearman_rho": {
+                  "mean": -0.011024575140626313,
+                  "n": 8
+                },
+                "pairwise_agreement": {
+                  "mean": 0.48392857142857143,
+                  "n": 8
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.6142857142857142,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.6142857142857142,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.20158143439073659,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.13919930125209176,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 8
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 8
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 8
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.375,
+                  "n": 8
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.325,
+                  "n": 8
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.16666666666666666,
+                "n": 6
+              },
+              "picked_position_counts": [
+                0,
+                4,
+                3,
+                4,
+                3
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Kimi K3",
+              "n_expected": 14,
+              "n_observed": 14,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 14,
+              "n_all_tied": 5,
+              "n_unique_top": 8,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.5714285714285714,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.1597105921599776,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.2314220294419191,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.23947483198707964,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.23050692812608192,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.6325396825396825,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.2271924820602124,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.16394013954168435,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 9
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.3333333333333333,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2666666666666667,
+                  "n": 9
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.25,
+                "n": 8
+              },
+              "picked_position_counts": [
+                1,
+                2,
+                3,
+                7,
+                1
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Spark 1.2",
+              "n_expected": 14,
+              "n_observed": 14,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 14,
+              "n_all_tied": 5,
+              "n_unique_top": 7,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.42857142857142855,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.1243526162171859,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.11648652368040567,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": -0.21896226070680735,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": -0.23478958190778407,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.35308641975308647,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.13605759120628444,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.10478154869130714,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 9
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.1111111111111111,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.26666666666666666,
+                  "n": 9
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.14285714285714285,
+                "n": 7
+              },
+              "picked_position_counts": [
+                5,
+                4,
+                3,
+                2,
+                0
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Spark 1.3",
+              "n_expected": 14,
+              "n_observed": 14,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 14,
+              "n_all_tied": 5,
+              "n_unique_top": 6,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.5,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.1895949208961307,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.0867983747190921,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.09852423321118,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.10628207218317269,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5802469135802469,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.17439991144784786,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.1019933841673749,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 9
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.2222222222222222,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2666666666666667,
+                  "n": 9
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.0,
+                "n": 6
+              },
+              "picked_position_counts": [
+                0,
+                5,
+                2,
+                5,
+                2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Wonder",
+              "n_expected": 14,
+              "n_observed": 14,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 14,
+              "n_all_tied": 9,
+              "n_unique_top": 5,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.7857142857142857,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.15654157126788765,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.07573351292925078,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.12000000000000002,
+                  "n": 5
+                },
+                "spearman_rho": {
+                  "mean": 0.18,
+                  "n": 5
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5599999999999999,
+                  "n": 5
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.7142857142857143,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.7142857142857143,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.15613876748555164,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.07613631671158679,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 5
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 5
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 5
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.4,
+                  "n": 5
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 5
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.4,
+                "n": 5
+              },
+              "picked_position_counts": [
+                2,
+                2,
+                3,
+                2,
+                5
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            }
+          ],
+          "rankings_source_sha256": "7a7cc74906c926bce23d281b4bd0600d6195e626a2cc737ed51929b045005fe3"
         }
       ],
       "matched_successful_subset": [
@@ -7254,6 +8598,91 @@
                 5,
                 1,
                 2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 14,
+              "n_all_tied": 6,
+              "n_unique_top": 6,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.6428571428571429,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.22108571469507707,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.11969502094775127,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": -0.035059642383320086,
+                  "n": 8
+                },
+                "spearman_rho": {
+                  "mean": -0.011024575140626313,
+                  "n": 8
+                },
+                "pairwise_agreement": {
+                  "mean": 0.48392857142857143,
+                  "n": 8
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.6142857142857142,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.6142857142857142,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.20158143439073659,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.13919930125209176,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 8
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 8
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 8
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.375,
+                  "n": 8
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.325,
+                  "n": 8
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.16666666666666666,
+                "n": 6
+              },
+              "picked_position_counts": [
+                0,
+                4,
+                3,
+                4,
+                3
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -7688,6 +9117,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 14,
+              "n_all_tied": 5,
+              "n_unique_top": 8,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.5714285714285714,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.1597105921599776,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.2314220294419191,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.23947483198707964,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.23050692812608192,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.6325396825396825,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.2271924820602124,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.16394013954168435,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 9
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.3333333333333333,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2666666666666667,
+                  "n": 9
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.25,
+                "n": 8
+              },
+              "picked_position_counts": [
+                1,
+                2,
+                3,
+                7,
+                1
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         },
@@ -8116,6 +9630,91 @@
                 0,
                 2,
                 2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 14,
+              "n_all_tied": 5,
+              "n_unique_top": 7,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.42857142857142855,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.1243526162171859,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.11648652368040567,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": -0.21896226070680735,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": -0.23478958190778407,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.35308641975308647,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.13605759120628444,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.10478154869130714,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 9
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.1111111111111111,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.26666666666666666,
+                  "n": 9
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.14285714285714285,
+                "n": 7
+              },
+              "picked_position_counts": [
+                5,
+                4,
+                3,
+                2,
+                0
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -8550,6 +10149,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 14,
+              "n_all_tied": 5,
+              "n_unique_top": 6,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.5,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.1895949208961307,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.0867983747190921,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.09852423321118,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.10628207218317269,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5802469135802469,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.5285714285714286,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.17439991144784786,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.1019933841673749,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 9
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 9
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.2222222222222222,
+                  "n": 9
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2666666666666667,
+                  "n": 9
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.0,
+                "n": 6
+              },
+              "picked_position_counts": [
+                0,
+                5,
+                2,
+                5,
+                2
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         },
@@ -8978,6 +10662,91 @@
                 3,
                 3,
                 6
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 14,
+              "n_all_tied": 9,
+              "n_unique_top": 5,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.7857142857142857,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.15654157126788765,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.07573351292925078,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.12000000000000002,
+                  "n": 5
+                },
+                "spearman_rho": {
+                  "mean": 0.18,
+                  "n": 5
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5599999999999999,
+                  "n": 5
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.7142857142857143,
+                  "n": 14
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.7142857142857143,
+                  "n": 14
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.15613876748555164,
+                  "n": 14
+                },
+                "regret": {
+                  "mean": 0.07613631671158679,
+                  "n": 14
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 5
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 5
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 5
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.4,
+                  "n": 5
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2,
+                  "n": 5
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.4,
+                "n": 5
+              },
+              "picked_position_counts": [
+                2,
+                2,
+                3,
+                2,
+                5
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -11309,6 +13078,465 @@
             }
           },
           "rankings_source_sha256": "3254c998720016962fb702b808019619de889eab6551621d06da32a3f9e7760f"
+        },
+        {
+          "selector": "Kimi-K3.1-Pro",
+          "source_configurations": [
+            "pairwise-structured"
+          ],
+          "n_expected": 310,
+          "n_ok": 310,
+          "n_observed": 310,
+          "n_selector_error": 0,
+          "coverage": "complete",
+          "by_planner": [
+            {
+              "planner": "GPT-5.6 Sol",
+              "n_expected": 62,
+              "n_observed": 62,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 62,
+              "n_all_tied": 15,
+              "n_unique_top": 41,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.3870967741935484,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.3030038594243012,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1608652452333172,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": -0.055680724999861944,
+                  "n": 47
+                },
+                "spearman_rho": {
+                  "mean": -0.07049139138613325,
+                  "n": 47
+                },
+                "pairwise_agreement": {
+                  "mean": 0.4688112124282337,
+                  "n": 47
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.31028446635566087,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1535846383019575,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 47
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 47
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 47
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.19148936170212766,
+                  "n": 47
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.22978723404255322,
+                  "n": 47
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.1951219512195122,
+                "n": 41
+              },
+              "picked_position_counts": [
+                12,
+                16,
+                14,
+                9,
+                11
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Kimi K3",
+              "n_expected": 62,
+              "n_observed": 62,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 62,
+              "n_all_tied": 9,
+              "n_unique_top": 46,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.3870967741935484,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.28070175625945426,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.19164154460468705,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.16830583116328182,
+                  "n": 53
+                },
+                "spearman_rho": {
+                  "mean": 0.19332374164851157,
+                  "n": 53
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5947214734950584,
+                  "n": 53
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.3548387096774194,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.3548387096774194,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.29590665309860487,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.17643664776553641,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 53
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 53
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 53
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.2830188679245283,
+                  "n": 53
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.24528301886792453,
+                  "n": 53
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.2826086956521739,
+                "n": 46
+              },
+              "picked_position_counts": [
+                16,
+                12,
+                16,
+                13,
+                5
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Spark 1.2",
+              "n_expected": 62,
+              "n_observed": 62,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 62,
+              "n_all_tied": 18,
+              "n_unique_top": 35,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.46774193548387094,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.21387979302630195,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1073836524449608,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.1353046050699266,
+                  "n": 44
+                },
+                "spearman_rho": {
+                  "mean": 0.16544883770552252,
+                  "n": 44
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5722853535353535,
+                  "n": 44
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.4774193548387097,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.4774193548387097,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.18424080608326043,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.13702263938800233,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 44
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 44
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 44
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.25,
+                  "n": 44
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2636363636363636,
+                  "n": 44
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.2,
+                "n": 35
+              },
+              "picked_position_counts": [
+                17,
+                12,
+                14,
+                5,
+                14
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Spark 1.3",
+              "n_expected": 62,
+              "n_observed": 62,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 62,
+              "n_all_tied": 12,
+              "n_unique_top": 43,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.41935483870967744,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.23217263466824997,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.17858921410592177,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.03925854568870979,
+                  "n": 50
+                },
+                "spearman_rho": {
+                  "mean": 0.05029142882558541,
+                  "n": 50
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5237539682539682,
+                  "n": 50
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.3903225806451613,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.3903225806451613,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.2427267765872036,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.16803507218696814,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 50
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 50
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 50
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.28,
+                  "n": 50
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.24400000000000002,
+                  "n": 50
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.18604651162790697,
+                "n": 43
+              },
+              "picked_position_counts": [
+                22,
+                16,
+                14,
+                5,
+                5
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "planner": "Muse Wonder",
+              "n_expected": 62,
+              "n_observed": 62,
+              "n_selector_error": 0,
+              "n_missing": 0,
+              "n_ok": 62,
+              "n_all_tied": 13,
+              "n_unique_top": 39,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.4032258064516129,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.2647137627781679,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.18841056808815476,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": -0.059835050922979124,
+                  "n": 49
+                },
+                "spearman_rho": {
+                  "mean": -0.05971686893196295,
+                  "n": 49
+                },
+                "pairwise_agreement": {
+                  "mean": 0.4650874635568513,
+                  "n": 49
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.28729646803982384,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1658278628264988,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 49
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 49
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 49
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.24489795918367346,
+                  "n": 49
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2612244897959184,
+                  "n": 49
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.15384615384615385,
+                "n": 39
+              },
+              "picked_position_counts": [
+                13,
+                6,
+                14,
+                13,
+                16
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            }
+          ],
+          "rankings_source_sha256": "7a7cc74906c926bce23d281b4bd0600d6195e626a2cc737ed51929b045005fe3"
         }
       ],
       "matched_successful_subset": [
@@ -11737,6 +13965,91 @@
                 14,
                 15,
                 10
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 62,
+              "n_all_tied": 15,
+              "n_unique_top": 41,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.3870967741935484,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.3030038594243012,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1608652452333172,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": -0.055680724999861944,
+                  "n": 47
+                },
+                "spearman_rho": {
+                  "mean": -0.07049139138613325,
+                  "n": 47
+                },
+                "pairwise_agreement": {
+                  "mean": 0.4688112124282337,
+                  "n": 47
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.31028446635566087,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1535846383019575,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 47
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 47
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 47
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.19148936170212766,
+                  "n": 47
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.22978723404255322,
+                  "n": 47
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.1951219512195122,
+                "n": 41
+              },
+              "picked_position_counts": [
+                12,
+                16,
+                14,
+                9,
+                11
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -12171,6 +14484,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 62,
+              "n_all_tied": 9,
+              "n_unique_top": 46,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.3870967741935484,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.28070175625945426,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.19164154460468705,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.16830583116328182,
+                  "n": 53
+                },
+                "spearman_rho": {
+                  "mean": 0.19332374164851157,
+                  "n": 53
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5947214734950584,
+                  "n": 53
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.3548387096774194,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.3548387096774194,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.29590665309860487,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.17643664776553641,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 53
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 53
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 53
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.2830188679245283,
+                  "n": 53
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.24528301886792453,
+                  "n": 53
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.2826086956521739,
+                "n": 46
+              },
+              "picked_position_counts": [
+                16,
+                12,
+                16,
+                13,
+                5
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         },
@@ -12599,6 +14997,91 @@
                 16,
                 8,
                 13
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 62,
+              "n_all_tied": 18,
+              "n_unique_top": 35,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.46774193548387094,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.21387979302630195,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1073836524449608,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.1353046050699266,
+                  "n": 44
+                },
+                "spearman_rho": {
+                  "mean": 0.16544883770552252,
+                  "n": 44
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5722853535353535,
+                  "n": 44
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.4774193548387097,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.4774193548387097,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.18424080608326043,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.13702263938800233,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 44
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 44
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 44
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.25,
+                  "n": 44
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2636363636363636,
+                  "n": 44
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.2,
+                "n": 35
+              },
+              "picked_position_counts": [
+                17,
+                12,
+                14,
+                5,
+                14
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
@@ -13033,6 +15516,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 62,
+              "n_all_tied": 12,
+              "n_unique_top": 43,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.41935483870967744,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.23217263466824997,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.17858921410592177,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.03925854568870979,
+                  "n": 50
+                },
+                "spearman_rho": {
+                  "mean": 0.05029142882558541,
+                  "n": 50
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5237539682539682,
+                  "n": 50
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.3903225806451613,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.3903225806451613,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.2427267765872036,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.16803507218696814,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 50
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 50
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 50
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.28,
+                  "n": 50
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.24400000000000002,
+                  "n": 50
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.18604651162790697,
+                "n": 43
+              },
+              "picked_position_counts": [
+                22,
+                16,
+                14,
+                5,
+                5
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         },
@@ -13464,6 +16032,91 @@
               ],
               "n_multi_order_groups": 0,
               "pick_flip_rate": null
+            },
+            {
+              "selector": "Kimi-K3.1-Pro",
+              "n_ok": 62,
+              "n_all_tied": 13,
+              "n_unique_top": 39,
+              "metrics": {
+                "hit_at_1": {
+                  "mean": 0.4032258064516129,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.2647137627781679,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.18841056808815476,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": -0.059835050922979124,
+                  "n": 49
+                },
+                "spearman_rho": {
+                  "mean": -0.05971686893196295,
+                  "n": 49
+                },
+                "pairwise_agreement": {
+                  "mean": 0.4650874635568513,
+                  "n": 49
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                }
+              },
+              "random_baselines": {
+                "hit_at_1": {
+                  "mean": 0.4161290322580645,
+                  "n": 62
+                },
+                "picked_normalized_reward": {
+                  "mean": 0.28729646803982384,
+                  "n": 62
+                },
+                "regret": {
+                  "mean": 0.1658278628264988,
+                  "n": 62
+                },
+                "kendall_tau": {
+                  "mean": 0.0,
+                  "n": 49
+                },
+                "spearman_rho": {
+                  "mean": 0.0,
+                  "n": 49
+                },
+                "pairwise_agreement": {
+                  "mean": 0.5,
+                  "n": 49
+                }
+              },
+              "non_all_tied": {
+                "hit_at_1": {
+                  "mean": 0.24489795918367346,
+                  "n": 49
+                },
+                "chance_hit_at_1": {
+                  "mean": 0.2612244897959184,
+                  "n": 49
+                }
+              },
+              "unique_top_hit_at_1": {
+                "mean": 0.15384615384615385,
+                "n": 39
+              },
+              "picked_position_counts": [
+                13,
+                6,
+                14,
+                13,
+                16
+              ],
+              "n_multi_order_groups": 0,
+              "pick_flip_rate": null
             }
           ]
         }
@@ -13471,7 +16124,10 @@
     }
   },
   "score_label_source": "validated scored-plan shards",
-  "replay_manifest_sha256": "d0d9c27754382dcc820aa05471ac5ddfbe6fbb9cfb3c3ed7b20b347f0a691139",
+  "replay_manifest_sha256": "0ead6878308b6c37a655689ec8001533ec4b32edeef13e496362d3b1328896e1",
   "saved_rankings_sha256": "6c637854cfc434be1e63315cad08d3863503168b60f18e5c7dcac8d03e83e29d",
-  "scope_note": "Five saved selectors; regenerated metrics from the same Plan-bound rankings, not new model calls."
+  "scope_note": "Six saved selectors; metrics recomputed from Plan-bound rankings and normalized rewards, not new model calls.",
+  "additional_rankings_sha256": {
+    "replay_task1_kimi_k31_pro.jsonl": "7a7cc74906c926bce23d281b4bd0600d6195e626a2cc737ed51929b045005fe3"
+  }
 }

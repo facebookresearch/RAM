@@ -158,7 +158,7 @@ Hit@1 measures how often the selector finds a winner. Picked reward describes ho
 
 ## 7. Complete-task evaluation population
 
-The [frozen bank](RUN_SCOPE.md) contains **93 tasks, 465 planner–task groups, and 2,325 generated plans**: five planners × five plans per task. The Task 1 and Task 2 reports use the same score labels. Each of the five Task 1 selectors ranked every group.
+The [frozen bank](RUN_SCOPE.md) contains **93 tasks, 465 planner–task groups, and 2,325 generated plans**: five planners × five plans per task. The Task 1 and Task 2 reports use the same score labels. Each of the six Task 1 selectors ranked every group.
 
 | Task family | Retained tasks | Planner–task groups | Generated plans | All-tied Task 1 groups |
 | --- | ---: | ---: | ---: | ---: |

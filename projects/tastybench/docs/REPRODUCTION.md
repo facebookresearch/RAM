@@ -10,7 +10,7 @@ A new call to a selector/planner/executor is a different experiment. It is stoch
 
 ## Benchmark evidence
 
-The [93-task bank](RUN_SCOPE.md) has [Task 2 results](TASK2_RESULTS.md) and a [Task 1 comparison](TASK1_RESULTS.md) with 465 groups per selector. The scored download replays both tasks from the same normalized scores, the five saved rankings, and the matching Plan hashes. The arithmetic replay does not establish fresh execution parity or certify an independent reference. [Approach diversity](APPROACH_DIVERSITY.md) uses the same plans and separate saved judge decisions.
+The [93-task bank](RUN_SCOPE.md) has [Task 2 results](TASK2_RESULTS.md) and a [Task 1 comparison](TASK1_RESULTS.md) with 465 groups per selector. The scored download replays both tasks from the same normalized scores, the saved rankings from all six selectors, and the matching Plan hashes. The arithmetic replay does not establish fresh execution parity or certify an independent reference. [Approach diversity](APPROACH_DIVERSITY.md) uses the same plans and separate saved judge decisions.
 
 ## Inputs for independent-reference replay
 
