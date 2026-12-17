@@ -41,37 +41,35 @@ published: true
 }
 </style>
 
-# TastyBench: Do These Ideas _Actually_ Work?
+# TastyBench: Do These Research Ideas _Actually_ Work?
 
-<p class="tb-subtitle"><em>Do These Ideas Actually Work?</em></p>
+<p class="tb-subtitle"><em>An end-to-end research idea evaluation benchmark for measuring whether ideas *actually* work</em></p>
 
-Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
-**[Dataset on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
+**[Benchmark on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
 
-We introduce TastyBench, a new benchmark that evaluates AI models' ability to select (task 1) and generate (task 2) research ideas through their implemented outcomes. A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
+### Motivation
 
+An AI model can produce a research proposal that sounds plausible, explains a method clearly, and promises a useful improvement, but doesn't actaully work --- an idea proposal is an intermediate artifact. Implementation actually tests those promises, and ultimately evaluates real success. End-to-end research from ideation to execution exposes missing decisions, unrealistic compute assumptions, or disappointing performance on the target metric.
+
+### Our contribution
+
+We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** (task 1) and **generate** (task 2) research ideas through their end-to-end implemented outcomes.  A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
+
+Our main contributions:
+- The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
+- In our evaluations we find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance. 
+- Further, delivering a standout idea amongst multiple attempts is a different skill to delivering a set of relatively good ideas -- idea diversity matters, and current models could do better, e.g. multiple proposals tend to explore very similar approaches.
+
+We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
+
+
+<!--
 Our main contributions are:
 
 — **Idea ranking task: Can models tell which ideas will work?** The selector sees five proposed methods and their implementation plans for the same task, but not their execution scores. We ask it to rank the plans, then check whether its first pick actually earned the highest reward (**Hit@1**). Ties count as hits, so the dashed line shows the chance of picking any plan tied for best. **On MLE-bench, four of five selectors came within 2.1 percentage points of chance.** Opus 5.5 had the highest observed Hit@1 at **47.1%**, against a tie-aware random baseline of **41.1%**. Even strong models struggled to identify the plans that would work best once implemented.
 
-<a id="fig-headline-task1"></a>
-
-<div class="tb-figure">
-  <a href="tastybench-task1-hit-at-1.svg"><img src="tastybench-task1-hit-at-1.png" alt="Task 1 Hit@1 for five selectors across three benchmark families. Dashed lines show tie-aware chance. On MLE-bench, scores range from 39.0% to 47.1%, with chance at 41.1%." width="1856" height="744" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
-
 - **Idea generation task: Can models generate ideas worth running?** Each planner proposes five ideas per task and writes an implementation plan for each. We use the same execution and grading protocol for all planners. **Best-of-five** takes the highest normalized reward in each batch and averages it across tasks. **Muse Wonder** had the highest observed score on AIRS-Bench (**0.635**); **Kimi K3** led on MLGym (**0.391**) and MLE-bench (**0.472**).
-
-<a id="fig-headline-task2"></a>
-
-<div class="tb-figure">
-  <a href="tastybench-task2-best-of-five.svg"><img src="tastybench-task2-best-of-five.png" alt="Task 2 mean best-of-five normalized reward for five planners. Muse Wonder leads AIRS-Bench at 0.635; Kimi K3 leads MLGym at 0.391 and MLE-bench at 0.472." width="1856" height="744" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
 - We show that **Generating a standout idea and spotting one are different skills.** On AIRS-Bench, Muse Spark 1.3’s best-of-five reward was higher than GPT-5.6 Sol’s (**0.619 vs. 0.560**). But when both models ranked the same candidate sets in Task 1, GPT-5.6 Sol picked a winner more often (**35.3% vs. 28.2% Hit@1**).
 
@@ -81,6 +79,30 @@ Our main contributions are:
   - **A fixed auditor, executor, and reviewer keep the comparison fair.** The auditor checks feasibility and safety before compute is spent. The executor implements one step at a time within the task budget, and the reviewer checks for changes that would turn the plan into a different experiment.
   - **A fixed, task-specific verifier scores the submission.** Models know the target metric, but hidden evaluation data aren’t provided in their instructions. The verifier grades what was submitted, not how convincing the proposal sounded. The resulting rewards tell us how well ideas worked in Task 2 and give us the answer key for Task 1.
 
+- Finally, we **Release TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings needed to replay the headline results.
+-->
+
+<!--
+<a id="fig-headline-task1"></a>
+
+<div class="tb-figure">
+  <a href="tastybench-task1-hit-at-1.svg"><img src="tastybench-task1-hit-at-1.png" alt="Task 1 Hit@1 for five selectors across three benchmark families. Dashed lines show tie-aware chance. On MLE-bench, scores range from 39.0% to 47.1%, with chance at 41.1%." width="1856" height="744" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+-->
+
+<!--
+<a id="fig-headline-task2"></a>
+
+<div class="tb-figure">
+  <a href="tastybench-task2-best-of-five.svg"><img src="tastybench-task2-best-of-five.png" alt="Task 2 mean best-of-five normalized reward for five planners. Muse Wonder leads AIRS-Bench at 0.635; Kimi K3 leads MLGym at 0.391 and MLE-bench at 0.472." width="1856" height="744" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+-->
+
+<!--
 <a id="fig-pipeline"></a>
 
 <div class="tb-figure">
@@ -89,129 +111,85 @@ Our main contributions are:
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades submissions; approach-diversity judges group methods without seeing the grades._
+_Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
+-->
 
-- Finally, we **Release TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings needed to replay the headline results.
 
-## Why evaluate an idea end to end?
+## TastyBench
 
-A proposal is an intermediate artifact. Expert review can assess novelty and plausibility, but judgments can vary with who reviews the proposal and how it is presented. Conference acceptance reflects a decision about the whole paper, and citation counts reflect attention and uptake. An experiment gives direct evidence of how well the implemented method solves the problem. A strong end-to-end agent result poses a different problem: it blends idea quality with the agent’s ability to implement, debug, revise, and search for alternatives.
+### Evaluating a concrete idea
 
-We evaluate the idea by implementing it under the same conditions for every planner. Each planner sees a research problem, an execution environment, and a target metric, and emits a method with ordered steps. The same auditor, executor, reviewer, resource budget, and grading protocol are then applied across planners.
+In our setting, we define an ``idea'' as a proposed method to solve a given research problem, together with a concrete implementation plan.
+This allows ideas to be concrete enough to provide meaningful evaluation compared to other ideas. For example, “use an ensemble” leaves open which models to train, how to combine them, and how to choose the ensemble within the compute budget. A poor choice can sink a promising idea. Conversely, if the execution can switch to a different method when the ensemble runs into trouble, a strong result may come from that pivot rather than from the original idea.
 
-A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise.
+A detailed plan pins down the choices that matter for testing the method. It gives the executor room to solve routine engineering problems, while giving the reviewer a concrete basis for catching changes that alter the experiment. The resulting score describes how the proposed method performed **as implemented from that plan**, under the TastyBench’s stated constraints (e.g. running time).
 
-### Why the implementation plan matters
 
-**The idea is the proposed method. The plan is the recipe for testing it.** For example, “use an ensemble” leaves open which models to train, how to combine them, and how to choose the ensemble within the compute budget. A poor choice can sink a promising idea. Conversely, if the executor can switch to a different method when the ensemble runs into trouble, a strong result may come from that pivot rather than from the original idea.
+We evaluate each idea by implementing it under the same conditions for every planner. Each planner sees a research problem, an execution environment, and a target metric, and emits a method with ordered steps. The same auditor, executor, reviewer, resource budget, and grading protocol are then applied across planners.
 
-A detailed plan pins down the choices that matter for testing the method. It gives the executor room to solve routine engineering problems, while giving the reviewer a concrete basis for catching changes that alter the experiment. The resulting score describes how the proposed method performed **as implemented from that plan**, under the benchmark’s stated constraints.
+A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise (which we measure).
 
-## How TastyBench relates to prior work
 
-**Judging proposals versus testing them.** In [Can LLMs Generate Novel Research Ideas?](https://arxiv.org/abs/2409.04109), blind expert reviewers rated LLM proposals more novel but slightly less feasible than expert-written proposals in their NLP study. [IdeaBench](https://arxiv.org/abs/2411.02429) uses a model judge to rank ideas on criteria such as novelty and feasibility. In [The Ideation–Execution Gap](https://arxiv.org/abs/2506.20803), researchers implemented assigned ideas, and expert review scores fell more from proposal to finished project for LLM-generated ideas than for expert-written ideas. TastyBench asks a complementary question: how well does the proposed method perform on the task’s metric when implemented from its plan?
-
-**Choosing what to run.** [Eliciting Research Taste in LLMs](https://arxiv.org/abs/2611.19794) compares models’ choices with authors’ stated future directions to measure alignment, without treating the authors’ choices as correct. [Mule et al.](https://arxiv.org/abs/2605.21491) use performance reported in prior work to train models to predict which of two ideas will work better. [AI Research Preference Models](https://arxiv.org/abs/2608.13940) uses pairwise selection inside an AIRS-Bench search agent, with an option to run small pilot experiments before choosing. In Task 1, selectors rank the same fixed candidate sets without seeing their outcomes. Their picks are scored against rewards from implementing those exact plans.
-
-**Evaluating the idea within a larger workflow.** [The AI Scientist](https://arxiv.org/abs/2408.06292) combines ideation, experiments, and writing; [RE-Bench](https://arxiv.org/abs/2411.15114) evaluates open-ended research engineering; and [PaperBench](https://arxiv.org/abs/2504.01848) evaluates replication of published research. A closer precedent is [MLRC-Bench](https://arxiv.org/abs/2504.09702), which supplied human- or model-generated ideas to the same agent scaffold and measured performance using competition metrics. In Task 2, we vary the planner, hold the implementation and grading protocol fixed, and measure both the strongest and the typical outcome among five ideas per task. Those same outcomes serve as the labels for Task 1.
-
-**Diversity and execution quality.** [Audran-Reiss et al.](https://arxiv.org/abs/2511.15593) varied the mechanisms that encourage diverse initial drafts in MLE-bench agents and found that those mechanisms improved downstream performance in their setup. [Blind Variation, Selective Retention](https://arxiv.org/abs/2611.12184) separates broad proposal generation from selection informed by prior verified outcomes on the task. TastyBench reports the variety of proposed approaches separately from their execution rewards, so readers can see whether a planner generates a varied batch, a strong batch, or both.
-
-## One pipeline, two evaluation tasks
+We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself? 
+<!--
+TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
+-->
 
 ### Task 1: Can the model recognize which ideas work?
 
-A selector receives the problem and each candidate’s proposed method and implementation plan, without seeing the execution scores. The comparison uses **pairwise-structured** selection: both A/B orientations are judged for each pair, and preferences are aggregated into a ranking.
+A selector receives the problem and each candidate’s proposed method and implementation plan, without seeing the execution scores. The comparison uses **pairwise** selection: both A/B orientations are judged for each pair, and preferences are aggregated into a ranking.
 
 We compare the selector’s ranking with the saved execution rewards for those exact plans: **Hit@1** tells us how often the selector finds a best idea. **Picked normalized reward** tells us how well the chosen idea performed, and **regret** tells us how much reward the selector left on the table. A near miss and a poor pick both score zero on Hit@1, but their regrets can be very different. The full-ranking metrics assess what happens beyond the top pick: Kendall’s τ-b measures ordering agreement with ties, Spearman’s ρ compares rank positions, and pairwise agreement counts how often the selector correctly orders two ideas with different rewards.
 
-A tied maximum counts as a correct pick. With five scored ideas, a uniform random pick has Hit@1 equal to the fraction tied for best, picked reward equal to the group mean, and expected regret equal to the best reward minus the mean. A uniform random ranking has expected Kendall’s τ-b and Spearman’s ρ of 0 and expected pairwise agreement of 0.5, on groups where those metrics are defined. An all-tied group has no ranking to recover. [Definitions, ranges, and baselines](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK1_RESULTS.md#metrics-and-denominators).
+
+<details markdown="1">
+<summary>Further Details</summary>
+A tied maximum counts as a correct pick. With five scored ideas, a uniform random pick has Hit@1 equal to the fraction tied for best, picked reward equal to the group mean, and expected regret equal to the best reward minus the mean. A uniform random ranking has expected Kendall’s τ-b and Spearman’s ρ of 0 and expected pairwise agreement of 0.5, on groups where those metrics are defined. An all-tied group has no ranking to recover. [Definitions, ranges, and baselines](../docs/TASK1_RESULTS.md#metrics-and-denominators).
 
 Task 1 evaluates selectors using scores saved when the benchmark plans were executed. The reported runs use **one canonical whole-group order** and balance A/B placement within each pair. A separate experiment with multiple whole-group orders would measure sensitivity to how the full set is presented.
+</details>
 
 ### Task 2: Can the model generate ideas that work?
 
-A planner receives the research problem, environment, and target metric, then proposes five independent ideas and writes an implementation plan for each. The fixed pipeline follows each plan independently to test its proposed method.
+A planner receives the research problem, environment, and target metric, then proposes (generates) five independent ideas and writes an implementation plan for each. The fixed pipeline follows each plan independently to test its proposed method.
 
-For **execution quality**, **mean best-of-five normalized reward** measures how strong the best idea in each batch tends to be: one standout can lift it. **Mean-of-five** measures the quality of a typical idea in the batch, and **within-group reward spread** measures how much performance varies across the five ideas for the same task. A small spread can mean all five ideas are strong or all five are weak, so we read it alongside the mean.
+For **execution quality**, **mean best-of-five normalized reward** measures how strong the best idea in each batch tends to be: one standout can lift it. **Mean-of-five** measures the quality of a typical idea in the batch, and **within-group reward spread** measures how much performance varies across the five ideas for the same task. A small spread can mean all five ideas are strong or all five are weak, so we measure it alongside the mean.
 
-**Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas. [Definitions and ranges](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK2_RESULTS.md#metrics-and-limits).
 
-The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Another could choose well among existing plans without generating equally strong ones. Evaluating both makes that distinction visible.
+<details markdown="1">
+<summary>Further Details</summary>
+**Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas. 
+</details>
 
-## Keeping implementation faithful
+The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Another could choose well among existing plans without generating equally strong ones. Evaluating both makes that distinction clear.
 
-The pipeline has distinct roles:
 
-- **Planner:** proposes the method and ordered steps.
-- **Auditor:** screens plans for feasibility and safety under the task’s constraints. It also flags underspecified decisions for analysis; those flags are advisory.
-- **Executor:** implements and runs one step at a time inside the declared task environment.
-- **Reviewer:** checks whether the implementation follows the plan, requesting bounded correction or allowing progression.
-- **Verifier:** task-specific grading code measures the submitted artifact. The recorded benchmark used Harbor’s shared verifier environment. The diagram shows the logical grading step in the recorded workflow.
 
-The planner and auditor receive a declared requirements/installed-package context in addition to the task. A requirements file gives a lower bound on what is installed; a complete package inventory gives stronger evidence of what is available. The executor has a separate family prompt layer: AIRS, MLE, and MLGym each specify system, continuation, shutdown, and submission guidance suited to their task/artifact conventions. These controls guide the executor and preserve each task family’s data paths and submission formats. The standalone policy rule checks eligible absent-API claims after an infeasible audit without safety flags. All eligible premises must be refuted before admission, and the original audit is preserved. The standalone checker can confirm a small set of fixed standard-library facts. It leaves third-party API claims unresolved.
+<a id="fig-pipeline"></a>
 
-The reviewer checks whether the implementation follows the proposed method. The executor may make engineering choices within that method, while preserving the idea the planner proposed. Retry limits, resource budgets, prompts, and grading references belong to the evaluation protocol and must be held fixed for a planner comparison.
+<div class="tb-figure">
+  <a href="fig1_pipeline.png"><img src="fig1_pipeline.png" alt="TastyBench pipeline: Task 1 selects plans against cached execution-derived labels; Task 2 generates plans for the same fixed auditor, executor, reviewer, and verifier" /></a>
+</div>
 
-A failure can itself be informative: a plan may be infeasible, unsafe, noncompliant, or unable to finish within its stated budget. The scoring policy treats an infrastructure failure before the first executor step as missing evidence and records failures after implementation begins under the stated outcome rules.
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-## A bank spanning three research settings
+_Figure 1.  **From ideas to outcomes.** Task 1 ranks plans against saved execution scores. Task 2 measures how well generated ideas work when implemented, and how varied the proposed methods are. Task-specific code grades idea submissions via the executed results._
 
-The benchmark bank contains **2,325 plans across 93 tasks**. Each of five planners generated five plans per task:
+
+## The TastyBench Pipeline can be used to evaluate ideas in various research settings
+
+The TastyBench pipeline can be applied to measuring ideation on underlying research tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
+
+The released benchmark bank contains **2,325 plans across 93 tasks**. Each of five planners generated five plans per task:
 
 - **[MLGym](https://arxiv.org/abs/2502.14499):** 14 task configurations and 350 plans across diverse ML research settings.
 - **[AIRS-Bench](https://arxiv.org/abs/2602.06855):** 17 configurations and 425 plans derived from machine-learning research tasks.
 - **[MLE-bench](https://arxiv.org/abs/2410.07095):** 62 competition configurations and 1,550 plans, divided into Low 21, Medium 32, and High 9 complexity tiers.
 
-These counts describe the task configurations included in this collection. MLE-bench contributes the most tasks. The standalone adapter can preflight prepared task specifications; see the [Harbor preflight guide](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/FULL_EXECUTION.md).
 
-**This analysis includes all five generated plans from every planner on each retained task**, including plans rejected by the auditor. The bank omits 13 MLE-bench tasks with unresolved outcomes; the whole-task exclusion keeps the comparison population aligned across planners. [Task list and coverage](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/RUN_SCOPE.md).
 
-## What the generated plans look like
-
-### Feasibility is high, but varies across planners and tasks
-
-<a id="fig-feasibility"></a>
-
-<div class="tb-figure">
-  <a href="fig2_feasibility.png"><img src="fig2_feasibility.png" alt="Percentage of plans judged feasible for each planner across MLGym, AIRS-Bench, MLE-bench, and its three complexity tiers" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
-
-_Figure 2. **Initial audit pass rates.** Each bar shows the share of all generated plans in its group that passed the audit. The MLE-bench overall bar includes the same plans shown in its three complexity tiers._
-
-GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
-
-Across the final bank, **342/350 MLGym plans (97.7%)**, **386/425 AIRS-Bench plans (90.8%)**, and **1,337/1,550 MLE-bench plans (86.3%)** passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
-
-### Plans become larger across families — with important exceptions
-
-<a id="fig-granularity"></a>
-
-<div class="tb-figure">
-  <a href="fig3_words_steps.png"><img src="fig3_words_steps.png" alt="Median total words per plan on the y-axis versus median ordered steps on the x-axis, with one panel for each planner" /></a>
-</div>
-
-<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
-
-_Figure 3. **Length and granularity.** Each point is a planner/family median over individual plans, including rejected plans. Word counts cover the content of the problem statement, method, steps, expected effect, and references. Step counts describe the ordered instructions in the proposal._
-
-Family-wide medians increase from MLGym to AIRS to MLE: **595 → 671 → 688 words** and **13 → 14 → 16 steps**. Strict word ordering holds for three of five planners: Kimi’s AIRS plans are longer than its MLE plans (**794 → 935 → 906 words**), as are Wonder’s (**690.5 → 769 → 760 words**). Wonder ties on MLGym and AIRS steps (**15 → 15 → 16**).
-
-Longer plans provide more room for implementation detail. The length and step counts describe how planners express their ideas; execution measures how well the ideas perform.
-
-<details>
-<summary>Figure 4: feasibility for every task and planner</summary>
-
-<div class="tb-figure">
-  <a href="fig4_task_feasibility.png"><img src="fig4_task_feasibility.png" alt="Feasibility heatmap for all 93 retained tasks and five planners, with MLE-bench split into Low, Medium, and High tiers" /></a>
-</div>
-
-_Figure 4. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
-
-</details>
-
+<details markdown="1">
+<summary>Further Details</summary>
 ## From task metrics to comparable rewards
 
 Task graders emit different metrics: accuracy, loss, retrieval scores, RL returns, or competition-specific measures. We therefore use a task-declared **normalized reward on [0,1], higher is better**, for the research evaluation.
@@ -233,31 +211,53 @@ The score representation has three meanings: a grader-produced float, a floor sc
 For the research failure policy, runtime/launch errors with zero recorded executor steps are excluded; failures after at least one step receive the floor. Timeouts also receive the floor under the stated-budget protocol. The step count provides an explicit scoring rule for attributing runtime failures; the cause of any individual failure may still be uncertain. The step-count definition and failure evidence must remain attached to the experiment.
 
 Final planner comparisons use a declared complete-task population: the same problems for every arm, with a measured reward or a policy-assigned zero for every generated idea. The report tracks partial coverage and missing normalization separately to keep the comparison denominator explicit.
+</details>
 
-## Models and graders in the reported experiments
 
-- **Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
-- **Auditor, executor, and reviewer:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities.
-- **Task 1 selectors:** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, and Opus 5.5 ranked the saved plans in all three families.
-- **Approach-diversity judges:** GPT-5.6 Sol and Muse Wonder each used the v3 rubric on the same groups.
+## Keeping the pipeline faithful
+
+The TastyBench pipeline defines several distinct roles in order to both evaluate the plan and audit for issues:
+
+- **Planner:** proposes the idea: the method and ordered steps for the plan.
+- **Auditor:** screens plans for feasibility and safety under the task’s constraints. It also flags underspecified decisions for analysis; those flags are advisory.
+- **Executor:** implements and runs one step at a time inside the declared task environment.
+- **Reviewer:** checks whether the implementation follows the plan, requesting bounded correction or allowing progression.
+- **Verifier:** task-specific grading code measures the submitted artifact. The recorded benchmark uses Harbor’s shared verifier environment.
+
+The planner and auditor receive a declared requirements/installed-package context in addition to the task. A requirements file gives a lower bound on what is installed; a complete package inventory gives stronger evidence of what is available. The executor has a separate family prompt layer: AIRS, MLE, and MLGym each specify system, continuation, shutdown, and submission guidance suited to their task/artifact conventions. These controls guide the executor and preserve each task family’s data paths and submission formats. The standalone policy rule checks eligible absent-API claims after an infeasible audit without safety flags. All eligible premises must be refuted before admission, and the original audit is preserved. The standalone checker can confirm a small set of fixed standard-library facts. It leaves third-party API claims unresolved.
+
+The reviewer checks whether the implementation follows the proposed method. The executor may make engineering choices within that method, while preserving the idea the planner proposed. Retry limits, resource budgets, prompts, and grading references belong to the evaluation protocol and must be held fixed for a planner comparison.
+
+A failure can itself be informative: a plan may be infeasible, unsafe, noncompliant, or unable to finish within its stated budget. The scoring policy treats an infrastructure failure before the first executor step as missing evidence and records failures after implementation begins under the stated outcome rules.
+
+# Results
+
+We use the following models and graders used in the reported experiments:
+
+- **Idea Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
+- **Idea Selectors (task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, and Opus 5.5 ranked the saved plans in all three families.
+- **Auditor, executor reviewers and judges:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
 - **Verifier:** task-specific grading code measured each completed submission.
 
-## Task 1 results: from recognizing the best plan to ranking the batch
+## Task 1 results: selecting the best idea by ranking a batch of ideas
 
-Five selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5—each cover all **465 matched planner–task groups** on 93 tasks in the shared pairwise-structured configuration. Kimi K3 is listed here in its planner role; Kimi-K3.1-Pro is a distinct selector outside this comparison.
+We evaluate five idea selectors—GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, and Opus 5.5.
 
-| Selector | AIRS-Bench (85 groups) | MLGym (70 groups) | MLE-bench (310 groups) |
+| Selector | AIRS-Bench  | MLGym | MLE-bench |
 | --- | ---: | ---: | ---: |
-| GPT-5.6 Sol | 35.3% | 61.4% | 41.3% |
-| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% |
-| Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
-| Muse Wonder | 35.3% | 61.4% | 41.0% |
 | Opus 5.5 | 37.6% | 64.3% | 47.1% |
+| GPT-5.6 Sol | 35.3% | 61.4% | 41.3% |
+| Muse Wonder | 35.3% | 61.4% | 41.0% |
+| Muse Spark 1.3 | 28.2% | 60.0% | 41.9% |
+| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% |
 | Uniform-random pick (ties included) | 25.4% | 58.3% | 41.1% |
 
-Opus 5.5 selected a highest-scoring idea in **32/85 AIRS-Bench groups (37.6%)**, **45/70 MLGym groups (64.3%)**, and **146/310 MLE-bench groups (47.1%)**. These are the highest Hit@1 point estimates for each family. In an all-tied group, every pick earns Hit@1 and the ranking metrics are undefined. There were **4/85** all-tied AIRS-Bench groups, **30/70** MLGym groups, and **67/310** MLE-bench groups. The random baseline averages the fraction of ideas tied for best: 20% when exactly one is best, and higher when several tie.
+Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried. 
+Some models did considerably worse, e.g. Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench.
 
-Opus 5.5 used the Claude CLI rather than the provider API, with a generic system prompt and ten disallowed tools. The CLI extracted JSON from surrounding reply text on **9,287 of 9,324 recorded calls (99.6%)**. The [transport breakdown](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK1_RESULTS.md#selector-transport) describes the settings and counts. The saved selections can be replayed offline; the package’s selector does not reproduce this CLI setup.
+
+<details markdown="1">
+<summary>Further Detailed results for MLE-Bench</summary>
 
 <a id="fig-task1-mle"></a>
 
@@ -276,23 +276,24 @@ The MLE-bench panels show how often selectors find a winner, how much reward the
 - **Pairwise agreement:** Opus ordered **54.7%** of unequal-reward pairs correctly on average, vs. **50%** for random ordering.
 - **Picked slot:** Muse Spark 1.3 chose slot 1 most often (**95/310**); Opus 5.5 most often chose slot 3 (**76/310**). These counts describe one whole-group presentation order.
 
-[Per-family plots, coverage, and verification](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK1_RESULTS.md#available-final-bank-results).
+</details>
 
-## Task 2: execution coverage
+## Task 2: generating good ideas
 
-Of the **2,065 plans that passed the initial audit**, **1,486 were marked completed (72.0%)**. The other **579 received zero**: **293 timed out** and **286** had other terminal outcomes. The **260** initial audit exclusions also received zero. Among completed runs, **1,474** have measured rewards and **12** received zero for a missing or invalid submission. Task 1 and Task 2 use the same score labels. See [coverage and score evidence](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/RUN_SCOPE.md#score-evidence).
+In this task we evaluate the ability of models to generate good ideas (plans).
+First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. 
 
-**Mean best-of-five normalized reward** on the final bank:
+**Mean best-of-five normalized reward** on the final set:
 
 | Planner | AIRS-Bench (17 tasks) | MLGym (14 tasks) | MLE-bench (62 tasks) |
 | --- | ---: | ---: | ---: |
-| GPT-5.6 Sol | 0.560 | 0.341 | 0.464 |
 | Kimi K3 | 0.632 | 0.391 | 0.472 |
-| Muse Spark 1.2 | 0.542 | 0.241 | 0.321 |
-| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 |
+| GPT-5.6 Sol | 0.560 | 0.341 | 0.464 |
 | Muse Wonder | 0.635 | 0.232 | 0.453 |
+| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 |
+| Muse Spark 1.2 | 0.542 | 0.241 | 0.321 |
 
-These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five by about **0.0085**, while GPT-5.6 Sol has the higher mean-of-five. [All four score metrics](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/TASK2_RESULTS.md).
+These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five, while GPT-5.6 Sol has the higher mean-of-five. 
 
 <div class="tb-figure">
   <a href="fig10_task2_results.png"><img src="fig10_task2_results.png" alt="Final Task 2 normalized reward and lexical diversity across the five planners and three benchmark families" /></a>
@@ -358,6 +359,54 @@ The judge groups ideas using their `proposed_method` text alone, with task conte
 
 The per-idea annotations join exactly to the same-snapshot Task2 fleet on **family/planner/task/idea**. Cluster indices and their free-text labels are specific to the group and judge pass. Treat each cluster as a separate result, even when labels match. The saved join establishes idea identity by those keys; verifying the exact judged input would require Plan and rendered-prompt hashes. The results describe approach diversity on this cohort. [Metric and join limitations](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/APPROACH_DIVERSITY.md).
 
+
+## Analysis of the generated plans 
+
+### Feasibility is high, but varies across planners and tasks
+
+<a id="fig-feasibility"></a>
+
+<div class="tb-figure">
+  <a href="fig2_feasibility.png"><img src="fig2_feasibility.png" alt="Percentage of plans judged feasible for each planner across MLGym, AIRS-Bench, MLE-bench, and its three complexity tiers" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+_Figure 2. **Initial audit pass rates.** Each bar shows the share of all generated plans in its group that passed the audit. The MLE-bench overall bar includes the same plans shown in its three complexity tiers._
+
+GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
+
+Across the final bank, **342/350 MLGym plans (97.7%)**, **386/425 AIRS-Bench plans (90.8%)**, and **1,337/1,550 MLE-bench plans (86.3%)** passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
+
+### Plans become larger across families — with important exceptions
+
+<a id="fig-granularity"></a>
+
+<div class="tb-figure">
+  <a href="fig3_words_steps.png"><img src="fig3_words_steps.png" alt="Median total words per plan on the y-axis versus median ordered steps on the x-axis, with one panel for each planner" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+_Figure 3. **Length and granularity.** Each point is a planner/family median over individual plans, including rejected plans. Word counts cover the content of the problem statement, method, steps, expected effect, and references. Step counts describe the ordered instructions in the proposal._
+
+Family-wide medians increase from MLGym to AIRS to MLE: **595 → 671 → 688 words** and **13 → 14 → 16 steps**. Strict word ordering holds for three of five planners: Kimi’s AIRS plans are longer than its MLE plans (**794 → 935 → 906 words**), as are Wonder’s (**690.5 → 769 → 760 words**). Wonder ties on MLGym and AIRS steps (**15 → 15 → 16**).
+
+Longer plans provide more room for implementation detail. The length and step counts describe how planners express their ideas; execution measures how well the ideas perform.
+
+<details>
+<summary>Figure 4: feasibility for every task and planner</summary>
+
+<div class="tb-figure">
+  <a href="fig4_task_feasibility.png"><img src="fig4_task_feasibility.png" alt="Feasibility heatmap for all 93 retained tasks and five planners, with MLE-bench split into Low, Medium, and High tiers" /></a>
+</div>
+
+_Figure 4. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
+
+</details>
+
+
+
 ## Limits and what the benchmark can tell us
 
 TastyBench measures ideas under a particular implementor, resource budget, task bank, and grading definition. A different implementation stack could change outcomes. Fidelity checks reduce method substitution; implementation errors and run-to-run variation remain possible.
@@ -377,6 +426,11 @@ Within those limits, the end-to-end design gives a concrete object for studying 
 **Why measure both?** Generating strong candidates and recognizing them are distinct. On AIRS-Bench, Muse Spark 1.3’s plans had a higher mean best-of-five reward than GPT-5.6 Sol’s (**0.619 vs. 0.560**). In the separate selection task, GPT-5.6 Sol more often identified a best plan when both selectors ranked the same groups from all five planners (**35.3% vs. 28.2% Hit@1**). These are point estimates for the tested tasks and five-idea budget, not a general ranking of the models.
 
 In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
+
+
+
+## Contributors
+Olga Golovneva, Eryk Helenowski, Han Fang, Ilia Kulikov, Jason Weston
 
 ## Citation
 
