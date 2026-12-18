@@ -93,7 +93,7 @@ To verify the Muse Wonder summary, run the same command into a different output 
 
 The adapter reads each judge’s `score_approach_diversity__<judge>__approach_diversity_v3.json` in each family. Use `--prompt` to identify the rubric for your annotations if it differs from the packaged one. This checks file identity; it does not call a judge. The adapter requires each source's declared `run_dir` to match its actual selected family directory and a timezone-qualified timestamp. It does not silently relocate or relabel raw score files.
 
-The output contains `approach_diversity_summary.json`, a mean-K plot pair, and a **raw group-count** plot pair (`approach_diversity_distribution.png/.svg`): K=1–5, successful group counts, source-model colors, MLGym/AIRS/MLE/Pooled panels. Pooled bins sum the same family groups, not independent replicas. No free-text labels or rationales are exported by default.
+The output contains `approach_diversity_summary.json`, a mean-K plot and a **raw group-count** plot (`approach_diversity_distribution.png`): K=1–5, successful group counts, source-model colors, MLGym/AIRS/MLE/Pooled panels. Pooled bins sum the same family groups, not independent replicas. No free-text labels or rationales are exported by default.
 
 Append **`--annotations-output`** only to explicitly write `approach_diversity_annotations.jsonl` with the per-idea identity-only joins and group-local free labels. It is a separate sidecar, not a replacement for core bundle/outcome files. The generic join helper can also join a supplied annotation layer to an explicitly matched population; when using public bundles, map the source `planner_slot` through the bundle's declared `planner_id` identity, never by guessing from display labels.
 
