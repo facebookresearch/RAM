@@ -88,7 +88,7 @@ MathJax = {
 
 <p class="sim-figure-hint">Swipe to explore the figure, or tap to open it at full size.</p>
 
-_Figure 1. **A model (Kimi-K2.6) teaches itself better memory capabilities.** It first rewrites its own memory prompts for each task, keeping the versions that score best (harness optimization). It then runs with those prompts, swaps them back to generic ones in the recorded runs, and is fine-tuned on the result, so part of what the prompts taught moves into its weights (harness distillation). On three Continual Learning Bench tasks, its optimized prompts beat the best hand-written ones (56.0 vs 44.6). After fine-tuning, it scores 43.1 with only generic prompts, compared with 37.6 when trained on its generic-prompt runs._
+_Figure 1. **A model (Kimi-K2.6) teaches itself better memory capabilities.** It first rewrites its own memory prompts for each task, keeping the versions that score best (harness optimization). It then runs with optimized prompts, swaps them back to generic ones in the recorded runs, and is fine-tuned on the result, so part of what the prompts taught moves into its weights (harness distillation). On three Continual Learning Bench tasks, its optimized prompts beat the best hand-written ones (56.0 vs 44.6). After fine-tuning, it scores 43.1 with only generic prompts, compared with 37.6 when trained on its generic-prompt runs._
 
 ## Overview
 
@@ -169,12 +169,12 @@ _Figure 3. **The generic harness and the two stages.** Left: before and after ea
 Using persistent memory effectively requires deciding what information to retain, how to organize it, and when to retrieve it. Rather than requiring the task model to make all of these decisions independently, the LOAD and OFFLOAD prompts can provide explicit strategies. For example, they can specify when the agent should access memory or how it should organize information into tables, skill libraries, or entity inventories.
 
 We propose a harness-optimization procedure that automatically discovers task-specific memory-management strategies.
-Our meta-optimization loop analyzes task-agent trajectories and compares alternative memory designs to identify LOAD and OFFLOAD instructions that maximize the task agent's mean score (on a holdout set different from the train split that the meta agent can see).
+Our meta-optimization loop analyzes task-agent trajectories and compares alternative memory designs to identify LOAD and OFFLOAD instructions that maximize the task agent's mean score on the test subtasks (the meta agent itself only sees the train subtasks).
 
 The meta-optimization loop consists of a *meta agent*, which analyzes trajectories and task scores from the train subtasks to propose revised harness instructions, and an *outer loop*, which evaluates the resulting harnesses and uses the resulting task scores to select promising designs for further revision.
 We implement this search as follows:
 
-- **Initialize the pool.** We start with S human-written harnesses (i.e., pairs of LOAD and OFFLOAD prompts) representing summary, retrieval, skill-library, and hypothesis-tracking memory designs.
+- **Initialize the pool.** We start with four human-written harnesses (i.e., pairs of LOAD and OFFLOAD prompts) representing summary, retrieval, skill-library, and hypothesis-tracking memory designs.
 - **Evaluate the harnesses.** For each unevaluated candidate, the task agent executes the full task stream N (e.g., 5) times, producing trajectories, subtask scores, and memory directories.
 - **Select promising designs.** We rank the pool by mean task score across the N runs and select the top P (e.g., 4) harnesses as parents for revision.
 - **Analyze experience and propose new designs.** For each parent, a meta agent analyzes the task agent's message histories, subtask scores, and final memory directories from the training split. It identifies recurring failures and proposes revisions to the harness instructions. To handle the length and volume of the trajectories, the meta agent first summarizes each subtask, then analyzes each complete run, and finally consolidates evidence across runs into revised LOAD and OFFLOAD instructions. The revised harness from each parent is added to the pool as a new candidate for evaluation.
@@ -185,7 +185,7 @@ We repeat this procedure for a given number of iterations and select the highest
 
 **Demonstrate.**
 We turn the discovered memory-management and task-solving behaviors into training demonstrations under the generic harness.
-For each task, we select the harness with the highest mean task score and run the base task model under this optimized harness on the train subtasks.
+For each task, we take an optimized harness from the search and run the base task model under it on the train subtasks. For Database and Codebase, these are first-generation candidates rather than the best harnesses reported in Figure 4.
 We log every language model call, including its prompt, response, reasoning content, tool calls and arguments, and the corresponding tool responses.
 We then replace the optimized LOAD and OFFLOAD instructions wherever they appear in the recorded history with their generic counterparts.
 This replacement works because the demonstrated behavior stays compatible with the generic instructions: the optimized harness specifies a memory design, while the generic harness leaves those choices to the model.
@@ -213,19 +213,19 @@ This objective trains the model to internalize the demonstrated capabilities in 
 
 ## Results
 
-We use Kimi-K2.6 as both the task agent and the meta agent. Harness optimization begins with four human-written seed harnesses—Summary, Retrieval, Skill, and Hypothesis. We evaluate each harness over five repeated runs and select the top four harnesses for revision in each iteration. For harness distillation, we use LoRA with rank 64, applied to the attention projection layers. We use the first part of each Continual Learning Bench task stream as train subtasks and the later part as test subtasks. The split falls at a phase transition designed into Continual Learning Bench, so test results reflect generalization to new instances within the same task.
+We use Kimi-K2.6 as both the task agent and the meta agent. Harness optimization begins with four human-written seed harnesses—Summary, Retrieval, Skill, and Hypothesis. We evaluate each harness over five repeated runs (ten for Generic) and select the top four harnesses for revision in each iteration. For harness distillation, we use LoRA with rank 8 and scaling factor 16, applied to the attention projection layers. We use the first part of each Continual Learning Bench task stream as train subtasks and the later part as test subtasks. The split falls at a phase transition designed into Continual Learning Bench, so test results reflect generalization to new instances within the same task. Harnesses are selected on the same test subtasks that we report, so the harness-optimization results are the best observed scores rather than held-out estimates.
 
 We compare four baseline settings during harness optimization. **No Memory** clears the base model's context at each subtask boundary without retaining either a summary or a memory directory. Consequently, no information is carried across subtasks. **Summary-Based Compaction** summarizes the model's context at each boundary and passes the resulting summary to the next subtask. Under the **Generic** harness, the model follows the task-independent LOAD and OFFLOAD instructions defined above, with files carrying information across subtask boundaries. Finally, the **Human-Written** harnesses are the seed harnesses evaluated in the first optimization iteration.
 
-For harness distillation, we compare supervised fine-tuning (SFT) on two trajectory sets: **SFT on Generic Trajectories**, collected using the generic harness, and **SFT on Optimized Trajectories**, collected using the optimized harness. To train the Self-Improving Memory model, we rewrite the optimized-harness trajectories using the generic instructions. Both fine-tuned models and the **No SFT** reference model use the same harness during evaluation.
+For harness distillation, we compare supervised fine-tuning (SFT) on two trajectory sets: **SFT on Generic Trajectories**, collected using the generic harness, and **SFT on Optimized Trajectories**, collected using the optimized harness. To train the Self-Improving Memory model, we rewrite the optimized-harness trajectories using the generic instructions. Both fine-tuned models use the same generic harness and memory index during evaluation. The **No SFT** reference is the base model under the generic harness, evaluated separately without the memory index.
 
 ### Automatic harness optimization delivers substantial gains
 
 We select the best observed optimized harness separately for each task.
 Averaging the three selected task scores gives a mean of 56.0, an improvement of 11.4 points over the human-written seeds selected for each task and 19.9 points over Generic (Figure 4).
 The optimized harnesses improve over the selected human-written seeds on all three tasks, with the largest gain on Codebase (20.6 points).
-On Spectrum, Generic and Optimized have nearly the same raw first-subtask score (21.7 and 21.9), but reach test means of 42.5 and 49.9 as experience accumulates (Figure 6a).
-Both the human-written seeds and optimized harnesses are selected by task score, so these are the best observed scores among evaluated candidates.
+On Spectrum, Generic and Optimized have nearly the same raw first-subtask score (21.7 and 21.9), but reach test means of 42.5 and 49.9 as experience accumulates (Figure 6, left).
+Both the human-written seeds and optimized harnesses are selected by test score, so these are the best observed scores among evaluated candidates.
 
 <a id="fig-harness-results"></a>
 
@@ -235,13 +235,13 @@ Both the human-written seeds and optimized harnesses are selected by task score,
 
 <p class="sim-figure-hint">Swipe to explore the figure, or tap to open it at full size.</p>
 
-_Figure 4. **Optimized harnesses beat the best hand-written harness on every task.** Error bars show 95% CIs. Best human-written is the best of the four hand-written harnesses for each task, and +N is the Optimized gain over it._
+_Figure 4. **Optimized harnesses beat the best human-written harness on every task.** Error bars show ±1 standard error over five runs. Best human-written is the best of the four human-written harnesses for each task, and +N is the Optimized gain over it._
 
 ### Training internalizes part of these gains
 
 We finetune on demonstrations from train subtasks and evaluate generalization to test subtasks of the same tasks after domain shifts.
-Across ten matched evaluation seeds, Harness Distillation reaches an overall mean test score of 43.1 versus 37.6 for SFT on generic trajectories, a gain of 5.5 points (14.6%, Figure 5).
-Its 7.0-point gain over No SFT (36.1, the same reference evaluation as Generic in Figure 4) is descriptive because the base model was evaluated separately.
+Across ten matched evaluation seeds, SFT on optimized trajectories reaches an overall mean test score of 43.1 versus 37.6 for SFT on generic trajectories, a gain of 5.5 points (14.7%, Figure 5).
+Its 7.0-point gain over No SFT (36.1, the same reference evaluation as Generic in Figure 4) is descriptive because the base model was evaluated separately, without the memory index.
 The improved test scores show that the finetuned model generalizes within the same tasks under domain shift, using generic memory instructions.
 We hypothesize that the gain partly reflects improved memory organization and retrieval, alongside task-solving behavior, but isolating this mechanism requires direct behavioral analysis.
 
@@ -253,11 +253,11 @@ We hypothesize that the gain partly reflects improved memory organization and re
 
 <p class="sim-figure-hint">Swipe to explore the figure, or tap to open it at full size.</p>
 
-_Figure 5. **Harness distillation moves part of the gain into the model's weights.** All models run with the generic harness. SFT on generic trajectories trains on generic-harness runs, and SFT on optimized trajectories trains on optimized-harness runs with the prompts swapped back to generic. Error bars show 95% CIs, and +N is the gain over No SFT._
+_Figure 5. **Harness distillation moves part of the gain into the model's weights.** All models run with the generic harness. SFT on generic trajectories trains on generic-harness runs, and SFT on optimized trajectories trains on optimized-harness runs with the prompts swapped back to generic. Error bars show ±1 standard error over ten seeds, and +N is the gain over No SFT._
 
 ### Meta-optimization requires evaluation and selection
 
-Across the completed searches (Figure 6b), 37 of 44 generated revisions fail to beat the best score from previous iterations.
+Across the completed searches (Figure 6, right), 37 of 44 generated revisions fail to beat the best score from previous iterations.
 Database and Spectrum reach 53.8 and 49.9 in the first search generation and make no further gains, while Codebase improves through the fourth generation to 64.3.
 Progress therefore depends on evaluating proposals and retaining the best observed designs.
 
