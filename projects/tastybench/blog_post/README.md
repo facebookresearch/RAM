@@ -48,22 +48,18 @@ published: true
 
 **[Benchmark on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
 
-### Motivation
 
-An AI model can produce a research proposal that sounds plausible, explains a method clearly, and promises a useful improvement, but doesn't actaully work --- an idea proposal is an intermediate artifact. Implementation actually tests those promises, and ultimately evaluates real success. End-to-end research from ideation to execution exposes missing decisions, unrealistic compute assumptions, or disappointing performance on the target metric.
-
-### Our contribution
 
 We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** (task 1) and **generate** (task 2) research ideas through their end-to-end implemented outcomes.  A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
 
-Our main findings:
+Our main contributions:
+- We find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance. 
+- Further, generating a standout idea amongst multiple attempts is currently lacking -- idea diversity matters, and current models often explore variants of the same method.
+- The TastyBench pipeline can measure research ideas on underlying tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
 
-- Even strong models struggled to pick the most promising ideas; several picked a winner about as often as a random pick would.
-- Generating a standout idea and generating a consistently strong batch are different. Five proposals also often explore variants of the same method.
+We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes 2,325 scored plans across 93 tasks in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
-The TastyBench pipeline can evaluate idea generation on different research benchmarks. We use AIRS-Bench, MLGym, and MLE-bench here, and the task bank can evolve as models improve.
 
-We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
 
 <!--
@@ -109,20 +105,30 @@ _Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved executio
 
 ## TastyBench
 
-### Evaluating a concrete idea
+### Motivation
+
+An AI model can produce a research proposal that sounds plausible, explains a method clearly, and promises a useful improvement, but doesn't actually work. Implementation actually tests those promises, and ultimately evaluates real success. End-to-end research from ideation to execution exposes missing decisions, unrealistic compute assumptions, or disappointing performance on the target metric.
+
+
+### Evaluating a concrete idea end-to-end
+
+We thus aim to develop a benchmark that evaluates ideas end-to-end via their implemented outcomes.
 
 In our setting, we define an ``idea'' as a proposed method to solve a given research problem, together with a concrete implementation plan.
 This allows ideas to be concrete enough to provide meaningful evaluation compared to other ideas. For example, “use an ensemble” leaves open which models to train, how to combine them, and how to choose the ensemble within the compute budget. A poor choice can sink a promising idea. Conversely, if the execution can switch to a different method when the ensemble runs into trouble, a strong result may come from that pivot rather than from the original idea.
 
+<!--
 A detailed plan pins down the choices that matter for testing the method. It gives the executor room to solve routine engineering problems, while giving the reviewer a concrete basis for catching changes that alter the experiment. The resulting score describes how the proposed method performed **as implemented from that plan**, under the TastyBench’s stated constraints (e.g. running time).
-
+-->
 
 We evaluate each idea by implementing it under the same conditions for every planner. Each planner sees a research problem, an execution environment, and a target metric, and emits a method with ordered steps. The same auditor, executor, reviewer, resource budget, and grading protocol are then applied across planners.
 
 A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise (which we measure).
 
 
-We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself?
+We evaluate in two setting which answer two questions: 
+- can a model recognize the better ideas in a set?, and
+- can it generate better ideas itself?
 <!--
 TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
 -->
