@@ -89,7 +89,9 @@ def envelope(result, *, output=None):
 
 def test_new_default_policy_binds_prompt_checker_and_security(inputs):
     policy = resolve_policy(inputs.settings)
-    assert inputs.settings.policy_name == policy.name == "method_swap_v2_apicheck"
+    assert (
+        inputs.settings.policy_name == policy.name == "plan_fidelity_with_api_checks_v1"
+    )
     assert policy.api_check is True
     assert policy.checker_source_hash == checker_hash()
     assert policy.premises_template

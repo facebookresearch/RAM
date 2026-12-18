@@ -17,11 +17,11 @@ All reside in `tastybench/prompt_templates/`:
 | `auditor_extract_missing_api_claims.md` | Additional typed-premise extraction call for the API-check admission policy; not another selector |
 | `diversity_judge_cluster_methods.md` | Separate approach-partition judge over proposed methods; records the axes that justify splits |
 
-The observed source and packaged file hashes are recorded in `provenance.json`. Packaged filenames describe what each prompt does. The recorded protocol IDs and hashes identify what was used for evaluation; renaming a resource does not change them.
+The observed source and packaged file hashes are recorded in `provenance.json`. Packaged filenames describe what each prompt does. The hashes identify the contents of the resources.
 
-Model-facing role templates are identified by `final_v2`; the execution judge policy is `method_swap_v2_apicheck`. An explicit override is labeled `custom`. Resumption requires the matching prompt, settings, and input fingerprints.
+Model-facing role templates are identified by `final_v2`; the execution judge policy is `plan_fidelity_with_api_checks_v1`. An explicit override is labeled `custom`. Resumption requires the matching prompt, settings, and input fingerprints.
 
-The approach-diversity prompt is a historical snapshot and has a separately recorded observed file hash. This package does not render it with `str.format()` or launch new diversity judgments. The JSON example and the reference to the earlier v2 rule are preserved verbatim so the hash still identifies the observed file. A prompt version in a saved diversity result is not proof of its per-call rendered input. The inventory has eight Markdown prompts and three family overlays.
+The approach-diversity prompt documents how the released annotations were produced. The package does not render it with `str.format()` or run a diversity judge. Offline replay uses the saved approach counts. The inventory has eight Markdown prompts and three family overlays.
 
 ## Separate YAML layer: all four keys matter
 
@@ -32,7 +32,7 @@ The live `airsbench.yaml`, `mlebench.yaml`, and `mlgym.yaml` each contain:
 - `shutdown_msg`: near-deadline/finalization guidance.
 - `submission_rule`: the family-specific rule inserted into the bootstrap placeholder.
 
-In the research source, the family overlay replaces the OpenCode system append and agent-loop continue/shutdown kwargs; a separate helper renders `submission_rule` into the bootstrap. These files are not planner/auditor templates. Their private implementation comments are omitted from the package, while the four model-facing string values are preserved exactly and hashed. The packaged overlays give task-specific artifact instructions without requiring the executor to write a baseline before the first assigned step. Overlay hashes belong to new preflight configurations; replay uses the recorded benchmark decisions and does not rerender them.
+The family overlay supplies the system append and continuation and shutdown messages. Its `submission_rule` is rendered into the executor bootstrap. These files are not planner or auditor templates. The packaged overlays give task-specific artifact instructions without requiring the executor to write a baseline before the first assigned step. Overlay hashes belong to new preflight configurations; replay uses the recorded benchmark decisions and does not rerender them.
 
 AIRS points to `submission.csv` in its own task directory. MLE points to `/app/submission.csv` matching the sample header/rows. MLGym defers to the task's exact artifact/signature rather than assuming one format for every task. A missing family overlay must not borrow another family's artifact instructions.
 
@@ -52,7 +52,7 @@ These are conservative text checks, not a complete natural-language resource par
 
 Generation/audit/selection accept an explicit `--prompt-override` for a reviewed different task contract; new selection still uses only pairwise-structured. Generation placeholders are `task_instruction` and `installed_packages`; pairwise placeholders are `task_instruction`, `plan_a`, and `plan_b`. Audit text is followed by task/package/Plan context.
 
-Full execution defaults to `policy_name="method_swap_v2_apicheck"` with explicit custom files. Incompatible static contracts require both custom auditor and executor text. Bootstrap overrides retain the eight plain trusted placeholders `container_spec`, `per_call_limit`, `trial_wall_limit`, `submission_rule`, `problem`, `proposed_method`, `steps`, and `defaults`; reviewer overrides retain `plan`, `taxonomy`, and `defaults`. Nonempty format specs/conversions and unknown placeholders are rejected in preflight.
+Execution preflight validates `policy_name="plan_fidelity_with_api_checks_v1"` and accepts explicit custom files. Incompatible static contracts require both custom auditor and executor text. Bootstrap overrides retain the eight plain trusted placeholders `container_spec`, `per_call_limit`, `trial_wall_limit`, `submission_rule`, `problem`, `proposed_method`, `steps`, and `defaults`; reviewer overrides retain `plan`, `taxonomy`, and `defaults`. Nonempty format specs/conversions and unknown placeholders are rejected in preflight.
 
 The source bootstrap speaks of individual tool-call limits; the public host enforces a complete OpenCode invocation limit. An explicit hashed addendum makes that difference authoritative. A second addendum records the host retry guard rather than silently editing the reviewer template's two-consecutive sentence. Template-only `executor_prompt_hash` is distinct from post-redaction bootstrap and step payload hashes in trusted runtime metadata.
 

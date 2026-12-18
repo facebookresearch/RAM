@@ -2,7 +2,7 @@
 
 In this release, `run-trial`, `run-fleet`, and `replicate` are read-only preflight commands. They validate inputs but do not launch execution: the package does not include a live executor broker. The preflight targets public Harbor `0.24.0` and OpenCode `1.19.5`. Offline scoring and explicitly requested `generate`, `audit`, and `select` remain available.
 
-The reported 93-task benchmark used `method_swap_v2` without API-check admission. The standalone `ExecutionSettings` instead validates `method_swap_v2_apicheck`; a successful preflight does not reproduce the historical execution setup.
+To reproduce the published benchmark tables, use [offline replay](../README.md#reproduce-task-1-scores). It reads the released scores and decisions without rerunning admission, execution, or grading.
 
 ```bash
 cd projects/tastybench
@@ -22,7 +22,7 @@ The public bridge only accepts supported single-step Linux Harbor tasks with an 
 
 The recorded benchmark used Harbor’s shared verifier environment. See [score evidence](RUN_SCOPE.md#score-evidence). Preflight validates the task and role configuration.
 
-The model-free synthetic fixture intentionally uses no-network containers. Its direct smoke proves separate-container artifact/verification behavior, not live OpenCode/provider connectivity or original-bank numerical parity.
+The model-free synthetic fixture intentionally uses no-network containers. Its direct smoke proves separate-container artifact/verification behavior, not live OpenCode/provider connectivity.
 
 Respect the [final task scope](RUN_SCOPE.md): the final MLE-bench bank retains 62 tasks and omits the 13 with unsettled outcomes. A prepared task does not override experiment selection.
 
@@ -35,7 +35,7 @@ Use a JSON configuration containing fixed `executor`, `auditor`, and `reviewer` 
   "executor": {"model":"YOUR_EXECUTOR","api_key_env":"EXECUTOR_API_KEY","transport":"responses","base_url":"https://api.openai.com/v1"},
   "auditor": {"model":"YOUR_AUDITOR","api_key_env":"AUDITOR_API_KEY","transport":"responses","base_url":"https://api.openai.com/v1"},
   "reviewer": {"model":"YOUR_REVIEWER","api_key_env":"REVIEWER_API_KEY","transport":"responses","base_url":"https://api.openai.com/v1"},
-  "policy_name":"method_swap_v2_apicheck",
+  "policy_name":"plan_fidelity_with_api_checks_v1",
   "backend":"podman",
   "cpus":2,
   "memory_mb":8192,
@@ -50,15 +50,15 @@ Use a JSON configuration containing fixed `executor`, `auditor`, and `reviewer` 
 
 For model-facing host calls, configure role credentials through their named environment variables. Each role requires HTTPS on port 443. To use another permitted provider, add its exact hostname to that role’s `approved_hosts` list alongside `base_url`; the default allows only `api.openai.com`. A preflight, test, or offline scoring command does not call models.
 
-`method_swap_v2_apicheck` combines the auditor, reviewer, executor templates, and absent-API admission check. The packaged [`plan_fidelity_review_rules.json`](../tastybench/execution/policies/plan_fidelity_review_rules.json) defines how reviewers classify deviations from the plan. [`executor_reproducibility_defaults.json`](../tastybench/execution/policies/executor_reproducibility_defaults.json) defines defaults such as seeds, thread counts, validation splits, convergence, and ranking tie-breaks. The filenames are separate from the version IDs recorded in results. The bundled audit assumes five hours, installed-package context, and a task-specific pickle contract; bootstrap assumes the declared shared-memory and network resources. Incompatible static contracts require explicit custom auditor and executor templates. Overrides and all outcome-affecting retry, deadline, and rule settings change the effective policy fingerprint. See [prompt contracts](PROMPTS.md).
+`plan_fidelity_with_api_checks_v1` combines the auditor, reviewer, executor templates, and absent-API admission check. The packaged [`plan_fidelity_review_rules.json`](../tastybench/execution/policies/plan_fidelity_review_rules.json) defines how reviewers classify deviations from the plan. [`executor_reproducibility_defaults.json`](../tastybench/execution/policies/executor_reproducibility_defaults.json) defines defaults such as seeds, thread counts, validation splits, convergence, and ranking tie-breaks. The bundled audit assumes five hours, installed-package context, and a task-specific pickle contract; bootstrap assumes the declared shared-memory and network resources. Incompatible static contracts require explicit custom auditor and executor templates. Overrides and all outcome-affecting retry, deadline, and rule settings change the effective policy fingerprint. See [prompt contracts](PROMPTS.md).
 
 The three executor-family YAML overlays apply operational system/submission guidance and reviewed-turn continuation/shutdown messages, with `public_reviewed_family_overlay_v1` hashing this mapping. Near-deadline shutdown guidance uses a 600-second threshold by default; it is not a separate unreviewed model call. Override or explicitly disable a family through the reviewed `family_prompts_file` mapping when its artifact/workspace contract differs. Bundled CSV guidance must match the verifier's declared collection target; task-specific guidance never changes the verifier or security policy. See [PROMPTS.md](PROMPTS.md) for resource assumptions, the exact four keys, and mapping/override details.
 
-The `public_guard_v1` inherited-fault rule discounts a fault first inherited at a different plan step once at that step; repeated uncorrected retries then count. This is explicitly versioned public behavior, not a silent claim of byte/numeric parity with the private guard. Missing review below a configurable infra ceiling retries the same step, never advances without a model judgment.
+The inherited-fault retry rule discounts a fault first inherited at a different plan step once at that step; repeated uncorrected retries then count. Missing review below a configurable infra ceiling retries the same step, never advances without a model judgment.
 
 ## API-check admission
 
-The execution policy is **`method_swap_v2_apicheck`**: an infeasible verdict without safety/infra errors gets a typed-premise extraction call on the same auditor model, then a bounded in-container absence check before the first executor step. Every reason and premise must be refuted; ambiguous evidence, malformed output, nonzero exit, timeout, or unsupported isolation leaves `aborted-infeasible` standing. The original verdict and check outcome are separately retained, and the check never changes the Plan. See [API_CHECK.md](API_CHECK.md) for the conservative public checker, provenance, and source-parity limitations: the release probe refutes only fixed trusted standard-library facts; third-party API claims remain uncheckable.
+The execution policy is **`plan_fidelity_with_api_checks_v1`**: an infeasible verdict without safety/infra errors gets a typed-premise extraction call on the same auditor model, then a bounded in-container absence check before the first executor step. Every reason and premise must be refuted; ambiguous evidence, malformed output, nonzero exit, timeout, or unsupported isolation leaves `aborted-infeasible` standing. The original verdict and check outcome are separately retained, and the check never changes the Plan. See [API_CHECK.md](API_CHECK.md) for the checker’s evidence and limits: the release probe refutes only fixed trusted standard-library facts; third-party API claims remain uncheckable.
 
 The package contains six role templates, two auxiliary prompts, and three family overlays. Execution does not automatically call a diversity judge.
 

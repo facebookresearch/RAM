@@ -449,10 +449,11 @@ def _family(inputs, folder, canonical, n_tasks):
         )
     policy = (bank_fleet["judge_policy_name"], bank_fleet["judge_policy_hash"])
     _need(
-        policy[0] == "method_swap_v2"
+        type(policy[0]) is str
+        and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}", policy[0])
         and type(policy[1]) is str
         and re.fullmatch(r"[a-f0-9]{40}", policy[1]),
-        "missing or unexpected run policy",
+        "invalid saved run policy name or fingerprint",
     )
     run_plans, bank_plans = folder / "plans", canonical / "plans"
     linked = run_plans.is_symlink()

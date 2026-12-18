@@ -24,20 +24,22 @@ from tastybench.prompts import load_prompt
 
 
 @pytest.mark.parametrize(
-    "retired", ["public_task_v1", "method_swap_v1", "method_swap_v2"]
+    "unknown", ["", "unsupported-policy", "plan_fidelity_with_api_checks_v1+custom"]
 )
-def test_retired_execution_policy_names_are_rejected(inputs, retired):
+def test_unknown_execution_policy_names_are_rejected(inputs, unknown):
     values = inputs.settings.model_dump(mode="json")
-    values["policy_name"] = retired
+    values["policy_name"] = unknown
     with pytest.raises(ValueError):
         ExecutionSettings.model_validate_json(json.dumps(values))
     with pytest.raises(ValueError):
-        resolve_policy(inputs.settings.model_copy(update={"policy_name": retired}))
+        resolve_policy(inputs.settings.model_copy(update={"policy_name": unknown}))
 
 
 def test_final_policy_loads_only_live_source_templates(inputs):
     policy = resolve_policy(inputs.settings)
-    assert policy.name == inputs.settings.policy_name == "method_swap_v2_apicheck"
+    assert (
+        policy.name == inputs.settings.policy_name == "plan_fidelity_with_api_checks_v1"
+    )
     assert (policy.retry_r_consecutive, policy.retry_k_total) == (4, 12)
     assert policy.auditor_template == load_prompt("auditor_screen_plan")
     assert policy.reviewer_template == load_prompt("reviewer_check_step_fidelity")
@@ -47,8 +49,8 @@ def test_final_policy_loads_only_live_source_templates(inputs):
         path.name
         for path in files("tastybench").joinpath("execution", "policies").iterdir()
     } == {"executor_reproducibility_defaults.json", "plan_fidelity_review_rules.json"}
-    assert policy.taxonomy.version == "method_swap_v2"
-    assert policy.defaults["version"] == "executor_defaults_v0"
+    assert policy.taxonomy.version == "plan_fidelity_rules_v1"
+    assert policy.defaults["version"] == "executor_reproducibility_v1"
     assert (
         dataclasses.replace(
             policy, executor_step_template=policy.executor_step_template + "\nchanged"
@@ -202,7 +204,10 @@ def test_incompatible_task_requires_explicit_complete_custom_files(inputs, tmp_p
         validate_final_execution(inputs)
     inputs.settings.executor_prompt_file = str(executor)
     validate_final_execution(inputs)
-    assert resolve_policy(inputs.settings).name == "method_swap_v2_apicheck+custom"
+    assert (
+        resolve_policy(inputs.settings).name
+        == "plan_fidelity_with_api_checks_v1+custom"
+    )
     result, _ = run(inputs, [])
     assert result.status == "completed"
     executor.write_text(

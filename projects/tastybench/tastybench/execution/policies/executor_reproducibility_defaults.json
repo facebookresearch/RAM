@@ -1,5 +1,5 @@
 {
-  "version": "executor_defaults_v0",
+  "version": "executor_reproducibility_v1",
   "common": [
     {
       "param": "all RNG seeds — python random.seed, numpy.random.seed, and every estimator/split random_state",

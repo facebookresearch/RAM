@@ -172,7 +172,7 @@ class JudgePolicy:
             "k": self.retry_k_total,
             "max_reviewer_errors": self.max_reviewer_errors,
             "dedup": self.dedup_repeat_jaccard,
-            "retry_accounting_version": "public_guard_v1",
+            "retry_accounting_version": "inherited_fault_retry_v1",
         }
         return hashlib.sha256(
             json.dumps(payload, sort_keys=True).encode("utf-8")
@@ -230,7 +230,7 @@ class JudgePolicy:
 
     def retry_instruction(self):
         return (
-            "## Authoritative public host retry policy (public_guard_v1)\n\n"
+            "## Authoritative public host retry policy (inherited_fault_retry_v1)\n\n"
             f"The host enforces {self.retry_r_consecutive} consecutive OR {self.retry_k_total} total "
             "non-compliant findings, with inherited cross-step faults discounted once per step. "
             "This explicit host policy supersedes the retained template's two-consecutive description. "
@@ -466,7 +466,7 @@ def resolve_policy(settings: ExecutionSettings) -> JudgePolicy:
                 entry["value"] = entry["value"].replace(
                     "random_state=0", f"random_state={settings.seed}"
                 )
-        defaults["version"] = f"executor_defaults_v0+seed{settings.seed}"
+        defaults["version"] = f"{defaults['version']}+seed{settings.seed}"
     reviewer = _text_override(
         settings.reviewer_prompt_file, load_prompt("reviewer_check_step_fidelity")
     )
@@ -509,10 +509,8 @@ def resolve_policy(settings: ExecutionSettings) -> JudgePolicy:
             settings.dedup_repeat_jaccard != 0.4,
         ]
     )
-    # This is the final source prompt set under the public host wrapper, not a
-    # claim of byte/numeric parity with private execution/scoring protocols.
     return JudgePolicy(
-        "method_swap_v2_apicheck" + ("+custom" if custom else ""),
+        settings.policy_name + ("+custom" if custom else ""),
         taxonomy,
         reviewer,
         auditor,

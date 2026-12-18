@@ -2,7 +2,7 @@
 
 ## Default and scope
 
-The reviewed execution policy is **`method_swap_v2_apicheck`**. [Harbor preflight](FULL_EXECUTION.md) validates configuration without calling the auditor or running this check. It retains the v2 auditor/reviewer/taxonomy and the public host's fixed retry/deadline/fidelity gates, then adds a conservative check of an infeasible verdict's absent-API premises before the first executor step.
+The reviewed execution policy is **`plan_fidelity_with_api_checks_v1`**. [Harbor preflight](FULL_EXECUTION.md) validates configuration without calling the auditor or running this check. The policy combines a feasibility and safety audit, a plan-fidelity review loop, and bounded retries. Before execution it also checks eligible claims about missing APIs when the auditor finds a plan infeasible.
 
 Admission determines whether execution begins; it does not change the Plan, provide a Task 1 selector configuration, or assign a performance score. Role-prompt metadata and execution-policy hashes are separate.
 
@@ -27,7 +27,7 @@ The original auditor verdict is preserved; the check's result does not retroacti
 
 ## Conservative public checker
 
-The checker does not evaluate model-provided code or call imported target functions. The public port uses bounded static inspection of installed distribution metadata/declarations, with only fixed trusted standard-library facts available as runtime evidence. It does **not execute third-party package initializers**, dynamic attributes, descriptors, or custom signature hooks. Conditional/rebound/ambiguous API definitions and uncertain export/version semantics remain uncheckable.
+The checker does not evaluate model-provided code or call imported target functions. The checker uses bounded static inspection of installed distribution metadata/declarations, with only fixed trusted standard-library facts available as runtime evidence. It does **not execute third-party package initializers**, dynamic attributes, descriptors, or custom signature hooks. Conditional/rebound/ambiguous API definitions and uncertain export/version semantics remain uncheckable.
 
 **Third-party API and package claims remain uncheckable.** Only fixed trusted standard-library facts may refute an absence assertion. The checker does not execute arbitrary imports or prove general plan feasibility.
 
@@ -35,9 +35,9 @@ The isolated probe uses the trial's interpreter with startup/path isolation, unp
 
 ## Versions, evidence, and failure semantics
 
-The effective policy binds the premise-extraction prompt, checker implementation/security contract, v2 rule/prompts/defaults, family overlays, retry settings, and budget behavior. Original audit and API-check evidence are retained in loop sidecars/trusted runtime metadata. Sanitized evidence is bounded; raw provider responses are not copied into public records or artifacts.
+The effective policy binds the premise-extraction prompt, checker implementation/security contract, review rules, role prompts, reproducibility defaults, family overlays, retry settings, and budget behavior. Original audit and API-check evidence are retained in loop sidecars/trusted runtime metadata. Sanitized evidence is bounded; raw provider responses are not copied into public records or artifacts.
 
-Frozen inputs retain their actual policy and evidence. Comparisons across policies must state which models, tasks, and evidence were used; changing the configuration is not permission to rescore or rewrite a source run.
+Offline replay reads saved rankings, rewards, and diversity counts. It does not rerun admission or apply this policy to those scores.
 
 Offline `tastybench audit` records the model judgment without allocating a container. Cached [normalized-reward scoring](METHODS_normalization_and_scoring.md) is separate from admission.
 

@@ -124,7 +124,7 @@ def saved(tmp_path, monkeypatch):
                             "task_id": task,
                             "problem_id": task,
                             "idea_index": index,
-                            "judge_policy_name": "method_swap_v2",
+                            "judge_policy_name": "fixture_plan_fidelity_v1",
                             "judge_policy_hash": policy,
                         },
                     )
@@ -134,7 +134,7 @@ def saved(tmp_path, monkeypatch):
                 "ended_at": stamps["ended_at"],
                 "task_population": [task],
                 "records": fleet,
-                "judge_policy_name": "method_swap_v2",
+                "judge_policy_name": "fixture_plan_fidelity_v1",
                 "judge_policy_hash": policy,
             },
         )

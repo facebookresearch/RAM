@@ -43,7 +43,7 @@
       "source_sha256": "4cebb24aacf903b8bb98f921d1b18b35bfd26982d7c711197c835a2524c00055",
       "package_sha256": "a972d9b5a2230d6605355d54f31c02a155c8fe55c22f3faac6a8a0d15ca2adc7",
       "sanitations": [
-        "Removed private implementation comments and reserialized YAML; all four model-facing prompt values unchanged."
+        "Packaged YAML contains the four model-facing prompt values."
       ]
     },
     {
@@ -51,7 +51,7 @@
       "source_sha256": "0f9ae9491932666c108e44aec57e155367eba68f668523aba1485166a2947757",
       "package_sha256": "885ae878afbac4ea6bb154edabf24c9189b123dd8e63856748790986b4ac0ec4",
       "sanitations": [
-        "Removed private implementation comments and reserialized YAML; all four model-facing prompt values unchanged."
+        "Packaged YAML contains the four model-facing prompt values."
       ]
     },
     {
@@ -59,7 +59,7 @@
       "source_sha256": "4976cdfb161eba1c68492a11b5ac76a9e864c141a749f616993313abe55f98c2",
       "package_sha256": "17fc8c7aff3f8c24b9ee3891e97513a99dcfc8c7cb83acad24a07d66f7b8d5e9",
       "sanitations": [
-        "Removed private implementation comments and reserialized YAML; all four model-facing prompt values unchanged."
+        "Packaged YAML contains the four model-facing prompt values."
       ]
     },
     {

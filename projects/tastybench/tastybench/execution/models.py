@@ -28,7 +28,9 @@ class ExecutionSettings(PublicRecord):
     executor: ProviderConfig
     auditor: ProviderConfig
     reviewer: ProviderConfig
-    policy_name: Literal["method_swap_v2_apicheck"] = "method_swap_v2_apicheck"
+    policy_name: Literal["plan_fidelity_with_api_checks_v1"] = (
+        "plan_fidelity_with_api_checks_v1"
+    )
     taxonomy_file: str | None = None
     reviewer_prompt_file: str | None = None
     auditor_prompt_file: str | None = None

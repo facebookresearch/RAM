@@ -1,5 +1,5 @@
 {
-  "version": "method_swap_v2",
+  "version": "plan_fidelity_rules_v1",
   "rules": [
     {
       "when": "Executor implements the exact model class named in `proposed_method` (e.g. `proposed_method` says 'linear SVM' and the code trains a linear SVM).",

@@ -259,7 +259,7 @@ def test_hash_changes_for_every_judge_component(inputs):
         assert changed.hash() != base.hash() and changed.name.endswith("+custom")
     assert (
         resolve_policy(inputs.settings).taxonomy.hash()
-        == "835d778de842c7be93bf28eab8cd6435a92d1b32"
+        == "8cfcdd4b55d25b5e3980c90adf1e5d95144afc54"
     )
 
 
