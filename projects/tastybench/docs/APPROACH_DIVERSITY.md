@@ -47,7 +47,7 @@ Mean judged approach diversity (`K/5`) for the GPT-5.6 Sol pass:
 | Muse Spark 1.3 | 0.341 | 0.200 | 0.306 |
 | Muse Wonder | 0.400 | 0.229 | 0.284 |
 
-[Means by planner](../assets/approach_diversity_means.png) · [Group counts by approach count](../assets/approach_diversity_distribution.png) · [Aggregate results](../assets/approach_diversity_summary.json).
+[Means by planner](../blog_post/fig8_approach_diversity.png) · [Group counts by approach count](../blog_post/fig9_approach_cluster_counts.png) · [Aggregate results](../assets/approach_diversity_summary.json).
 
 The [Muse Wonder aggregate and matched count-agreement evidence](../assets/approach_diversity_muse_wonder_summary.json) cover the same 465 groups. Muse Wonder agreed with GPT-5.6 Sol on the **number** of clusters in 394 groups (84.7%); 454/465 (97.6%) were within one cluster. Cohen’s κ was 0.706 (unweighted) and 0.809 (quadratic-weighted). Average cluster counts were 1.574 for GPT-5.6 Sol and 1.426 for Muse Wonder. This is agreement on counts, not evidence that the two judges agreed on the partition or on free-text labels.
 

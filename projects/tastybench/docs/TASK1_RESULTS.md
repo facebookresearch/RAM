@@ -14,7 +14,7 @@
 | Kimi-K3.1-Pro | 34.1% | 58.6% | 41.3% |
 | Uniform-random pick (ties included) | 25.4% | 58.3% | 41.1% |
 
-[Aggregate metrics and source hashes](../assets/task1_final_bank_pairwise_summary.json) · [AIRS-Bench plot](../assets/task1_final_bank_airsbench.png) · [MLGym plot](../assets/task1_final_bank_mlgym.png) · [MLE-bench plot](../assets/task1_final_bank_mlebench.png).
+[Aggregate metrics and source hashes](../assets/task1_final_bank_pairwise_summary.json) · [AIRS-Bench plot](../assets/task1_final_bank_airsbench.png) · [MLGym plot](../assets/task1_final_bank_mlgym.png) · [MLE-bench plot](../blog_post/fig11_task1_final_bank_mlebench.png).
 
 In the metric panels, markers identify the **selector model** and the horizontal axis identifies the **source planner**. The y-axis ranges vary by family so nearby points are easier to distinguish; use the labeled values, not visual distance, for cross-family comparisons. The legend gives coverage, and the coverage panel appears only when coverage is incomplete. In the picked-slot panel, rows are presentation slots and columns are source planners grouped by selector; cells show pick counts. Execution scores come from [task-specific verification and normalization](METHODS_normalization_and_scoring.md#planner-selector-and-scoring-roles) or from the documented floor rules. Task 1 uses the same [score labels](RUN_SCOPE.md#score-evidence) as Task 2.
 
