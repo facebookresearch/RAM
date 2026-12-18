@@ -1,0 +1,46 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+#
+# This source code is licensed under the MIT license found in the
+# LICENSE file in the root directory of this source tree.
+
+schema_version = "1.4"
+artifacts = [{source = "/app/submission.py", destination = "submission.py"}]
+
+[task]
+name = "tastybench/synthetic-affine"
+version = "1.0.0"
+description = "Authored synthetic CPU task; no benchmark data or model calls."
+
+[metadata]
+installed_packages = "Python 3.12.8; Python standard library only (no third-party packages)."
+
+[environment]
+cpus = 1
+memory_mb = 256
+storage_mb = 256
+gpus = 0
+build_timeout_sec = 120
+network_mode = "no-network"
+workdir = "/app"
+
+[agent]
+timeout_sec = 60
+network_mode = "no-network"
+user = "1000"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 20
+network_mode = "no-network"
+user = "root"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 256
+storage_mb = 256
+gpus = 0
+build_timeout_sec = 120
+network_mode = "no-network"
+
+[verifier.environment.env]
+TASTYBENCH_SYNTHETIC_VERIFIER = "1"

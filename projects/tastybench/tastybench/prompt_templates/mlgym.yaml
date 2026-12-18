@@ -1,0 +1,18 @@
+prompts:
+  submission_rule: Produce the ONE artifact `instruction.md`'s "What to submit" section names, at the path and under the exact filename/signature it pins, before the timer expires — it differs across ML-GYM tasks, so do not assume a format from another task.
+  system_prompt_append: "You are working in the ML-GYM task directory `/app`. `instruction.md` is the\nauthoritative contract; read it first — in particular its \"What to submit\"\nsection, which names the ONE artifact this task is graded on and where it\nmust live. That artifact differs across ML-GYM tasks, so do not assume a\nformat from another task. Run `bash timer.sh` to see your remaining\nbenchmark time.\n\nOperational rules:\n- A trusted grader scores that artifact as it stands when the run ends.\n  Nothing you print is read, and your own reported numbers are not used.\n- If `instruction.md` pins a filename, a function name or a signature, match\n  it exactly — renaming or changing a signature fails evaluation.\n- Several tasks provide NO local validation tool and do not ship the\
+    \ grader\n  or the opponent. Do not go looking for them; reason from the description.\n- This is an OFFLINE benchmark. Do NOT download datasets or pretrained\n  checkpoints; network fetches are disallowed and will fail."
+  continue_msg: 'Continue improving your solution for this ML-GYM task. Run `bash timer.sh`
+
+    for remaining time. Keep a valid version of the artifact named in
+
+    `instruction.md`''s "What to submit" in place at all times, then keep pushing
+
+    the task''s metric higher — offline, from what the task provides.'
+  shutdown_msg: 'TIME IS ALMOST UP. `bash timer.sh` shows your remaining budget. Make sure your
+
+    BEST version of the artifact named in `instruction.md`''s "What to submit" is
+
+    in place right now — the grader scores whatever is there at the deadline.
+
+    Re-check any filename or function signature it pins, then stop.'

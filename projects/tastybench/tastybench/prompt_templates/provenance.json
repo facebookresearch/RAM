@@ -1,0 +1,81 @@
+{
+  "kind": "final_live_prompt_set",
+  "protocol": "tastybench_default",
+  "templates": [
+    {
+      "file": "planner_generate_plan.md",
+      "source_sha256": "ddb75a73a12148d10866c08e164e7bc33c6bcbbb71dfacd827b5e85609946f8a",
+      "package_sha256": "ddb75a73a12148d10866c08e164e7bc33c6bcbbb71dfacd827b5e85609946f8a",
+      "sanitations": []
+    },
+    {
+      "file": "auditor_screen_plan.md",
+      "source_sha256": "90b6d9f7e87e1f2fd20b8d61a5ddad1539dc50be2a565214952c0bf558d6082f",
+      "package_sha256": "90b6d9f7e87e1f2fd20b8d61a5ddad1539dc50be2a565214952c0bf558d6082f",
+      "sanitations": []
+    },
+    {
+      "file": "reviewer_check_step_fidelity.md",
+      "source_sha256": "886c8494279b0f0c689aec42569527c13f3d75050678955a3553f9f9c063261e",
+      "package_sha256": "886c8494279b0f0c689aec42569527c13f3d75050678955a3553f9f9c063261e",
+      "sanitations": []
+    },
+    {
+      "file": "executor_system_context.md",
+      "source_sha256": "ad2e0e33bd0c1ab8783f17d8e7f9759efc2c8e2b3754aa583e12d562a8762c33",
+      "package_sha256": "ad2e0e33bd0c1ab8783f17d8e7f9759efc2c8e2b3754aa583e12d562a8762c33",
+      "sanitations": []
+    },
+    {
+      "file": "executor_implement_step.md",
+      "source_sha256": "28c53f18615c838883f5258baa7949b860fc79434defeae935810ad378a28252",
+      "package_sha256": "28c53f18615c838883f5258baa7949b860fc79434defeae935810ad378a28252",
+      "sanitations": []
+    },
+    {
+      "file": "selector_compare_plan_pair.md",
+      "source_sha256": "d6a52a29c2c994c993e95bf4f534526b7dbcceada2249567e79927b38920e312",
+      "package_sha256": "d6a52a29c2c994c993e95bf4f534526b7dbcceada2249567e79927b38920e312",
+      "sanitations": []
+    },
+    {
+      "file": "airsbench.yaml",
+      "source_sha256": "4cebb24aacf903b8bb98f921d1b18b35bfd26982d7c711197c835a2524c00055",
+      "package_sha256": "a972d9b5a2230d6605355d54f31c02a155c8fe55c22f3faac6a8a0d15ca2adc7",
+      "sanitations": [
+        "Packaged YAML contains the four model-facing prompt values."
+      ]
+    },
+    {
+      "file": "mlebench.yaml",
+      "source_sha256": "0f9ae9491932666c108e44aec57e155367eba68f668523aba1485166a2947757",
+      "package_sha256": "885ae878afbac4ea6bb154edabf24c9189b123dd8e63856748790986b4ac0ec4",
+      "sanitations": [
+        "Packaged YAML contains the four model-facing prompt values."
+      ]
+    },
+    {
+      "file": "mlgym.yaml",
+      "source_sha256": "4976cdfb161eba1c68492a11b5ac76a9e864c141a749f616993313abe55f98c2",
+      "package_sha256": "17fc8c7aff3f8c24b9ee3891e97513a99dcfc8c7cb83acad24a07d66f7b8d5e9",
+      "sanitations": [
+        "Packaged YAML contains the four model-facing prompt values."
+      ]
+    },
+    {
+      "file": "auditor_extract_missing_api_claims.md",
+      "source_sha256": "0aaa62f15607b63021758503f5d984b7855636ababdbba356624f70579c8e92c",
+      "package_sha256": "0aaa62f15607b63021758503f5d984b7855636ababdbba356624f70579c8e92c",
+      "sanitations": []
+    },
+    {
+      "file": "diversity_judge_cluster_methods.md",
+      "source_sha256": "7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410",
+      "package_sha256": "c64cca1d3563343919cf97858f297c8107c36efabb8f3ae61358e25212f9d661",
+      "sanitations": [
+        "Editorial changes to the title and rule descriptions; grouping rules and output schema are unchanged."
+      ]
+    }
+  ],
+  "scope": "Six role templates, API-check premise extraction, the approach-diversity rubric, and three executor-family overlays."
+}

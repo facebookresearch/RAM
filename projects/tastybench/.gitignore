@@ -1,0 +1,13 @@
+.coverage
+.coverage.*
+htmlcov/
+coverage.json
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+.env
+.env.*
+local_runs/
+local_data/

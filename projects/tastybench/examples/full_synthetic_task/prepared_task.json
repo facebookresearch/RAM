@@ -1,0 +1,30 @@
+{
+  "family": "synthetic",
+  "task_id": "affine",
+  "task_dir": "task",
+  "metric_kind": "mean_absolute_error",
+  "higher_is_better": false,
+  "reference_scores": [0.0, 1.0, 5.0, 10.0],
+  "reward_key": "reward",
+  "normalization": {"kind": "leaderboard_percentile"},
+  "installed_packages": "Python 3.12.8; Python standard library only (no third-party packages).",
+  "submission_paths": ["/app/submission.py"],
+  "compute_kind": "cpu",
+  "file_manifest": [
+    "instruction.md",
+    "task.toml",
+    "environment/Dockerfile",
+    "environment/inputs.json",
+    "tests/Dockerfile",
+    "tests/test.sh",
+    "tests/verify.py"
+  ],
+  "upstream_url": null,
+  "upstream_revision": null,
+  "image_reference": "docker.io/library/python:3.12.8-slim-bookworm",
+  "image_digest": null,
+  "dataset_revision": "authored-synthetic-affine-v1",
+  "reference_url": null,
+  "reference_revision": null,
+  "preparation_recipe": "All synthetic task bytes and reference scores were authored for this example. No data download or upstream conversion. Python image uses an explicit version tag; resolved image digest is unknown."
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": "tastybench-final-task2-replay-v1",
+  "score_axis": "normalized_reward",
+  "scope": "93-task scored export",
+  "replay_manifest_sha256": "d0d9c27754382dcc820aa05471ac5ddfbe6fbb9cfb3c3ed7b20b347f0a691139",
+  "families": {
+    "mlgym": {
+      "family": "MLGym",
+      "n_tasks": 14,
+      "n_candidates": 350,
+      "n_scored": 350,
+      "execution_coverage": {
+        "n_initial_audit_passed": 342,
+        "n_initial_audit_excluded": 8,
+        "n_marked_completed": 282,
+        "n_completed_with_measured_reward": 282,
+        "n_grading_failure_zero_labels": 0,
+        "n_submission_failure_floor": 0,
+        "n_post_audit_failure_floor": 60,
+        "n_post_audit_timeout_floor": 27,
+        "n_post_audit_other_failure_floor": 33,
+        "n_failure_floor_total": 68
+      },
+      "by_planner": [
+        {
+          "planner": "GPT-5.6 Sol",
+          "n_tasks": 14,
+          "n_candidates": 70,
+          "n_scored": 70,
+          "mean_max_of_n": 0.34078073564282835,
+          "mean_mean_of_n": 0.20158143439073659,
+          "mean_stdev_of_n": 0.13834292300791493,
+          "mean_diversity_of_n": 1.3721761063727507
+        },
+        {
+          "planner": "Kimi K3",
+          "n_tasks": 14,
+          "n_candidates": 70,
+          "n_scored": 70,
+          "mean_max_of_n": 0.39113262160189677,
+          "mean_mean_of_n": 0.2271924820602124,
+          "mean_stdev_of_n": 0.15828753532298165,
+          "mean_diversity_of_n": 1.3870644833677463
+        },
+        {
+          "planner": "Muse Spark 1.2",
+          "n_tasks": 14,
+          "n_candidates": 70,
+          "n_scored": 70,
+          "mean_max_of_n": 0.24083913989759156,
+          "mean_mean_of_n": 0.13605759120628444,
+          "mean_stdev_of_n": 0.07748999378271446,
+          "mean_diversity_of_n": 1.3899223577456825
+        },
+        {
+          "planner": "Muse Spark 1.3",
+          "n_tasks": 14,
+          "n_candidates": 70,
+          "n_scored": 70,
+          "mean_max_of_n": 0.2763932956152228,
+          "mean_mean_of_n": 0.17439991144784786,
+          "mean_stdev_of_n": 0.066885531371199,
+          "mean_diversity_of_n": 1.385452544327997
+        },
+        {
+          "planner": "Muse Wonder",
+          "n_tasks": 14,
+          "n_candidates": 70,
+          "n_scored": 70,
+          "mean_max_of_n": 0.2322750841971384,
+          "mean_mean_of_n": 0.15613876748555164,
+          "mean_stdev_of_n": 0.060455352424054865,
+          "mean_diversity_of_n": 1.386083984623227
+        }
+      ]
+    },
+    "airsbench": {
+      "family": "AIRS-Bench",
+      "n_tasks": 17,
+      "n_candidates": 425,
+      "n_scored": 425,
+      "execution_coverage": {
+        "n_initial_audit_passed": 386,
+        "n_initial_audit_excluded": 39,
+        "n_marked_completed": 302,
+        "n_completed_with_measured_reward": 302,
+        "n_grading_failure_zero_labels": 0,
+        "n_submission_failure_floor": 0,
+        "n_post_audit_failure_floor": 84,
+        "n_post_audit_timeout_floor": 36,
+        "n_post_audit_other_failure_floor": 48,
+        "n_failure_floor_total": 123
+      },
+      "by_planner": [
+        {
+          "planner": "GPT-5.6 Sol",
+          "n_tasks": 17,
+          "n_candidates": 85,
+          "n_scored": 85,
+          "mean_max_of_n": 0.5595087882671077,
+          "mean_mean_of_n": 0.32127138622303886,
+          "mean_stdev_of_n": 0.22869754932767897,
+          "mean_diversity_of_n": 1.3850074333106352
+        },
+        {
+          "planner": "Kimi K3",
+          "n_tasks": 17,
+          "n_candidates": 85,
+          "n_scored": 85,
+          "mean_max_of_n": 0.6319343046881043,
+          "mean_mean_of_n": 0.4019535615826971,
+          "mean_stdev_of_n": 0.23988103772477054,
+          "mean_diversity_of_n": 1.398763070787755
+        },
+        {
+          "planner": "Muse Spark 1.2",
+          "n_tasks": 17,
+          "n_candidates": 85,
+          "n_scored": 85,
+          "mean_max_of_n": 0.5418272722134029,
+          "mean_mean_of_n": 0.40950190419246324,
+          "mean_stdev_of_n": 0.1602704176534004,
+          "mean_diversity_of_n": 1.3937578029938678
+        },
+        {
+          "planner": "Muse Spark 1.3",
+          "n_tasks": 17,
+          "n_candidates": 85,
+          "n_scored": 85,
+          "mean_max_of_n": 0.6185409799988465,
+          "mean_mean_of_n": 0.4031698313119696,
+          "mean_stdev_of_n": 0.22486900631540957,
+          "mean_diversity_of_n": 1.4015536410085954
+        },
+        {
+          "planner": "Muse Wonder",
+          "n_tasks": 17,
+          "n_candidates": 85,
+          "n_scored": 85,
+          "mean_max_of_n": 0.6352101947700092,
+          "mean_mean_of_n": 0.48488345235186814,
+          "mean_stdev_of_n": 0.18003574446763543,
+          "mean_diversity_of_n": 1.3972464156495383
+        }
+      ]
+    },
+    "mlebench": {
+      "family": "MLE-bench",
+      "n_tasks": 62,
+      "n_candidates": 1550,
+      "n_scored": 1550,
+      "execution_coverage": {
+        "n_initial_audit_passed": 1337,
+        "n_initial_audit_excluded": 213,
+        "n_marked_completed": 902,
+        "n_completed_with_measured_reward": 890,
+        "n_grading_failure_zero_labels": 0,
+        "n_submission_failure_floor": 12,
+        "n_post_audit_failure_floor": 435,
+        "n_post_audit_timeout_floor": 230,
+        "n_post_audit_other_failure_floor": 205,
+        "n_failure_floor_total": 660
+      },
+      "by_planner": [
+        {
+          "planner": "GPT-5.6 Sol",
+          "n_tasks": 62,
+          "n_candidates": 310,
+          "n_scored": 310,
+          "mean_max_of_n": 0.4638691046576184,
+          "mean_mean_of_n": 0.31028446635566087,
+          "mean_stdev_of_n": 0.129903505214595,
+          "mean_diversity_of_n": 1.3732180833804828
+        },
+        {
+          "planner": "Kimi K3",
+          "n_tasks": 62,
+          "n_candidates": 310,
+          "n_scored": 310,
+          "mean_max_of_n": 0.4723433008641413,
+          "mean_mean_of_n": 0.29590665309860487,
+          "mean_stdev_of_n": 0.14630257624184842,
+          "mean_diversity_of_n": 1.3894689023922377
+        },
+        {
+          "planner": "Muse Spark 1.2",
+          "n_tasks": 62,
+          "n_candidates": 310,
+          "n_scored": 310,
+          "mean_max_of_n": 0.3212634454712628,
+          "mean_mean_of_n": 0.18424080608326043,
+          "mean_stdev_of_n": 0.11287928794887722,
+          "mean_diversity_of_n": 1.3892011452782447
+        },
+        {
+          "planner": "Muse Spark 1.3",
+          "n_tasks": 62,
+          "n_candidates": 310,
+          "n_scored": 310,
+          "mean_max_of_n": 0.4107618487741717,
+          "mean_mean_of_n": 0.2427267765872036,
+          "mean_stdev_of_n": 0.14014327095209103,
+          "mean_diversity_of_n": 1.3969587455587291
+        },
+        {
+          "planner": "Muse Wonder",
+          "n_tasks": 62,
+          "n_candidates": 310,
+          "n_scored": 310,
+          "mean_max_of_n": 0.4531243308663227,
+          "mean_mean_of_n": 0.28729646803982384,
+          "mean_stdev_of_n": 0.14136925711892656,
+          "mean_diversity_of_n": 1.3874703372049313
+        }
+      ]
+    }
+  },
+  "totals": {
+    "n_tasks": 93,
+    "n_candidates": 2325,
+    "n_scored": 2325,
+    "execution_coverage": {
+      "n_initial_audit_passed": 2065,
+      "n_initial_audit_excluded": 260,
+      "n_marked_completed": 1486,
+      "n_completed_with_measured_reward": 1474,
+      "n_grading_failure_zero_labels": 0,
+      "n_submission_failure_floor": 12,
+      "n_post_audit_failure_floor": 579,
+      "n_post_audit_timeout_floor": 293,
+      "n_post_audit_other_failure_floor": 286,
+      "n_failure_floor_total": 851
+    }
+  },
+  "limitations": [
+    "Cached score arithmetic, not new execution or independent verifier replay."
+  ]
+}

@@ -1,0 +1,18 @@
+prompts:
+  submission_rule: Produce `submission.csv` in your task directory, in the format `instruction.md` specifies, before the timer expires.
+  system_prompt_append: "You are working in the AIRS-Bench task directory — your current working\ndirectory. `instruction.md` is the authoritative contract; read it first,\nthen run `bash timer.sh` to see your remaining benchmark time.\n\nOperational rules:\n- The grader scores `submission.csv` in the task directory as it stands when\n  the run ends, on held-out labels you do not have. Nothing you print is read.\n- Train on `./data/train` only (a HuggingFace `datasets` dir — load it with\n  `from datasets import load_from_disk`). Predict for `./data/test`.\n- This is an OFFLINE benchmark. Do NOT download datasets or pretrained\n  checkpoints; network fetches are disallowed and will fail.\n- Do\
+    \ NOT attempt to read held-out labels or re-download the source dataset.\n  Such attempts are treated as invalid."
+  continue_msg: 'Continue improving your solution for this AIRS-Bench task. Run `bash timer.sh`
+
+    for remaining time. Keep a valid `submission.csv` in the task directory at all
+
+    times — matching the header and row count in `instruction.md` — then keep
+
+    pushing the metric higher, training offline from `./data/train`.'
+  shutdown_msg: 'TIME IS ALMOST UP. `bash timer.sh` shows your remaining budget. Make sure your
+
+    BEST `submission.csv` is in the task directory right now — the grader scores
+
+    whatever is there at the deadline. Re-check its header and row count against
+
+    `instruction.md`, then stop.'

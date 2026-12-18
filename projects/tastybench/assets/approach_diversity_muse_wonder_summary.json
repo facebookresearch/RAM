@@ -1,0 +1,837 @@
+{
+  "binding_level": "identity_only",
+  "count_agreement": {
+    "count_pairs": [
+      [
+        1,
+        1,
+        282
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        0
+      ],
+      [
+        1,
+        4,
+        0
+      ],
+      [
+        1,
+        5,
+        0
+      ],
+      [
+        2,
+        1,
+        27
+      ],
+      [
+        2,
+        2,
+        87
+      ],
+      [
+        2,
+        3,
+        3
+      ],
+      [
+        2,
+        4,
+        0
+      ],
+      [
+        2,
+        5,
+        0
+      ],
+      [
+        3,
+        1,
+        4
+      ],
+      [
+        3,
+        2,
+        14
+      ],
+      [
+        3,
+        3,
+        20
+      ],
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        3,
+        5,
+        0
+      ],
+      [
+        4,
+        1,
+        0
+      ],
+      [
+        4,
+        2,
+        5
+      ],
+      [
+        4,
+        3,
+        12
+      ],
+      [
+        4,
+        4,
+        5
+      ],
+      [
+        4,
+        5,
+        0
+      ],
+      [
+        5,
+        1,
+        0
+      ],
+      [
+        5,
+        2,
+        1
+      ],
+      [
+        5,
+        3,
+        1
+      ],
+      [
+        5,
+        4,
+        0
+      ],
+      [
+        5,
+        5,
+        0
+      ]
+    ],
+    "kappa": 0.7058587694445929,
+    "mean_compared_k": 1.4258064516129032,
+    "mean_reference_k": 1.5741935483870968,
+    "n_exact": 394,
+    "n_groups": 465,
+    "n_within_one": 454,
+    "quadratic_weighted_kappa": 0.8093136646313247,
+    "reference_inventory_sha256": "33264b6240977c993cf102ebe6a6d1ef80db998ffb12f1005edf1a83b3cccacc",
+    "reference_judge": "GPT-5.6 Sol"
+  },
+  "families": {
+    "airsbench": {
+      "by_planner": [
+        {
+          "judged_n_histogram": {
+            "5": 17
+          },
+          "k_histogram": {
+            "1": 10,
+            "2": 6,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.29411764705882354,
+          "mean_n_distinct_approaches": 1.4705882352941178,
+          "n_groups_total": 17,
+          "n_ideas_judged": 85,
+          "n_ideas_nominal": 85,
+          "n_ok": 17,
+          "n_successful_annotations": 85,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 17
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 58.8235294117647,
+          "planner": "GPT-5.6 Sol"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 17
+          },
+          "k_histogram": {
+            "1": 7,
+            "2": 5,
+            "3": 5,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.3764705882352941,
+          "mean_n_distinct_approaches": 1.8823529411764706,
+          "n_groups_total": 17,
+          "n_ideas_judged": 85,
+          "n_ideas_nominal": 85,
+          "n_ok": 17,
+          "n_successful_annotations": 85,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 17
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 41.1764705882353,
+          "planner": "Kimi K3"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 17
+          },
+          "k_histogram": {
+            "1": 4,
+            "2": 10,
+            "3": 2,
+            "4": 1,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.4,
+          "mean_n_distinct_approaches": 2.0,
+          "n_groups_total": 17,
+          "n_ideas_judged": 85,
+          "n_ideas_nominal": 85,
+          "n_ok": 17,
+          "n_successful_annotations": 85,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 17
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 23.529411764705884,
+          "planner": "Muse Spark 1.2"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 17
+          },
+          "k_histogram": {
+            "1": 7,
+            "2": 9,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.3294117647058824,
+          "mean_n_distinct_approaches": 1.6470588235294117,
+          "n_groups_total": 17,
+          "n_ideas_judged": 85,
+          "n_ideas_nominal": 85,
+          "n_ok": 17,
+          "n_successful_annotations": 85,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 17
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 41.1764705882353,
+          "planner": "Muse Spark 1.3"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 17
+          },
+          "k_histogram": {
+            "1": 7,
+            "2": 6,
+            "3": 4,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.3647058823529412,
+          "mean_n_distinct_approaches": 1.8235294117647058,
+          "n_groups_total": 17,
+          "n_ideas_judged": 85,
+          "n_ideas_nominal": 85,
+          "n_ok": 17,
+          "n_successful_annotations": 85,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 17
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 41.1764705882353,
+          "planner": "Muse Wonder"
+        }
+      ],
+      "family": "AIRS-Bench",
+      "n_tasks": 17,
+      "scope_matched_exclusions": 0,
+      "scope_requested_exclusions": 0,
+      "selected": {
+        "judged_n_histogram": {
+          "5": 85
+        },
+        "k_histogram": {
+          "1": 35,
+          "2": 36,
+          "3": 13,
+          "4": 1,
+          "5": 0
+        },
+        "label_word_limit_diagnostic": {
+          "limit": 8,
+          "n_labels_over_limit": 0
+        },
+        "mean_approach_diversity_of_n": 0.35294117647058826,
+        "mean_n_distinct_approaches": 1.7647058823529411,
+        "n_groups_total": 85,
+        "n_ideas_judged": 425,
+        "n_ideas_nominal": 425,
+        "n_ok": 85,
+        "n_successful_annotations": 425,
+        "n_unreadable_or_unjudged": 0,
+        "outcomes": {
+          "ok": 85
+        },
+        "pct_groups_all_distinct": 0.0,
+        "pct_groups_all_one_approach": 41.1764705882353
+      },
+      "source_n_annotations": 425,
+      "source_n_groups": 85,
+      "source_n_tasks": 17
+    },
+    "mlebench": {
+      "by_planner": [
+        {
+          "judged_n_histogram": {
+            "5": 62
+          },
+          "k_histogram": {
+            "1": 43,
+            "2": 16,
+            "3": 2,
+            "4": 1,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.27419354838709675,
+          "mean_n_distinct_approaches": 1.3709677419354838,
+          "n_groups_total": 62,
+          "n_ideas_judged": 310,
+          "n_ideas_nominal": 310,
+          "n_ok": 62,
+          "n_successful_annotations": 310,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 62
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 69.35483870967742,
+          "planner": "GPT-5.6 Sol"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 62
+          },
+          "k_histogram": {
+            "1": 37,
+            "2": 17,
+            "3": 6,
+            "4": 2,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.31290322580645163,
+          "mean_n_distinct_approaches": 1.564516129032258,
+          "n_groups_total": 62,
+          "n_ideas_judged": 310,
+          "n_ideas_nominal": 310,
+          "n_ok": 62,
+          "n_successful_annotations": 310,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 62
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 59.67741935483871,
+          "planner": "Kimi K3"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 62
+          },
+          "k_histogram": {
+            "1": 44,
+            "2": 10,
+            "3": 8,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.2838709677419355,
+          "mean_n_distinct_approaches": 1.4193548387096775,
+          "n_groups_total": 62,
+          "n_ideas_judged": 310,
+          "n_ideas_nominal": 310,
+          "n_ok": 62,
+          "n_successful_annotations": 310,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 62
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 70.96774193548387,
+          "planner": "Muse Spark 1.2"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 62
+          },
+          "k_histogram": {
+            "1": 42,
+            "2": 15,
+            "3": 4,
+            "4": 1,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.2838709677419355,
+          "mean_n_distinct_approaches": 1.4193548387096775,
+          "n_groups_total": 62,
+          "n_ideas_judged": 310,
+          "n_ideas_nominal": 310,
+          "n_ok": 62,
+          "n_successful_annotations": 310,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 62
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 67.74193548387096,
+          "planner": "Muse Spark 1.3"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 62
+          },
+          "k_histogram": {
+            "1": 46,
+            "2": 14,
+            "3": 2,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.25806451612903225,
+          "mean_n_distinct_approaches": 1.2903225806451613,
+          "n_groups_total": 62,
+          "n_ideas_judged": 310,
+          "n_ideas_nominal": 310,
+          "n_ok": 62,
+          "n_successful_annotations": 310,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 62
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 74.19354838709677,
+          "planner": "Muse Wonder"
+        }
+      ],
+      "family": "MLE-bench",
+      "n_tasks": 62,
+      "scope_matched_exclusions": 0,
+      "scope_requested_exclusions": 13,
+      "selected": {
+        "judged_n_histogram": {
+          "5": 310
+        },
+        "k_histogram": {
+          "1": 212,
+          "2": 72,
+          "3": 22,
+          "4": 4,
+          "5": 0
+        },
+        "label_word_limit_diagnostic": {
+          "limit": 8,
+          "n_labels_over_limit": 0
+        },
+        "mean_approach_diversity_of_n": 0.28258064516129033,
+        "mean_n_distinct_approaches": 1.4129032258064516,
+        "n_groups_total": 310,
+        "n_ideas_judged": 1550,
+        "n_ideas_nominal": 1550,
+        "n_ok": 310,
+        "n_successful_annotations": 1550,
+        "n_unreadable_or_unjudged": 0,
+        "outcomes": {
+          "ok": 310
+        },
+        "pct_groups_all_distinct": 0.0,
+        "pct_groups_all_one_approach": 68.38709677419355
+      },
+      "source_n_annotations": 1550,
+      "source_n_groups": 310,
+      "source_n_tasks": 62
+    },
+    "mlgym": {
+      "by_planner": [
+        {
+          "judged_n_histogram": {
+            "5": 14
+          },
+          "k_histogram": {
+            "1": 12,
+            "2": 1,
+            "3": 1,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.24285714285714288,
+          "mean_n_distinct_approaches": 1.2142857142857142,
+          "n_groups_total": 14,
+          "n_ideas_judged": 70,
+          "n_ideas_nominal": 70,
+          "n_ok": 14,
+          "n_successful_annotations": 70,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 14
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 85.71428571428571,
+          "planner": "GPT-5.6 Sol"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 14
+          },
+          "k_histogram": {
+            "1": 13,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.21428571428571427,
+          "mean_n_distinct_approaches": 1.0714285714285714,
+          "n_groups_total": 14,
+          "n_ideas_judged": 70,
+          "n_ideas_nominal": 70,
+          "n_ok": 14,
+          "n_successful_annotations": 70,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 14
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 92.85714285714286,
+          "planner": "Kimi K3"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 14
+          },
+          "k_histogram": {
+            "1": 14,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.2,
+          "mean_n_distinct_approaches": 1.0,
+          "n_groups_total": 14,
+          "n_ideas_judged": 70,
+          "n_ideas_nominal": 70,
+          "n_ok": 14,
+          "n_successful_annotations": 70,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 14
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 100.0,
+          "planner": "Muse Spark 1.2"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 14
+          },
+          "k_histogram": {
+            "1": 14,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.2,
+          "mean_n_distinct_approaches": 1.0,
+          "n_groups_total": 14,
+          "n_ideas_judged": 70,
+          "n_ideas_nominal": 70,
+          "n_ok": 14,
+          "n_successful_annotations": 70,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 14
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 100.0,
+          "planner": "Muse Spark 1.3"
+        },
+        {
+          "judged_n_histogram": {
+            "5": 14
+          },
+          "k_histogram": {
+            "1": 13,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "label_word_limit_diagnostic": {
+            "limit": 8,
+            "n_labels_over_limit": 0
+          },
+          "mean_approach_diversity_of_n": 0.21428571428571427,
+          "mean_n_distinct_approaches": 1.0714285714285714,
+          "n_groups_total": 14,
+          "n_ideas_judged": 70,
+          "n_ideas_nominal": 70,
+          "n_ok": 14,
+          "n_successful_annotations": 70,
+          "n_unreadable_or_unjudged": 0,
+          "outcomes": {
+            "ok": 14
+          },
+          "pct_groups_all_distinct": 0.0,
+          "pct_groups_all_one_approach": 92.85714285714286,
+          "planner": "Muse Wonder"
+        }
+      ],
+      "family": "MLGym",
+      "n_tasks": 14,
+      "scope_matched_exclusions": 0,
+      "scope_requested_exclusions": 0,
+      "selected": {
+        "judged_n_histogram": {
+          "5": 70
+        },
+        "k_histogram": {
+          "1": 66,
+          "2": 3,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "label_word_limit_diagnostic": {
+          "limit": 8,
+          "n_labels_over_limit": 0
+        },
+        "mean_approach_diversity_of_n": 0.21428571428571427,
+        "mean_n_distinct_approaches": 1.0714285714285714,
+        "n_groups_total": 70,
+        "n_ideas_judged": 350,
+        "n_ideas_nominal": 350,
+        "n_ok": 70,
+        "n_successful_annotations": 350,
+        "n_unreadable_or_unjudged": 0,
+        "outcomes": {
+          "ok": 70
+        },
+        "pct_groups_all_distinct": 0.0,
+        "pct_groups_all_one_approach": 94.28571428571429
+      },
+      "source_n_annotations": 350,
+      "source_n_groups": 70,
+      "source_n_tasks": 14
+    }
+  },
+  "inventory_sha256": "1767b8842ebd15b119c0ec088177befb6db3a0e4f5a1468e293d700aedf2872f",
+  "judge": "Muse Wonder",
+  "judged_plan_content_verified": false,
+  "label_semantics": "free-text descriptors and cluster_index are group-local; no controlled taxonomy or cross-task label pooling",
+  "limitations": [
+    "Saved diversity outputs do not bind judged Plan contents or exact prompt payloads; fleet Plan hashes are observed join evidence only.",
+    "The observed prompt-file hash does not prove the bytes used by the saved judge pass.",
+    "Source context may fall back to the first idea's author restatement; original instruction provenance is not established.",
+    "Descriptive approach partitions are distinct from Task 2 lexical method-embedding diversity and reward stdev; no reward correlation, CIs or superiority claim is computed."
+  ],
+  "metric": "approach_diversity_of_n = K / len(judged_indices)",
+  "pooled_group_counts": {
+    "by_planner": [
+      {
+        "family_n_ok": {
+          "AIRS-Bench": 17,
+          "MLE-bench": 62,
+          "MLGym": 14
+        },
+        "k_histogram": {
+          "1": 65,
+          "2": 23,
+          "3": 4,
+          "4": 1,
+          "5": 0
+        },
+        "n_groups_total": 93,
+        "n_ok": 93,
+        "planner": "GPT-5.6 Sol"
+      },
+      {
+        "family_n_ok": {
+          "AIRS-Bench": 17,
+          "MLE-bench": 62,
+          "MLGym": 14
+        },
+        "k_histogram": {
+          "1": 57,
+          "2": 23,
+          "3": 11,
+          "4": 2,
+          "5": 0
+        },
+        "n_groups_total": 93,
+        "n_ok": 93,
+        "planner": "Kimi K3"
+      },
+      {
+        "family_n_ok": {
+          "AIRS-Bench": 17,
+          "MLE-bench": 62,
+          "MLGym": 14
+        },
+        "k_histogram": {
+          "1": 62,
+          "2": 20,
+          "3": 10,
+          "4": 1,
+          "5": 0
+        },
+        "n_groups_total": 93,
+        "n_ok": 93,
+        "planner": "Muse Spark 1.2"
+      },
+      {
+        "family_n_ok": {
+          "AIRS-Bench": 17,
+          "MLE-bench": 62,
+          "MLGym": 14
+        },
+        "k_histogram": {
+          "1": 63,
+          "2": 24,
+          "3": 5,
+          "4": 1,
+          "5": 0
+        },
+        "n_groups_total": 93,
+        "n_ok": 93,
+        "planner": "Muse Spark 1.3"
+      },
+      {
+        "family_n_ok": {
+          "AIRS-Bench": 17,
+          "MLE-bench": 62,
+          "MLGym": 14
+        },
+        "k_histogram": {
+          "1": 66,
+          "2": 21,
+          "3": 6,
+          "4": 0,
+          "5": 0
+        },
+        "n_groups_total": 93,
+        "n_ok": 93,
+        "planner": "Muse Wonder"
+      }
+    ],
+    "composition": "sum of successful planner-task groups across families; not independent of family panels"
+  },
+  "prompt_version": "approach_diversity_v3",
+  "schema_version": "tastybench-approach-diversity-analysis-v1",
+  "scope": {
+    "name": "final-settled-task-cohort-2026-12-07",
+    "sha256": "13533d4de4c63a1829d02c2ada352dafd5da9fad7622bc1b6b47b7f6f38a494b"
+  },
+  "source_hashes": {
+    "airsbench/fleet.json": "97833dcfe56eb275a951ce84a6e26f8495d9a36630089daea1cb19b9a521fe3f",
+    "airsbench/score.json": "49c0f58b597baf85c4d9ab8af7dd32fa815888e4c46f8665f22fa11723eec15c",
+    "mlebench/fleet.json": "6541058591178b1aab0269de428ea9583ce09415eb46817346e55eda5a0529a0",
+    "mlebench/score.json": "ac09b0c82576c42615e09af37c625a9f57770f35db71343f0b1c72f7f150aaf9",
+    "mlgym/fleet.json": "3e7d437d29c31124858ec211086d86afbe26e4d2e03d25d52a25ea8bcf39905e",
+    "mlgym/score.json": "204f32039b0154ba8303a5d589d32cefde899b65b6cbfce9c3b1a3787fe6757a",
+    "prompt": "7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410",
+    "scope": "13533d4de4c63a1829d02c2ada352dafd5da9fad7622bc1b6b47b7f6f38a494b"
+  },
+  "totals": {
+    "n_annotations": 2325,
+    "n_groups": 465,
+    "n_ok": 465,
+    "n_tasks": 93
+  },
+  "weighting": "equal successful planner-task group weight within each family/planner; no cross-family pooled mean"
+}

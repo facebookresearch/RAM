@@ -1,0 +1,43 @@
+{
+  "version": "executor_reproducibility_v1",
+  "common": [
+    {
+      "param": "all RNG seeds — python random.seed, numpy.random.seed, and every estimator/split random_state",
+      "value": "0",
+      "scope": "forced",
+      "applies_when": "always"
+    },
+    {
+      "param": "parallelism — sklearn n_jobs, and BLAS/OMP thread counts (OMP_NUM_THREADS, MKL_NUM_THREADS, OPENBLAS_NUM_THREADS)",
+      "value": "1",
+      "scope": "forced",
+      "applies_when": "any parallelizable estimator, or a BLAS/OMP-backed op, is used"
+    },
+    {
+      "param": "train/validation split",
+      "value": "fixed random_state=0; never an unseeded shuffle",
+      "scope": "forced",
+      "applies_when": "the implementation creates a train/val split or CV folds"
+    },
+    {
+      "param": "iterative-estimator convergence — max_iter and tol",
+      "value": "the estimator class's own documented default (do not hand-tune)",
+      "scope": "forced",
+      "applies_when": "an iterative estimator (e.g. LogisticRegression, SGD*) is used and the plan pins neither"
+    }
+  ],
+  "by_family": {
+    "clf": [],
+    "ner": [],
+    "ranking_retrieval": [
+      {
+        "param": "tie-breaking in the ranking sort",
+        "value": "stable sort; break score ties by ascending original index",
+        "scope": "forced",
+        "applies_when": "candidates are ranked/sorted by a score"
+      }
+    ],
+    "structured_output": [],
+    "intrinsic_model_property": []
+  }
+}
