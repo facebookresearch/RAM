@@ -280,19 +280,21 @@ The MLE-bench panels show how often selectors find a winner, how much reward the
 ## Task 2: generating good ideas
 
 In this task we evaluate the ability of models to generate good ideas (plans).
-First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission.
+First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. Perforamnce averages include assigned zeros.
 
 **Mean best-of-five normalized reward** on the final set:
 
-| Planner | AIRS-Bench (17 tasks) | MLGym (14 tasks) | MLE-bench (62 tasks) | Overall (93 tasks) |
+| Planner | AIRS-Bench | MLGym | MLE-bench | Overall (93 tasks) |
 | --- | ---: | ---: | ---: | ---: |
-| Muse Wonder | 0.635 | 0.232 | 0.453 | 0.453 |
 | Kimi K3 | 0.632 | 0.391 | 0.472 | 0.489 |
-| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 | 0.429 |
 | GPT-5.6 Sol | 0.560 | 0.341 | 0.464 | 0.463 |
+| Muse Wonder | 0.635 | 0.232 | 0.453 | 0.453 |
+| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 | 0.429 |
 | Muse Spark 1.2 | 0.542 | 0.241 | 0.321 | 0.349 |
 
-These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five, while GPT-5.6 Sol has the higher mean-of-five.
+Kimi K3 leads GPT-5.6 Sol on this best-of-five metric, meaning it can produce a better idea if given fives chances compared to other models. 
+
+However, if we measure other metrics, such as mean-of-five, in that case GPT-5.6 Sol can sometimes perform better e.g. on MLE-Bench:
 
 <div class="tb-figure">
   <a href="fig10_task2_results.png"><img src="fig10_task2_results.png" alt="Three bar charts comparing best-of-five reward, mean-of-five reward, and within-batch reward spread for five planners across MLGym, AIRS-Bench, and MLE-bench" width="2160" height="625" /></a>
@@ -302,16 +304,16 @@ _Figure 4. **Task 2 results across 93 tasks.** Left to right: best-of-five norma
 
 Figure 4 shows where the planners’ strongest ideas, typical ideas, and variation tell different stories:
 
-- **Best-of-five reward:** Kimi K3 led on MLGym (**0.391**). The top two were much closer on AIRS-Bench (Muse Wonder and Kimi K3) and MLE-bench (Kimi K3 and GPT-5.6 Sol).
-- **Mean-of-five reward:** On MLE-bench, GPT-5.6 Sol led on mean-of-five (**0.310**) even though Kimi K3 led on best-of-five. On AIRS-Bench, Muse Spark 1.2 had the lowest best-of-five (**0.542**) but the second-highest mean-of-five (**0.410**).
-- **Within-group reward spread:** Kimi K3 had the widest spread in all three families: its five ideas differed most in execution reward on the same task. Muse Wonder combined the highest mean reward with a smaller spread than Kimi on AIRS-Bench, showing that strong batches can also be more consistent.
-
-We also measured **lexical diversity** separately from execution reward. Scores clustered between **1.372 and 1.402** out of a maximum of **√2 ≈ 1.414**, even where rewards differed substantially. The method descriptions were widely separated by word trigrams across the board; the approach-diversity analysis below groups ideas by method.
+- **Within-group reward spread:** Kimi K3 had the widest spread of ideas in all three families: its five ideas differed most in execution reward on the same task. This spread helps it be better at the best of five metric.
+- **Best-of-five reward:** Kimi K3 led on MLGym (0.391). The top two were much closer on AIRS-Bench (Muse Wonder and Kimi K3) and MLE-bench (Kimi K3 and GPT-5.6 Sol).
+- **Mean-of-five reward:** On MLE-bench, GPT-5.6 Sol led on mean-of-five (0.310) even though Kimi K3 led on best-of-five. On AIRS-Bench, Muse Spark 1.2 had the lowest best-of-five (0.542) but the second-highest mean-of-five (0.410).
 
 <a id="mle-bench-by-task-difficulty"></a>
 
 <details markdown="1">
 <summary>Further details: MLE-bench by task difficulty</summary>
+
+We also measured **lexical diversity** separately from execution reward. Scores clustered between **1.372 and 1.402** out of a maximum of **√2 ≈ 1.414**, even where rewards differed substantially. The method descriptions were widely separated by word trigrams across the board; the approach-diversity analysis below groups ideas by method.
 
 The retained MLE-bench tasks split into **21 Low, 32 Medium, and 9 High** using the [upstream difficulty tiers](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/PLAN_ANALYSIS.md#metric-definition-lock). The table averages Task 1 over the same six selectors and five source planners in each tier, and Task 2 over the same five planners. These are descriptive comparisons of different task sets.
 
