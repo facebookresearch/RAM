@@ -247,12 +247,13 @@ We evaluate six idea selectors on the same 465 planner–task groups.
 | GPT-5.6 Sol | 35.3% | 61.4% | 41.3% | 43.2% |
 | Muse Wonder | 35.3% | 61.4% | 41.0% | 43.0% |
 | Kimi-K3.1-Pro | 34.1% | 58.6% | 41.3% | 42.6% |
-| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% | 39.6% |
 | Muse Spark 1.3 | 28.2% | 60.0% | 41.9% | 42.2% |
+| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% | 39.6% |
 | Random pick (ties count) | 25.4% | 58.3% | 41.1% | 40.8% |
 
 Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried.
-Kimi-K3.1-Pro reached **42.6% Hit@1** across all groups, compared with **40.8%** for a random pick, and was close to chance on both MLGym and MLE-bench. Its pooled Kendall’s τ-b was **0.057 on AIRS-Bench**, **0.035 on MLGym**, and **0.046 on MLE-bench**; all-tied groups are excluded from this metric.
+Several models did considerably worse, with results close or below a random picker on some of the tasks.
+E.g., Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench, while Kimi-K3.1-Pro is close to chance. 
 
 <details markdown="1">
 <summary>Further Detailed results for MLE-Bench</summary>
