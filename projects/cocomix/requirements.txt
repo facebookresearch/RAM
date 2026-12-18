@@ -1,7 +1,7 @@
 accelerate==0.34.2
 blobfile==2.1.1
 dataset==1.6.2
-datasets==2.21.0
+datasets==5.0.1
 einops==0.8.0
 flash-attn==2.5.8
 huggingface-hub==0.24.6
