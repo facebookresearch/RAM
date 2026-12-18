@@ -159,7 +159,7 @@ For **execution quality**, **mean best-of-five normalized reward** measures how 
 **Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas.
 </details>
 
-The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Another could choose well among existing plans without generating equally strong ones. Evaluating both makes that distinction clear.
+The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Alternatively, it could choose well among existing plans without generating strong ones. Evaluating both makes that distinction clear.
 
 
 
