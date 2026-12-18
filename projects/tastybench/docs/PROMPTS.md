@@ -1,6 +1,6 @@
-# Final prompt set and executor-family overlays
+# Prompt templates and executor-family overlays
 
-The live inventory is **six role Markdown templates plus API-check premise extraction, approach-diversity judging, and three executor-family YAML overlays**. The standalone package exposes only `pairwise-structured` selection. This does not imply the final research run used only that configuration.
+The package includes **six role Markdown templates plus API-check premise extraction, approach-diversity judging, and three executor-family YAML overlays**. The standalone package exposes only `pairwise-structured` selection.
 
 ## Six role templates and separately versioned auxiliaries
 
@@ -19,7 +19,7 @@ All reside in `tastybench/prompt_templates/`:
 
 The observed source and packaged file hashes are recorded in `provenance.json`. Packaged filenames describe what each prompt does. The hashes identify the contents of the resources.
 
-Model-facing role templates are identified by `final_v2`; the execution judge policy is `plan_fidelity_with_api_checks_v1`. An explicit override is labeled `custom`. Resumption requires the matching prompt, settings, and input fingerprints.
+The default role prompt set is `tastybench_default`; the execution judge policy is `plan_fidelity_with_api_checks`. An explicit override is labeled `custom`. Resumption requires the matching prompt, settings, and input fingerprints.
 
 The approach-diversity prompt documents how the released annotations were produced. The package does not render it with `str.format()` or run a diversity judge. Offline replay uses the saved approach counts. The inventory has eight Markdown prompts and three family overlays.
 
@@ -52,8 +52,8 @@ These are conservative text checks, not a complete natural-language resource par
 
 Generation/audit/selection accept an explicit `--prompt-override` for a reviewed different task contract; new selection still uses only pairwise-structured. Generation placeholders are `task_instruction` and `installed_packages`; pairwise placeholders are `task_instruction`, `plan_a`, and `plan_b`. Audit text is followed by task/package/Plan context.
 
-Execution preflight validates `policy_name="plan_fidelity_with_api_checks_v1"` and accepts explicit custom files. Incompatible static contracts require both custom auditor and executor text. Bootstrap overrides retain the eight plain trusted placeholders `container_spec`, `per_call_limit`, `trial_wall_limit`, `submission_rule`, `problem`, `proposed_method`, `steps`, and `defaults`; reviewer overrides retain `plan`, `taxonomy`, and `defaults`. Nonempty format specs/conversions and unknown placeholders are rejected in preflight.
+Execution preflight validates `policy_name="plan_fidelity_with_api_checks"` and accepts explicit custom files. Incompatible static contracts require both custom auditor and executor text. Bootstrap overrides retain the eight plain trusted placeholders `container_spec`, `per_call_limit`, `trial_wall_limit`, `submission_rule`, `problem`, `proposed_method`, `steps`, and `defaults`; reviewer overrides retain `plan`, `taxonomy`, and `defaults`. Nonempty format specs/conversions and unknown placeholders are rejected in preflight.
 
-The source bootstrap speaks of individual tool-call limits; the public host enforces a complete OpenCode invocation limit. An explicit hashed addendum makes that difference authoritative. A second addendum records the host retry guard rather than silently editing the reviewer template's two-consecutive sentence. Template-only `executor_prompt_hash` is distinct from post-redaction bootstrap and step payload hashes in trusted runtime metadata.
+Execution uses a time limit for each complete OpenCode invocation. The executor and reviewer receive explicit timeout and retry rules, which are included in the policy fingerprint. Template-only `executor_prompt_hash` is distinct from post-redaction bootstrap and step payload hashes in trusted runtime metadata.
 
 Prompt-set versions and judge-policy hashes are independent of the [normalized-reward scoring contract](METHODS_normalization_and_scoring.md).

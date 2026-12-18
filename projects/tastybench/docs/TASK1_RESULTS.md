@@ -86,4 +86,4 @@ uv run --no-sync python -m scripts.replay_scored_release /tmp/new-tastybench-dat
   --task 1 --table --output /tmp/tastybench-task1-replay.json
 ```
 
-The replay compares all six selectors’ single-order rankings with the final rewards for the same five plans per group. The original rankings are in `replay.jsonl`; `replay_task1_kimi_k31_pro.jsonl` adds Kimi-K3.1-Pro. Readers without selector-extension support still replay the original five. It does not make model calls. The manifest binds report inputs by checksum, and the rankings are joined to all five Plan hashes. This verifies arithmetic, not the exact model-request bytes or an independent scoring-bundle reference.
+The replay compares all six selectors’ single-order rankings with the final rewards for the same five plans per group. `replay.jsonl` contains five selectors’ rankings, and `replay_task1_kimi_k31_pro.jsonl` contains the Kimi-K3.1-Pro rankings. It does not make model calls. The manifest binds report inputs by checksum, and the rankings are joined to all five Plan hashes. This verifies arithmetic, not the exact model-request bytes or an independent scoring-bundle reference.

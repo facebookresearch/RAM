@@ -1,4 +1,4 @@
-# Approach-diversity judge — v3
+# Approach-diversity judge
 
 You are grading how many *distinct research approaches* a set of proposed
 methods represents. You are NOT grading quality, novelty, or likely
@@ -113,10 +113,9 @@ differ on the family axis **iff those sets differ**. Apply this literally:
 Ensemble *weighting*, member *count* within one family, and stacking vs.
 averaging remain tuning.
 
-### Worked rulings on the contested cases
+### Worked rulings
 
-Each of these was decided inconsistently by graders of an earlier version. Follow
-them exactly; they are the rule, not illustrations.
+Apply these rulings as part of the rubric.
 
 | The two ideas | Ruling | Why |
 | --- | --- | --- |
@@ -179,6 +178,5 @@ rejected and re-asked:
   `"representation"`, `"family"`, `"formulation"`, drawn from the three axes
   above. It must be **empty when there is exactly one cluster**, and **non-empty
   whenever there is more than one** — if you cannot name the axis, merge instead
-  of splitting. This field is what makes a disagreement auditable; a split that
-  cites no axis is the defect v2 exists to remove.
+  of splitting. Recording the axis makes each split auditable.
 - Give every idea a cluster even when its method is vague.

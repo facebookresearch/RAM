@@ -178,7 +178,7 @@ def test_select_dispatch_defaults_to_final_prompt_set(
     assert "prompt_variant" not in called
     assert called["config"] == "pairwise-structured"
     assert called["n_orders"] == 1
-    assert json.loads(capsys.readouterr().out)["prompt_policy"] == "final_v2"
+    assert json.loads(capsys.readouterr().out)["prompt_policy"] == "tastybench_default"
 
 
 def test_generation_dispatch_defaults_to_final_and_no_execution(
@@ -208,7 +208,7 @@ def test_generation_dispatch_defaults_to_final_and_no_execution(
     )
     assert captured["prompt_override"] is None
     assert "prompt_variant" not in captured
-    assert json.loads(capsys.readouterr().out)["prompt_policy"] == "final_v2"
+    assert json.loads(capsys.readouterr().out)["prompt_policy"] == "tastybench_default"
     assert not (tmp_path / "generated/outcomes.jsonl").exists()
 
 
@@ -268,19 +268,19 @@ def model_arguments(operation, bundle, output):
 
 
 @pytest.mark.parametrize("operation", ["generate", "audit", "select"])
-@pytest.mark.parametrize("retired_set", ["v1", "v2", "final_v2"])
-def test_retired_reference_prompts_cli_flag_rejected_before_model_or_writes(
-    bundle, tmp_path, monkeypatch, capsys, operation, retired_set
+@pytest.mark.parametrize("unsupported_set", ["v1", "v2", "tastybench_default"])
+def test_unsupported_reference_prompts_cli_flag_rejected_before_model_or_writes(
+    bundle, tmp_path, monkeypatch, capsys, operation, unsupported_set
 ):
     def forbidden_provider(args):
-        pytest.fail("retired flags must fail before creating a model provider")
+        pytest.fail("unsupported flags must fail before creating a model provider")
 
     monkeypatch.setattr("tastybench.model_cli.make_provider", forbidden_provider)
-    output = tmp_path / "retired"
+    output = tmp_path / "unsupported"
     with pytest.raises(SystemExit) as error:
         main(
             model_arguments(operation, bundle, output)
-            + ["--reference-prompts", retired_set]
+            + ["--reference-prompts", unsupported_set]
         )
     assert error.value.code == 2
     assert "unrecognized arguments: --reference-prompts" in capsys.readouterr().err
@@ -288,7 +288,7 @@ def test_retired_reference_prompts_cli_flag_rejected_before_model_or_writes(
 
 
 @pytest.mark.parametrize("operation", ["generate", "audit", "select"])
-def test_model_cli_help_exposes_custom_override_but_no_retired_selector(
+def test_model_cli_help_exposes_custom_override_but_no_unsupported_selector(
     operation, capsys
 ):
     with pytest.raises(SystemExit) as error:
@@ -326,7 +326,7 @@ def test_audit_dispatch_defaults_to_final_prompt_set(
     assert captured["prompt_override"] is None
     assert captured["provider"] is provider
     assert "prompt_variant" not in captured
-    assert json.loads(capsys.readouterr().out)["prompt_policy"] == "final_v2"
+    assert json.loads(capsys.readouterr().out)["prompt_policy"] == "tastybench_default"
 
 
 @pytest.mark.parametrize("operation", ["generate", "audit", "select"])

@@ -236,7 +236,7 @@ def test_live_pairwise_selector_is_label_blind_and_maps_orders(tmp_path, dataset
             dataset, record.group_key, sorted(expected)
         )
         assert record.order_seed == 87
-        assert record.prompt_variant == "final_v2"
+        assert record.prompt_variant == "tastybench_default"
         assert record.template_hash
         assert record.prompt_hash
         # Always choosing A contradicts across swapped labels, so every pair ties.
@@ -259,7 +259,7 @@ def test_live_pairwise_selector_is_label_blind_and_maps_orders(tmp_path, dataset
     settings = json.loads(
         (tmp_path / "run/run_manifest.json").read_text(encoding="utf-8")
     )["settings"]
-    assert settings["prompt_set"] == "final_v2"
+    assert settings["prompt_set"] == "tastybench_default"
     assert settings["prompt_source"] == "final"
     assert "prompt_variant" not in settings
     assert records[0].template_hash == prompt_hash(
@@ -268,12 +268,12 @@ def test_live_pairwise_selector_is_label_blind_and_maps_orders(tmp_path, dataset
 
 
 @pytest.mark.parametrize("operation", ["generate", "audit", "select"])
-@pytest.mark.parametrize("variant", ["v1", "v2", "final_v2", None])
-def test_retired_workflow_prompt_variant_argument_is_rejected_before_side_effects(
+@pytest.mark.parametrize("variant", ["v1", "v2", "tastybench_default", None])
+def test_unsupported_workflow_prompt_variant_argument_is_rejected_before_side_effects(
     tmp_path, problem, plans, dataset, operation, variant
 ):
     provider = FakeProvider()
-    output = tmp_path / "retired-api"
+    output = tmp_path / "unsupported-api"
     with pytest.raises(TypeError, match="prompt_variant"):
         workflow_call(
             operation, problem, plans, dataset, provider, output, prompt_variant=variant
@@ -283,19 +283,19 @@ def test_retired_workflow_prompt_variant_argument_is_rejected_before_side_effect
 
 
 @pytest.mark.parametrize("operation", ["generate", "audit", "select"])
-@pytest.mark.parametrize("retired_set", ["v1", "v2", "public_task_v1/custom"])
-def test_resume_rejects_retired_manifest_prompt_sets_without_calls_or_writes(
-    tmp_path, problem, plans, dataset, operation, retired_set
+@pytest.mark.parametrize("unsupported_set", ["", "unsupported_prompt_set", "custom"])
+def test_resume_rejects_unsupported_manifest_prompt_sets_without_calls_or_writes(
+    tmp_path, problem, plans, dataset, operation, unsupported_set
 ):
     provider = workflow_provider(operation, plans)
     output = tmp_path / "run"
     workflow_call(operation, problem, plans, dataset, provider, output)
     manifest_path = output / "run_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assert manifest["settings"]["prompt_set"] == "final_v2"
+    assert manifest["settings"]["prompt_set"] == "tastybench_default"
     assert manifest["settings"]["prompt_source"] == "final"
     manifest["settings"].pop("prompt_set")
-    manifest["settings"]["prompt_variant"] = retired_set
+    manifest["settings"]["prompt_variant"] = unsupported_set
     manifest_path.write_text(json.dumps(manifest) + "\n", encoding="utf-8")
     before = {path.name: path.read_bytes() for path in output.iterdir()}
     count = len(provider.prompts)
@@ -306,28 +306,11 @@ def test_resume_rejects_retired_manifest_prompt_sets_without_calls_or_writes(
 
 
 @pytest.mark.parametrize(
-    "retired_name",
-    [
-        "planner_generation_v1",
-        "planner_auditor_v1",
-        "public_task_generation_v1",
-        "public_task_auditor_v1",
-        "public_task_selector_pairwise_v1",
-        "public_task_selector_listwise_v1",
-        "public_task_selector_top1_v1",
-        *[
-            "selector_" + config.replace("-", "_") + "_v1"
-            for config in (*NONLIVE_SELECTOR_CONFIGS, "pairwise-structured")
-        ],
-        *[
-            "selector_" + config.replace("-", "_") + "_v2"
-            for config in NONLIVE_SELECTOR_CONFIGS
-        ],
-    ],
+    "unsupported_name", ["custom", "invalid_selector", "selector_listwise"]
 )
-def test_retired_prompt_names_are_not_aliases_for_final_templates(retired_name):
-    with pytest.raises(ValueError, match="retired"):
-        load_prompt(retired_name)
+def test_unknown_prompt_names_are_rejected(unsupported_name):
+    with pytest.raises(ValueError, match="unknown prompt name"):
+        load_prompt(unsupported_name)
 
 
 def test_prompt_name_no_longer_accepts_a_variant_argument():
@@ -877,7 +860,7 @@ def test_named_audit_override_for_generic_public_task(tmp_path, problem, plans):
     settings = json.loads(
         (tmp_path / "audit/run_manifest.json").read_text(encoding="utf-8")
     )["settings"]
-    assert settings["prompt_set"] == "final_v2"
+    assert settings["prompt_set"] == "tastybench_default"
     assert settings["prompt_source"] == "custom"
 
 
@@ -930,7 +913,7 @@ def test_exact_six_final_markdown_templates_and_live_selector_inventory():
         "selector_pairwise_structured": "selector_compare_plan_pair",
     }.items():
         assert prompt_name(stage) == name
-        with pytest.raises(ValueError, match="retired"):
+        with pytest.raises(ValueError, match="unknown prompt name"):
             load_prompt(stage)
 
 
@@ -940,7 +923,7 @@ def test_final_provenance_hashes_match_six_templates_and_three_family_overlays()
         root.joinpath("provenance.json").read_text(encoding="utf-8")
     )
     assert provenance["kind"] == "final_live_prompt_set"
-    assert provenance["protocol"] == "final_v2"
+    assert provenance["protocol"] == "tastybench_default"
     assert len(provenance["templates"]) == 11
     assert {entry["file"] for entry in provenance["templates"]} == {
         *(name + ".md" for name in FINAL_PROMPT_NAMES),
@@ -954,13 +937,7 @@ def test_final_provenance_hashes_match_six_templates_and_three_family_overlays()
         ).hexdigest()
         assert package_hash == entry["package_sha256"]
         assert "public_sha256" not in entry
-        if entry["file"].endswith(".md"):
-            assert entry["source_sha256"] == package_hash
-            assert entry["sanitations"] == []
-        else:
-            assert (entry["source_sha256"] != package_hash) == bool(
-                entry["sanitations"]
-            )
+        assert (entry["source_sha256"] != package_hash) == bool(entry["sanitations"])
 
 
 @pytest.mark.parametrize("config", ("pairwise-structured",))

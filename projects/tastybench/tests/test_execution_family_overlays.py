@@ -115,7 +115,7 @@ def test_explicit_custom_family_override_is_hashed_and_null_disables(inputs, tmp
     inputs.settings.family_prompts_file = str(path)
     custom = resolve_policy(inputs.settings)
     assert (
-        custom.name == "plan_fidelity_with_api_checks_v1+custom"
+        custom.name == "plan_fidelity_with_api_checks+custom"
         and custom.hash() != original.hash()
     )
     assert custom.family_overlay("airsbench") == {}

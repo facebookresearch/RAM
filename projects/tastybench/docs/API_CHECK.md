@@ -2,7 +2,7 @@
 
 ## Default and scope
 
-The reviewed execution policy is **`plan_fidelity_with_api_checks_v1`**. [Harbor preflight](FULL_EXECUTION.md) validates configuration without calling the auditor or running this check. The policy combines a feasibility and safety audit, a plan-fidelity review loop, and bounded retries. Before execution it also checks eligible claims about missing APIs when the auditor finds a plan infeasible.
+The reviewed execution policy is **`plan_fidelity_with_api_checks`**. [Harbor preflight](FULL_EXECUTION.md) validates configuration without calling the auditor or running this check. The policy combines a feasibility and safety audit, a plan-fidelity review loop, and bounded retries. Before execution it also checks eligible claims about missing APIs when the auditor finds a plan infeasible.
 
 Admission determines whether execution begins; it does not change the Plan, provide a Task 1 selector configuration, or assign a performance score. Role-prompt metadata and execution-policy hashes are separate.
 
@@ -16,7 +16,7 @@ Use the exact configured policy and fingerprint for each run. Resume must not si
 2. If the audit call failed, or any safety flag exists, do not attempt to clear it through the API check.
 3. For a well-formed `feasible=false` verdict without safety flags, make one additional call on the **same auditor model** using `auditor_extract_missing_api_claims.md`. It sees the reasons and package context, not the Plan. Extract typed premises about an absent attribute, parameter, callable, or package.
 4. Require complete reason coverage and narrow evidence for the exact claimed absence. A mixed resource/data/behavior reason, missing quote or qualification, unknown claim, or malformed extraction cannot clear the verdict.
-5. Check eligible premises against the **actual trial environment**, before any executor invocation. Claims, versions, task/snapshot bindings, and results must match exactly; a successful exit and complete bounded result set are required.
+5. Check eligible premises against the **actual trial environment**, before any executor invocation. Claims, versions, task and environment bindings, and results must match exactly; a successful exit and complete bounded result set are required.
 6. Clear the infeasible admission gate only if **every eligible premise for every reason is refuted**. Otherwise retain `aborted-infeasible`, including on malformed output, checker failure, unsupported sandbox, or check timeout. Genuine caller cancellation still propagates.
 
 Only fully qualified, absence-only statements whose category matches the probe are eligible. A claim about a missing method cannot be cleared merely because a noncallable attribute exists; behavior/support claims and unqualified aliases remain uncheckable.

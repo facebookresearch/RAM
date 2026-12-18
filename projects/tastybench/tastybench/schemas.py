@@ -3,7 +3,7 @@
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
 
-"""Public records. Plan hashing preserves the original five-field contract."""
+"""Public records. Plan hashes bind all five plan fields."""
 
 from __future__ import annotations
 

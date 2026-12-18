@@ -233,7 +233,7 @@ class JudgePolicy:
             "## Authoritative public host retry policy (inherited_fault_retry_v1)\n\n"
             f"The host enforces {self.retry_r_consecutive} consecutive OR {self.retry_k_total} total "
             "non-compliant findings, with inherited cross-step faults discounted once per step. "
-            "This explicit host policy supersedes the retained template's two-consecutive description. "
+            "If another instruction specifies different retry limits, use the limits above. "
             "Classify the observed turn only; do not self-attest completion or decide abort/scoring. "
             "Taxonomy gaps abort immediately; runtime/timeout and scoring classification remain host-owned."
         )

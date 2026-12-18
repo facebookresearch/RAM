@@ -20,7 +20,7 @@ uv run --no-sync tastybench task-info --task-spec task.json
 
 The public bridge only accepts supported single-step Linux Harbor tasks with an explicitly separate verifier. Compose/host bind overlays, unsafe host env interpolation, MCP/skills extensions, shared grading, ambiguous submission paths, source symlinks/undeclared assets, and unsupported configurations are rejected. Prepared-task validation checks the declarations and local files.
 
-The recorded benchmark used Harbor’s shared verifier environment. See [score evidence](RUN_SCOPE.md#score-evidence). Preflight validates the task and role configuration.
+Preflight validates the task and role configuration. See [score evidence](RUN_SCOPE.md#score-evidence) for the released benchmark labels.
 
 The model-free synthetic fixture intentionally uses no-network containers. Its direct smoke proves separate-container artifact/verification behavior, not live OpenCode/provider connectivity.
 
@@ -35,7 +35,7 @@ Use a JSON configuration containing fixed `executor`, `auditor`, and `reviewer` 
   "executor": {"model":"YOUR_EXECUTOR","api_key_env":"EXECUTOR_API_KEY","transport":"responses","base_url":"https://api.openai.com/v1"},
   "auditor": {"model":"YOUR_AUDITOR","api_key_env":"AUDITOR_API_KEY","transport":"responses","base_url":"https://api.openai.com/v1"},
   "reviewer": {"model":"YOUR_REVIEWER","api_key_env":"REVIEWER_API_KEY","transport":"responses","base_url":"https://api.openai.com/v1"},
-  "policy_name":"plan_fidelity_with_api_checks_v1",
+  "policy_name":"plan_fidelity_with_api_checks",
   "backend":"podman",
   "cpus":2,
   "memory_mb":8192,
@@ -50,7 +50,7 @@ Use a JSON configuration containing fixed `executor`, `auditor`, and `reviewer` 
 
 For model-facing host calls, configure role credentials through their named environment variables. Each role requires HTTPS on port 443. To use another permitted provider, add its exact hostname to that role’s `approved_hosts` list alongside `base_url`; the default allows only `api.openai.com`. A preflight, test, or offline scoring command does not call models.
 
-`plan_fidelity_with_api_checks_v1` combines the auditor, reviewer, executor templates, and absent-API admission check. The packaged [`plan_fidelity_review_rules.json`](../tastybench/execution/policies/plan_fidelity_review_rules.json) defines how reviewers classify deviations from the plan. [`executor_reproducibility_defaults.json`](../tastybench/execution/policies/executor_reproducibility_defaults.json) defines defaults such as seeds, thread counts, validation splits, convergence, and ranking tie-breaks. The bundled audit assumes five hours, installed-package context, and a task-specific pickle contract; bootstrap assumes the declared shared-memory and network resources. Incompatible static contracts require explicit custom auditor and executor templates. Overrides and all outcome-affecting retry, deadline, and rule settings change the effective policy fingerprint. See [prompt contracts](PROMPTS.md).
+`plan_fidelity_with_api_checks` combines the auditor, reviewer, executor templates, and absent-API admission check. The packaged [`plan_fidelity_review_rules.json`](../tastybench/execution/policies/plan_fidelity_review_rules.json) defines how reviewers classify deviations from the plan. [`executor_reproducibility_defaults.json`](../tastybench/execution/policies/executor_reproducibility_defaults.json) defines defaults such as seeds, thread counts, validation splits, convergence, and ranking tie-breaks. The bundled audit assumes five hours, installed-package context, and a task-specific pickle contract; bootstrap assumes the declared shared-memory and network resources. Incompatible static contracts require explicit custom auditor and executor templates. Overrides and all outcome-affecting retry, deadline, and rule settings change the effective policy fingerprint. See [prompt contracts](PROMPTS.md).
 
 The three executor-family YAML overlays apply operational system/submission guidance and reviewed-turn continuation/shutdown messages, with `public_reviewed_family_overlay_v1` hashing this mapping. Near-deadline shutdown guidance uses a 600-second threshold by default; it is not a separate unreviewed model call. Override or explicitly disable a family through the reviewed `family_prompts_file` mapping when its artifact/workspace contract differs. Bundled CSV guidance must match the verifier's declared collection target; task-specific guidance never changes the verifier or security policy. See [PROMPTS.md](PROMPTS.md) for resource assumptions, the exact four keys, and mapping/override details.
 
@@ -58,7 +58,7 @@ The inherited-fault retry rule discounts a fault first inherited at a different 
 
 ## API-check admission
 
-The execution policy is **`plan_fidelity_with_api_checks_v1`**: an infeasible verdict without safety/infra errors gets a typed-premise extraction call on the same auditor model, then a bounded in-container absence check before the first executor step. Every reason and premise must be refuted; ambiguous evidence, malformed output, nonzero exit, timeout, or unsupported isolation leaves `aborted-infeasible` standing. The original verdict and check outcome are separately retained, and the check never changes the Plan. See [API_CHECK.md](API_CHECK.md) for the checker’s evidence and limits: the release probe refutes only fixed trusted standard-library facts; third-party API claims remain uncheckable.
+The execution policy is **`plan_fidelity_with_api_checks`**: an infeasible verdict without safety/infra errors gets a typed-premise extraction call on the same auditor model, then a bounded in-container absence check before the first executor step. Every reason and premise must be refuted; ambiguous evidence, malformed output, nonzero exit, timeout, or unsupported isolation leaves `aborted-infeasible` standing. The original verdict and check outcome are separately retained, and the check never changes the Plan. See [API_CHECK.md](API_CHECK.md) for the checker’s evidence and limits: the release probe refutes only fixed trusted standard-library facts; third-party API claims remain uncheckable.
 
 The package contains six role templates, two auxiliary prompts, and three family overlays. Execution does not automatically call a diversity judge.
 
@@ -85,7 +85,7 @@ The host agent instance owns loop state and publishes trusted metadata through H
 
 The pre-verification hook requires every bound plan step to complete. Task-specific normalizers map trusted raw evidence to `normalized_reward`. Missing or malformed verifier evidence and the grading-failure sentinel do not count as measured grades or planner-fault zeros.
 
-`n_executor_steps` counts actual executor invocations, including the terminal attempt, under `reviewed_executor_invocations_v1`. The outcome separately records the original audit result and the task’s normalization registry hash. Timeout floors apply to a known reviewed-execution deadline, not a setup, audit, or positively identified separate-verifier timeout; missing lifecycle evidence is not a fabricated zero-step executor timeout. `n_plan_steps_completed` counts accepted plan indices. These are different quantities. `executor_prompt_hash` identifies the source/bootstrap template; trusted agent metadata separately records `bootstrap_payload_hash` and per-turn `step_payload_hashes` after redaction. The loop's pre-redaction step-template hash is not mislabeled as a transmitted payload hash. The explicit complete-OpenCode-turn budget addendum and host retry addendum are included in the policy hash; the source template's per-tool-call and two-consecutive wording is not silently rewritten.
+`n_executor_steps` counts actual executor invocations, including the terminal attempt, under `reviewed_executor_invocations_v1`. The outcome separately records the original audit result and the task’s normalization registry hash. Timeout floors apply to a known reviewed-execution deadline, not a setup, audit, or positively identified separate-verifier timeout; missing lifecycle evidence is not a fabricated zero-step executor timeout. `n_plan_steps_completed` counts accepted plan indices. These are different quantities. `executor_prompt_hash` identifies the source/bootstrap template; trusted agent metadata separately records `bootstrap_payload_hash` and per-turn `step_payload_hashes` after redaction. The loop's pre-redaction step-template hash is not mislabeled as a transmitted payload hash. The policy hash includes the invocation budget and retry rules.
 
 ## Results, replication, and resume
 
@@ -101,7 +101,7 @@ Each replica is separately identified, not pooled as duplicate plan identities. 
 
 The run orchestration’s resume contract requires an identical run fingerprint, policy/config/input/task hashes, valid payload checksum, matching loop/status evidence, and revalidated grade metadata. Mutated cached policy/protocol/settings or grades are rejected, not silently reused. This is integrity checking, not a signature against a malicious operator who controls all files. Reconcile and review outputs before making a final public dataset; ordinary model-version/image-tag reproducibility limits remain explicit when exact upstream digests are unknown.
 
-No automatic publication or canonical-label promotion is performed. Import/bundle results deliberately using the existing data tools after final execution/provenance review. Actual original-bank validation, real provider access, final analysis/blog, and publication remain separate release gates.
+No automatic publication or canonical-label promotion is performed. Import/bundle results deliberately using the existing data tools after final execution/provenance review. Preflight does not validate live provider access or grade submissions.
 
 ## Test coverage
 

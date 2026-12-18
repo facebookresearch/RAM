@@ -1,6 +1,6 @@
 {
   "kind": "final_live_prompt_set",
-  "protocol": "final_v2",
+  "protocol": "tastybench_default",
   "templates": [
     {
       "file": "planner_generate_plan.md",
@@ -70,11 +70,12 @@
     },
     {
       "file": "diversity_judge_cluster_methods.md",
-      "source_kind": "run_prompt_snapshot",
       "source_sha256": "7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410",
-      "package_sha256": "7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410",
-      "sanitations": []
+      "package_sha256": "c64cca1d3563343919cf97858f297c8107c36efabb8f3ae61358e25212f9d661",
+      "sanitations": [
+        "Editorial changes to the title and rule descriptions; grouping rules and output schema are unchanged."
+      ]
     }
   ],
-  "scope": "Six final role Markdown templates plus API-check premise extraction and approach-diversity judging (eight Markdown resources), and three executor-family overlays. The diversity prompt preserves the observed judging snapshot; only pairwise-structured Task 1 selection is bundled for new calls."
+  "scope": "Six role templates, API-check premise extraction, the approach-diversity rubric, and three executor-family overlays."
 }

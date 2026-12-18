@@ -28,8 +28,8 @@ class ExecutionSettings(PublicRecord):
     executor: ProviderConfig
     auditor: ProviderConfig
     reviewer: ProviderConfig
-    policy_name: Literal["plan_fidelity_with_api_checks_v1"] = (
-        "plan_fidelity_with_api_checks_v1"
+    policy_name: Literal["plan_fidelity_with_api_checks"] = (
+        "plan_fidelity_with_api_checks"
     )
     taxonomy_file: str | None = None
     reviewer_prompt_file: str | None = None

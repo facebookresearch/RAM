@@ -135,7 +135,7 @@ Ground truth is execution-derived **normalized reward**. In the reported `pairwi
 | Auditor, executor, and reviewer | GPT-5.6 Sol, in three distinct roles with fixed prompts and decision rules |
 | Task 1 selectors | GPT-5.6 Sol, Muse Spark 1.2, Muse Spark 1.3, Muse Wonder, Opus 5.5, Kimi-K3.1-Pro |
 | Approach-diversity judges | GPT-5.6 Sol and Muse Wonder, in separate v3 judging passes |
-| Verifier | Task-specific grading code; the frozen research runs recorded Harbor shared mode |
+| Verifier | Task-specific grading code |
 
 Kimi K3 (`kimi_k3`) generated plans. The distinct Kimi-K3.1-Pro selector (`kimi_k31_pro`) ranked plans in the [reported comparison](TASK1_RESULTS.md). Its results on Kimi K3 plans are cross-model, not a same-model comparison.
 
@@ -158,7 +158,7 @@ Hit@1 measures how often the selector finds a winner. Picked reward describes ho
 
 ## 7. Complete-task evaluation population
 
-The [frozen bank](RUN_SCOPE.md) contains **93 tasks, 465 planner–task groups, and 2,325 generated plans**: five planners × five plans per task. The Task 1 and Task 2 reports use the same score labels. Each of the six Task 1 selectors ranked every group.
+The [released benchmark](RUN_SCOPE.md) contains **93 tasks, 465 planner–task groups, and 2,325 generated plans**: five planners × five plans per task. The Task 1 and Task 2 reports use the same score labels. Each of the six Task 1 selectors ranked every group.
 
 | Task family | Retained tasks | Planner–task groups | Generated plans | All-tied Task 1 groups |
 | --- | ---: | ---: | ---: | ---: |
@@ -173,7 +173,7 @@ On a standalone final bundle, selection and scoring use the same **complete-task
 
 This complete-task intersection puts planner arms on the same problem population. Report partial-coverage tasks (group B) and zero-coverage tasks (group C) separately. Do not confuse these coverage groups with **MLE-bench Low/Medium/High complexity tiers**. Reports form Group A from the declared bundle: each retained task must contain all planner arms present in its family’s plan inventory and scores for all five generated ideas (IDs 0–4) from each arm. Reports disclose the source and included task counts, the excluded IDs, and source evidence counts. Frozen references bind the exact scored task set. Record exclusions, denominators, and known selection bias of the complete subset.
 
-## 8. Verify the frozen evidence
+## 8. Replay the benchmark results
 
 Both benchmark-table replays use the same recorded labels. The scored bank distinguishes [measured rewards, status-assigned floors, and confirmed submission-fault floors](RUN_SCOPE.md#score-evidence). The download-based replay checks file checksums and Plan bindings and recomputes the tables from saved labels; it does not regrade submissions or derive normalization references.
 

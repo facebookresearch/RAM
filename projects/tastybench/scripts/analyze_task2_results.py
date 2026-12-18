@@ -3,7 +3,7 @@
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
 
-"""Replay the saved final Group A Task 2 normalized-reward research scores offline.
+"""Analyze saved Task 2 normalized rewards offline.
 
 This audit compares saved metrics against their normalized outcome evidence. It does
 not rerun execution. Only sanitized family/planner aggregates are emitted.
@@ -519,7 +519,7 @@ def _family(inputs, folder, canonical, n_tasks):
             run_trial = folder / relative
             _need(
                 not run_trial.exists() and run_trial.resolve() == run_trial,
-                "unexpected trial in a fleet-only research snapshot",
+                "unexpected trial file in the fleet-only input",
             )
             inputs.absent.add(run_trial)
             trial = inputs.read(canonical / relative, bank + "/trials")
@@ -682,7 +682,7 @@ def _analyze(run_dir, bank):
         ).hexdigest(),
         "limitations": [
             "Cached arithmetic only; normalized values are reconciled to the bank, not independently derived from grading registries.",
-            "The research snapshot uses its fleet fallback; canonical terminal trial documents were checked separately. Fleet and trial timestamp windows describe different layers and are counted, not assumed identical.",
+            "Fleet and terminal-trial timestamps describe different events and are reported separately.",
             "Lexical diversity is mean pairwise Euclidean distance of L2-normalized word-trigram count vectors, not judge-partition approach diversity.",
             "This replay checks saved score labels and evidence categories; it does not certify a new run, uncertainty estimates, or complete execution provenance.",
         ],
@@ -740,9 +740,7 @@ def render(report, output):
             fig.legend(
                 handles, labels, loc="outside lower center", ncols=5, frameon=False
             )
-            fig.suptitle(
-                "Task 2 · Saved final Group A · Equal task weight within each family"
-            )
+            fig.suptitle("Task 2 · Equal task weight within each benchmark family")
             fig.savefig(output / "task2_results.png", dpi=180)
             svg = output / "task2_results.svg"
             fig.savefig(svg, metadata={"Date": None})

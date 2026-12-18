@@ -38,7 +38,7 @@ def test_exact_final_prompt_roster():
         name + ".md" for name in expected
     }
     assert not files("tastybench").joinpath("reference_prompts").is_dir()
-    assert FINAL_PROMPT_SET == "final_v2"
+    assert FINAL_PROMPT_SET == "tastybench_default"
     for name in expected:
         assert load_prompt(name).strip()
 
@@ -46,30 +46,16 @@ def test_exact_final_prompt_roster():
 @pytest.mark.parametrize(
     "name",
     [
+        "",
         "planner_generation",
-        "planner_auditor",
-        "reviewer_step",
-        "executor_public_v1",
-        "selector_top1_bare",
+        "unsupported_prompt",
+        "planner_generate_plan.md",
         "../planner_generate_plan",
-        "planner_generation_v2",
-        "planner_auditor_v2",
-        "auditor_premises",
-        "executor_bootstrap",
-        "executor_step_msg",
-        "reviewer_step_v2",
-        "selector_pairwise_structured_v2",
-        "approach_diversity_v3",
-        "public_task_generation_v1",
-        "selector_top1_bare_v2",
-        "selector_top1_structured_v2",
-        "selector_listwise_bare_v2",
-        "selector_listwise_structured_v2",
-        "selector_pairwise_bare_v2",
+        "/planner_generate_plan",
     ],
 )
-def test_retired_or_unsafe_prompt_names_rejected(name):
-    with pytest.raises(ValueError, match="retired"):
+def test_unsupported_or_unsafe_prompt_names_rejected(name):
+    with pytest.raises(ValueError, match="unknown prompt name"):
         load_prompt(name)
 
 

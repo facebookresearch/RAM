@@ -24,7 +24,7 @@ from tastybench.prompts import load_prompt
 
 
 @pytest.mark.parametrize(
-    "unknown", ["", "unsupported-policy", "plan_fidelity_with_api_checks_v1+custom"]
+    "unknown", ["", "unsupported-policy", "plan_fidelity_with_api_checks+custom"]
 )
 def test_unknown_execution_policy_names_are_rejected(inputs, unknown):
     values = inputs.settings.model_dump(mode="json")
@@ -37,9 +37,7 @@ def test_unknown_execution_policy_names_are_rejected(inputs, unknown):
 
 def test_final_policy_loads_only_live_source_templates(inputs):
     policy = resolve_policy(inputs.settings)
-    assert (
-        policy.name == inputs.settings.policy_name == "plan_fidelity_with_api_checks_v1"
-    )
+    assert policy.name == inputs.settings.policy_name == "plan_fidelity_with_api_checks"
     assert (policy.retry_r_consecutive, policy.retry_k_total) == (4, 12)
     assert policy.auditor_template == load_prompt("auditor_screen_plan")
     assert policy.reviewer_template == load_prompt("reviewer_check_step_fidelity")
@@ -205,8 +203,7 @@ def test_incompatible_task_requires_explicit_complete_custom_files(inputs, tmp_p
     inputs.settings.executor_prompt_file = str(executor)
     validate_final_execution(inputs)
     assert (
-        resolve_policy(inputs.settings).name
-        == "plan_fidelity_with_api_checks_v1+custom"
+        resolve_policy(inputs.settings).name == "plan_fidelity_with_api_checks+custom"
     )
     result, _ = run(inputs, [])
     assert result.status == "completed"

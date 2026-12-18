@@ -28,7 +28,7 @@ The aggregate JSON records the selection definition/hash, source and excluded co
 - **Per-task cells:** five plans per planner/task, so feasibility has 20-point resolution. The heatmap enumerates all **93 selected tasks and five planners**, not a relevance-sampled subset.
 - **MLE complexity:** pinned upstream tiers; retained tiers are **Low 21 / Medium 32 / High 9**, totaling 62 tasks and 1,550 plans.
 
-The audit manifests identify GPT-5.6 Sol and the source prompt ID `planner_auditor_v2`, packaged as [`auditor_screen_plan.md`](../tastybench/prompt_templates/auditor_screen_plan.md). Safety flags cover signals such as a plan requesting hidden evaluation data or attempting to manipulate the grader. They block admission separately from feasibility. The auditor records underspecified decisions as advisory evidence. The analysis uses those recorded judgments without rerunning admission or feasibility checks. Independent enumeration matched the identity, hashes, and retained-plan aggregates.
+GPT-5.6 Sol audited the plans using the [feasibility and safety rubric](../tastybench/prompt_templates/auditor_screen_plan.md). Safety flags cover signals such as a plan requesting hidden evaluation data or attempting to manipulate the grader. They block admission separately from feasibility. The auditor records underspecified decisions as advisory evidence. The analysis uses those recorded judgments without rerunning admission or feasibility checks. Independent enumeration matched the identity, hashes, and retained-plan aggregates.
 
 ## Recomputed observations
 

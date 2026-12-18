@@ -1,6 +1,6 @@
 # Using TastyBench
 
-This guide is for users and agents running the standalone package from a RAM checkout. Run commands from `projects/tastybench`. Start with the [README](README.md) for benchmark tasks, metrics, and examples. You do not need private infrastructure or model credentials to score local data or replay saved results.
+This guide is for users and agents running the standalone package from a RAM checkout. Run commands from `projects/tastybench`. Start with the [README](README.md) for benchmark tasks, metrics, and examples. You do not need model credentials to score local data or replay saved results.
 
 ## Quick start: run both tasks without model calls
 

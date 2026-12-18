@@ -35,14 +35,12 @@ FINAL_PROMPT_NAMES = frozenset(
         "selector_compare_plan_pair",
     }
 )
-FINAL_PROMPT_SET = "final_v2"
+FINAL_PROMPT_SET = "tastybench_default"
 
 
 def load_prompt(name: str) -> str:
     if name not in FINAL_PROMPT_NAMES:
-        raise ValueError(
-            "unknown or retired prompt name; only final live prompts are available"
-        )
+        raise ValueError("unknown prompt name; use a packaged prompt")
     return (
         files("tastybench")
         .joinpath("prompt_templates", name + ".md")

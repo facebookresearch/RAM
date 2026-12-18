@@ -89,9 +89,7 @@ def envelope(result, *, output=None):
 
 def test_new_default_policy_binds_prompt_checker_and_security(inputs):
     policy = resolve_policy(inputs.settings)
-    assert (
-        inputs.settings.policy_name == policy.name == "plan_fidelity_with_api_checks_v1"
-    )
+    assert inputs.settings.policy_name == policy.name == "plan_fidelity_with_api_checks"
     assert policy.api_check is True
     assert policy.checker_source_hash == checker_hash()
     assert policy.premises_template
@@ -106,7 +104,7 @@ def test_new_default_policy_binds_prompt_checker_and_security(inputs):
         != policy.hash()
     )
     values = inputs.settings.model_dump(mode="json")
-    values["policy_name"] = "final_v2"
+    values["policy_name"] = "tastybench_default"
     with pytest.raises(ValueError):
         ExecutionSettings.model_validate_json(json.dumps(values))
 

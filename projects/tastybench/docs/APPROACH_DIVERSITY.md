@@ -1,4 +1,4 @@
-# Approach diversity: metric, snapshot, and Task 2 joins
+# Approach diversity: metric, coverage, and Task 2 joins
 
 ## Definition
 
@@ -16,17 +16,17 @@ Lexical method diversity (`diversity_of_n`) measures wording using mean pairwise
 
 ## Judging contract and limitations
 
-The packaged `diversity_judge_cluster_methods.md` defines the grouping granularity and response schema for the saved `approach_diversity_v3` protocol. Its observed SHA256 is `7105cb8b86f2886c45eff0a04fb77964b38a8160c4892fc2acde509f6e89c410`; that identifies the file, not the bytes used for every saved request.
+The [approach-diversity rubric](../tastybench/prompt_templates/diversity_judge_cluster_methods.md) defines how to group ideas and how to represent the result. The release includes the resulting approach counts, not the exact model requests.
 
 The judge receives each idea's **`proposed_method`**, not its full step list, execution logs, or outcome labels. The rubric treats hyperparameters, loss changes, and fixed transforms of shared inputs as tuning. A new input modality, a change to the formulation, or a change in model family can justify a split. For ensembles, compare the set of model families, not the number of members or their weights. A successful partition records its justifying `split_axes`: empty for a single cluster and nonempty otherwise.
 
-The inspected source resolves task instruction when possible and otherwise supplies the first idea's `problem_statement` explicitly marked as the author's restatement. Thus task context is not guaranteed to be the original benchmark instruction. The rubric separates an underspecified idea only when it cannot be placed on any of its three axes. These are model-dependent method judgments, not an objective taxonomy or a quality guarantee.
+The judge receives the task instruction when available. Otherwise, it receives the first idea’s `problem_statement`, explicitly marked as the author’s restatement. The rubric separates an underspecified idea only when it cannot be placed on any of its three axes. These are model-dependent method judgments, not an objective taxonomy or a quality guarantee.
 
-The prompt asks for labels of at most eight words; the source parser does not itself enforce that word limit. All labels in the supplied snapshot meet it. Labels remain free text regardless.
+The prompt asks for labels of at most eight words; the source parser does not itself enforce that word limit. All labels in the evaluated groups meet that limit. Labels remain free text regardless.
 
-The saved records are normalized source outputs: the original parser coerces index and label types. A strict offline importer can validate the stored partition, not retroactively certify the original raw judge reply or its parsing.
+An offline importer validates the stored partition. The raw judge replies are not included.
 
-## Saved snapshot and population
+## Benchmark coverage
 
 GPT-5.6 Sol and Muse Wonder each judged the same 93-task benchmark bank in separate v3 passes. The plotted results and annotations use the GPT-5.6 Sol pass; counts below are for one pass, not pooled across judges:
 
@@ -55,13 +55,13 @@ The [Muse Wonder aggregate and matched count-agreement evidence](../assets/appro
 
 A successful group must contain a valid partition of **positions** `0..N-1`: nonempty clusters, every position once, no missing, repeated, non-integer, Boolean, or out-of-range members. Labels align with the cluster order. `judged_indices` contains the actual idea IDs in presentation order and must be unique.
 
-`clusters` refers to positions in `judged_indices`, not directly to idea IDs. If `judged_indices=[1,3,7]` and `clusters=[[0,2],[1]]`, ideas 1 and 7 map to cluster 0, and idea 3 maps to cluster 1. This remapping is mandatory even though the supplied snapshot uses `[0,1,2,3,4]` throughout.
+`clusters` refers to positions in `judged_indices`, not directly to idea IDs. If `judged_indices=[1,3,7]` and `clusters=[[0,2],[1]]`, ideas 1 and 7 map to cluster 0, and idea 3 maps to cluster 1. This remapping is mandatory even though all evaluated groups use `[0,1,2,3,4]` throughout.
 
 `per_idea` must be the exact, duplicate-free expansion of successful partitions, with matching `cluster_index` and `cluster_label`. Recompute `K`, `K/N`, per-planner means, one-approach/all-distinct percentages, and family means from validated groups; do not trust supplied aggregate fields alone. Retain unsuccessful groups in coverage diagnostics and distinguish nominal, actually judged, and annotated candidate counts.
 
 ## Join contract for Task 2
 
-The source row key is `(planner_slot, task_id, idea_index)` within one family file. Attach the independently validated family and join on **`(family, planner_slot, task_id, idea_index)`** to the **same snapshot's** Task 2 fleet population. Include judge identity, prompt version, and snapshot/file hashes in the annotation namespace; a different judge/pass is not the same annotation layer.
+The source row key is `(planner_slot, task_id, idea_index)` within one family file. Attach the independently validated family and join on **`(family, planner_slot, task_id, idea_index)`** to the corresponding Task 2 population. Include judge identity, prompt version, and input file hashes in the annotation namespace; a different judge/pass is not the same annotation layer.
 
 - Require unique keys and an exact annotation-to-successfully-judged-idea match; report missing/extra keys rather than dropping rows.
 - Check the full diversity group/task/planner/candidate population against the fleet before joining.
@@ -71,7 +71,7 @@ The source row key is `(planner_slot, task_id, idea_index)` within one family fi
 
 A matching string is not a shared category: two clusters with identical labels remain two clusters if the partition says so. Do not deduplicate or count approach classes by unique label text.
 
-Named-file import also checks that the declared run directory matches the selected family snapshot and that the saved timestamp is timezone-qualified. Contradictory metadata must be rejected rather than silently joined; relocation, if supported, is an explicit recorded mode, not inferred proof of content binding.
+Named-file import also checks that the declared run directory matches the selected benchmark family and that the saved timestamp is timezone-qualified. Contradictory metadata must be rejected rather than silently joined; relocation, if supported, is an explicit recorded mode, not inferred proof of content binding.
 
 The saved diversity files contain no judged-Plan hash or per-call rendered-prompt hash. Their identity join cannot certify that the exact Task 2 Plan content was what the judge saw. Observed prompt/file hashes are recorded without inventing judge-input provenance. Keep this **identity-only binding** limitation explicit in cached reproduction or release metadata.
 
@@ -79,7 +79,7 @@ No Task 2 performance-versus-diversity claim is inferred here. Such analysis nee
 
 ## Recompute saved results without judge calls
 
-From `projects/tastybench`, point at the permitted saved three-family run and use a new output directory outside all inputs:
+To replay the released approach counts, follow the [Task 2 replay instructions](../README.md#reproduce-task-2-scores). To analyze your own matching three-family annotations, run the following from `projects/tastybench` with a new output directory outside your inputs:
 
 ```bash
 uv sync --frozen --extra dev --extra analysis
@@ -91,7 +91,7 @@ uv run --no-sync python scripts/analyze_diversity_results.py \
 
 To verify the Muse Wonder summary, run the same command into a different output directory with `--judge muse_wonder --compare-judge gpt_5_6_sol`. Agreement requires both judges to cover the same fully judged groups and idea identities.
 
-The adapter reads each judge’s untagged `score_approach_diversity__<judge>__approach_diversity_v3.json` in each family. The packaged prompt is the default; an explicit `--prompt` selects another observed file for fingerprinting, not a new judge call. The adapter requires each source's declared `run_dir` to match its actual selected family directory and a timezone-qualified timestamp. It does not silently relocate or relabel raw score files.
+The adapter reads each judge’s `score_approach_diversity__<judge>__approach_diversity_v3.json` in each family. Use `--prompt` to identify the rubric for your annotations if it differs from the packaged one. This checks file identity; it does not call a judge. The adapter requires each source's declared `run_dir` to match its actual selected family directory and a timezone-qualified timestamp. It does not silently relocate or relabel raw score files.
 
 The output contains `approach_diversity_summary.json`, a mean-K plot pair, and a **raw group-count** plot pair (`approach_diversity_distribution.png/.svg`): K=1–5, successful group counts, source-model colors, MLGym/AIRS/MLE/Pooled panels. Pooled bins sum the same family groups, not independent replicas. No free-text labels or rationales are exported by default.
 
@@ -101,4 +101,4 @@ Append **`--annotations-output`** only to explicitly write `approach_diversity_a
 
 The offline adapter emits validated aggregate metrics and figures without raw rationales, provider errors, private paths, or free-text labels. Per-idea annotation export is separately opt-in and retains labels as untrusted descriptive data with their group-local namespace and binding caveat. It does not mutate source files, re-judge ideas, read trial logs, or call a model.
 
-See [RUN_SCOPE.md](RUN_SCOPE.md) for active task exclusions, [METHODS_normalization_and_scoring.md](METHODS_normalization_and_scoring.md) for Task 2 reward metrics, and [DATA_FORMAT.md](DATA_FORMAT.md) for frozen identity/provenance requirements.
+See [RUN_SCOPE.md](RUN_SCOPE.md) for active task exclusions, [METHODS_normalization_and_scoring.md](METHODS_normalization_and_scoring.md) for Task 2 reward metrics, and [DATA_FORMAT.md](DATA_FORMAT.md) for format and identity requirements.

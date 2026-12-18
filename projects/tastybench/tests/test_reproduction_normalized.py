@@ -105,7 +105,7 @@ def test_fixture_population_and_expectations_do_not_call_the_evaluator(monkeypat
 )
 def test_reference_semantic_discriminators_are_strict(frozen, field):
     reference = frozen[2]
-    reference[field] = "retired-or-wrong"
+    reference[field] = "unsupported-or-wrong"
     with pytest.raises(ValueError, match="reference schema"):
         run(frozen, reference=reseal(reference))
 
