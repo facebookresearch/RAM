@@ -48,22 +48,18 @@ published: true
 
 **[Benchmark on Hugging Face: `facebook/TastyBench`](https://huggingface.co/datasets/facebook/TastyBench)**
 
-### Motivation
 
-An AI model can produce a research proposal that sounds plausible, explains a method clearly, and promises a useful improvement, but doesn't actaully work --- an idea proposal is an intermediate artifact. Implementation actually tests those promises, and ultimately evaluates real success. End-to-end research from ideation to execution exposes missing decisions, unrealistic compute assumptions, or disappointing performance on the target metric.
-
-### Our contribution
 
 We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** (task 1) and **generate** (task 2) research ideas through their end-to-end implemented outcomes.  A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
 
-Our main findings:
+Our main contributions:
+- We find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance. 
+- Further, generating a standout idea amongst multiple attempts is currently lacking -- idea diversity matters, and current models often explore variants of the same method.
+- The TastyBench pipeline can measure research ideas on underlying tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
 
-- Even strong models struggled to pick the most promising ideas; several picked a winner about as often as a random pick would.
-- Generating a standout idea and generating a consistently strong batch are different. Five proposals also often explore variants of the same method.
+We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes 2,325 scored plans across 93 tasks in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
-The TastyBench pipeline can evaluate idea generation on different research benchmarks. We use AIRS-Bench, MLGym, and MLE-bench here, and the task bank can evolve as models improve.
 
-We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes **2,325 scored plans across 93 tasks** in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
 
 <!--
@@ -87,12 +83,12 @@ Our main contributions are:
 <a id="fig-headline-results"></a>
 
 <div class="tb-figure">
-  <a href="tastybench-headline-results.png"><img src="tastybench-headline-results.png" alt="Two bar charts ranking models by task-weighted performance. For selection, Opus 5.5 leads at 48.0% Hit@1, Kimi-K3.1-Pro reaches 42.6%, and a random pick scores 40.8%. For generation, Kimi K3 leads at 0.489 mean best-of-five normalized reward." width="1800" height="520" /></a>
+  <a href="tastybench-main-results.png"><img src="tastybench-main-results.png" alt="Two bar charts ranking models by task-weighted performance. For selection, Opus 5.5 leads at 48.0% Hit@1, Kimi-K3.1-Pro reaches 42.6%, and a random pick scores 40.8%. For generation, Kimi K3 leads at 0.489 mean best-of-five normalized reward." width="1800" height="520" /></a>
 </div>
 
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
-_Figure 1. **Evaluating models on idea selection (left) and idea generation (right).** We weight each task equally across three prompt sources: AIRS-Bench, MLGym, and MLE-bench. Left: how often a selector picked a highest-scoring plan (Hit@1). The dashed line shows how often a random pick would hit; any plan tied for best counts. Right: the average reward of each planner’s best plan out of five._
+_Figure 1. **TastyBench: Evaluating models on idea selection (left) and idea generation (right).** We weight 93 tasks equally across three prompt sources: AIRS-Bench, MLGym, and MLE-bench. Left: how often a selector picked a highest-scoring idea (Hit@1). The dashed line shows how often a random pick would hit; any idea tied for best counts. Right: the average reward of each planner’s best idea out of five._
 
 <!--
 <a id="fig-pipeline"></a>
@@ -109,20 +105,30 @@ _Figure 1. **From ideas to outcomes.** Task 1 ranks plans against saved executio
 
 ## TastyBench
 
-### Evaluating a concrete idea
+### Motivation
+
+An AI model can produce a research proposal that sounds plausible, explains a method clearly, and promises a useful improvement, but doesn't actually work. Implementation actually tests those promises, and ultimately evaluates real success. End-to-end research from ideation to execution exposes missing decisions, unrealistic compute assumptions, or disappointing performance on the target metric.
+
+
+### Evaluating a concrete idea end-to-end
+
+We thus aim to develop a benchmark that evaluates ideas end-to-end via their implemented outcomes.
 
 In our setting, we define an ``idea'' as a proposed method to solve a given research problem, together with a concrete implementation plan.
 This allows ideas to be concrete enough to provide meaningful evaluation compared to other ideas. For example, “use an ensemble” leaves open which models to train, how to combine them, and how to choose the ensemble within the compute budget. A poor choice can sink a promising idea. Conversely, if the execution can switch to a different method when the ensemble runs into trouble, a strong result may come from that pivot rather than from the original idea.
 
+<!--
 A detailed plan pins down the choices that matter for testing the method. It gives the executor room to solve routine engineering problems, while giving the reviewer a concrete basis for catching changes that alter the experiment. The resulting score describes how the proposed method performed **as implemented from that plan**, under the TastyBench’s stated constraints (e.g. running time).
-
+-->
 
 We evaluate each idea by implementing it under the same conditions for every planner. Each planner sees a research problem, an execution environment, and a target metric, and emits a method with ordered steps. The same auditor, executor, reviewer, resource budget, and grading protocol are then applied across planners.
 
 A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise (which we measure).
 
 
-We evaluate in two setting which answer two questions: can a model recognize the better ideas in a set, and can it generate better ideas itself?
+We evaluate in two setting which answer two questions: 
+- can a model recognize the better ideas in a set?, and
+- can it generate better ideas itself?
 <!--
 TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
 -->
@@ -153,7 +159,7 @@ For **execution quality**, **mean best-of-five normalized reward** measures how 
 **Lexical method diversity** measures differences in wording; **judged approach diversity** counts the distinct approaches a judge sees among the five proposed methods (`K/5`), without looking at rewards. A numerical baseline for generation requires a reference planner or idea-sampling pool. The reward statistics, lexical distance, and `K/5` for a fixed partition are invariant to reordering the same ideas.
 </details>
 
-The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Another could choose well among existing plans without generating equally strong ones. Evaluating both makes that distinction clear.
+The two tasks measure different abilities. A model could generate an excellent plan occasionally but struggle to select it from alternatives. Alternatively, it could choose well among existing plans without generating strong ones. Evaluating both makes that distinction clear.
 
 
 
@@ -241,12 +247,13 @@ We evaluate six idea selectors on the same 465 planner–task groups.
 | GPT-5.6 Sol | 35.3% | 61.4% | 41.3% | 43.2% |
 | Muse Wonder | 35.3% | 61.4% | 41.0% | 43.0% |
 | Kimi-K3.1-Pro | 34.1% | 58.6% | 41.3% | 42.6% |
-| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% | 39.6% |
 | Muse Spark 1.3 | 28.2% | 60.0% | 41.9% | 42.2% |
+| Muse Spark 1.2 | 29.4% | 54.3% | 39.0% | 39.6% |
 | Random pick (ties count) | 25.4% | 58.3% | 41.1% | 40.8% |
 
 Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried.
-Kimi-K3.1-Pro reached **42.6% Hit@1** across all groups, compared with **40.8%** for a random pick, and was close to chance on both MLGym and MLE-bench. Its pooled Kendall’s τ-b was **0.057 on AIRS-Bench**, **0.035 on MLGym**, and **0.046 on MLE-bench**; all-tied groups are excluded from this metric.
+Several models did considerably worse, with results close or below a random picker on some of the tasks.
+E.g., Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench, while Kimi-K3.1-Pro is close to chance. 
 
 <details markdown="1">
 <summary>Further Detailed results for MLE-Bench</summary>
@@ -273,19 +280,21 @@ The MLE-bench panels show how often selectors find a winner, how much reward the
 ## Task 2: generating good ideas
 
 In this task we evaluate the ability of models to generate good ideas (plans).
-First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission.
+First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. Perforamnce averages include assigned zeros.
 
 **Mean best-of-five normalized reward** on the final set:
 
-| Planner | AIRS-Bench (17 tasks) | MLGym (14 tasks) | MLE-bench (62 tasks) | Overall (93 tasks) |
+| Planner | AIRS-Bench | MLGym | MLE-bench | Overall (93 tasks) |
 | --- | ---: | ---: | ---: | ---: |
-| Muse Wonder | 0.635 | 0.232 | 0.453 | 0.453 |
 | Kimi K3 | 0.632 | 0.391 | 0.472 | 0.489 |
-| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 | 0.429 |
 | GPT-5.6 Sol | 0.560 | 0.341 | 0.464 | 0.463 |
+| Muse Wonder | 0.635 | 0.232 | 0.453 | 0.453 |
+| Muse Spark 1.3 | 0.619 | 0.276 | 0.411 | 0.429 |
 | Muse Spark 1.2 | 0.542 | 0.241 | 0.321 | 0.349 |
 
-These averages include assigned zeros. Kimi K3 leads GPT-5.6 Sol on MLE-bench best-of-five, while GPT-5.6 Sol has the higher mean-of-five.
+Kimi K3 leads GPT-5.6 Sol on this best-of-five metric, meaning it can produce a better idea if given fives chances compared to other models. 
+
+However, if we measure other metrics, such as mean-of-five, in that case GPT-5.6 Sol can sometimes perform better e.g. on MLE-Bench:
 
 <div class="tb-figure">
   <a href="fig10_task2_results.png"><img src="fig10_task2_results.png" alt="Three bar charts comparing best-of-five reward, mean-of-five reward, and within-batch reward spread for five planners across MLGym, AIRS-Bench, and MLE-bench" width="2160" height="625" /></a>
@@ -295,16 +304,16 @@ _Figure 4. **Task 2 results across 93 tasks.** Left to right: best-of-five norma
 
 Figure 4 shows where the planners’ strongest ideas, typical ideas, and variation tell different stories:
 
-- **Best-of-five reward:** Kimi K3 led on MLGym (**0.391**). The top two were much closer on AIRS-Bench (Muse Wonder and Kimi K3) and MLE-bench (Kimi K3 and GPT-5.6 Sol).
-- **Mean-of-five reward:** On MLE-bench, GPT-5.6 Sol led on mean-of-five (**0.310**) even though Kimi K3 led on best-of-five. On AIRS-Bench, Muse Spark 1.2 had the lowest best-of-five (**0.542**) but the second-highest mean-of-five (**0.410**).
-- **Within-group reward spread:** Kimi K3 had the widest spread in all three families: its five ideas differed most in execution reward on the same task. Muse Wonder combined the highest mean reward with a smaller spread than Kimi on AIRS-Bench, showing that strong batches can also be more consistent.
-
-We also measured **lexical diversity** separately from execution reward. Scores clustered between **1.372 and 1.402** out of a maximum of **√2 ≈ 1.414**, even where rewards differed substantially. The method descriptions were widely separated by word trigrams across the board; the approach-diversity analysis below groups ideas by method.
+- **Within-group reward spread:** Kimi K3 had the widest spread of ideas in all three families: its five ideas differed most in execution reward on the same task. This spread helps it be better at the best of five metric.
+- **Best-of-five reward:** Kimi K3 led on MLGym (0.391). The top two were much closer on AIRS-Bench (Muse Wonder and Kimi K3) and MLE-bench (Kimi K3 and GPT-5.6 Sol).
+- **Mean-of-five reward:** On MLE-bench, GPT-5.6 Sol led on mean-of-five (0.310) even though Kimi K3 led on best-of-five. On AIRS-Bench, Muse Spark 1.2 had the lowest best-of-five (0.542) but the second-highest mean-of-five (0.410).
 
 <a id="mle-bench-by-task-difficulty"></a>
 
 <details markdown="1">
 <summary>Further details: MLE-bench by task difficulty</summary>
+
+We also measured **lexical diversity** separately from execution reward. Scores clustered between **1.372 and 1.402** out of a maximum of **√2 ≈ 1.414**, even where rewards differed substantially. The method descriptions were widely separated by word trigrams across the board; the approach-diversity analysis below groups ideas by method.
 
 The retained MLE-bench tasks split into **21 Low, 32 Medium, and 9 High** using the [upstream difficulty tiers](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/PLAN_ANALYSIS.md#metric-definition-lock). The table averages Task 1 over the same six selectors and five source planners in each tier, and Task 2 over the same five planners. These are descriptive comparisons of different task sets.
 
