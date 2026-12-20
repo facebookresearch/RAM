@@ -50,12 +50,12 @@ published: true
 
 
 
-We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** (task 1) and **generate** (task 2) research ideas through their end-to-end implemented outcomes.  A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
+We introduce **TastyBench**, a benchmark for evaluating AI models' ability to **select** (task 1) and **generate** (task 2) **research ideas through their end-to-end implemented outcomes**.  A planner (to be evaluated) receives a research problem, an execution environment, and a target metric, then proposes a method and writes an ordered implementation plan (i.e., idea generation). A *fixed* pipeline independent of the idea generator implements the plan, and task-specific code grades the resulting submission. The benchmark thus follows a core workflow in AI research: propose a method, run it within a budget, and measure how well it performs.
 
 Our main contributions:
-- We find that even strong LLMs still struggle to pick the most promising ideas reliably, with some models close to chance. 
-- Further, generating a standout idea amongst multiple attempts is currently lacking -- idea diversity matters, and current models often explore variants of the same method.
-- The TastyBench pipeline can measure research ideas on underlying tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and can hence be updated to remain challenging to frontier models.
+- We find that **even strong LLMs still struggle to pick the most promising ideas reliably**, with some models close to chance.
+- Further, **generating a standout idea amongst multiple attempts is currently lacking** -- idea diversity matters, and current models often explore variants of the same method.
+- The TastyBench pipeline can measure research ideas on underlying tasks of choice (e.g., AIRS-Bench, MLGym, and MLE-bench) -- and hence **our method can  be updated to remain challenging to frontier models**.
 
 We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes 2,325 scored plans across 93 tasks in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
@@ -86,9 +86,15 @@ Our main contributions are:
   <a href="tastybench-main-results.png"><img src="tastybench-main-results.png" alt="Two bar charts ranking models by task-weighted performance. For selection, Opus 5.5 leads at 48.0% Hit@1, Kimi-K3.1-Pro reaches 42.6%, and a random pick scores 40.8%. For generation, Kimi K3 leads at 0.489 mean best-of-five normalized reward." width="1800" height="520" /></a>
 </div>
 
+
+
 <p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
 
+
 _Figure 1. **TastyBench: Evaluating models on idea selection (left) and idea generation (right).** We weight 93 tasks equally across three prompt sources: AIRS-Bench, MLGym, and MLE-bench. Left: how often a selector picked a highest-scoring idea (Hit@1). The dashed line shows how often a random pick would hit; any idea tied for best counts. Right: the average reward of each planner’s best idea out of five._
+<!--
+_**TastyBench: Evaluating models on idea selection (left) and idea generation (right).** We weight 93 tasks equally across three prompt sources: AIRS-Bench, MLGym, and MLE-bench. Left: how often a selector picked a highest-scoring idea (Hit@1). The dashed line shows how often a random pick would hit; any idea tied for best counts. Right: the average reward of each planner’s best idea out of five._
+-->
 
 <!--
 <a id="fig-pipeline"></a>
@@ -127,7 +133,7 @@ A shared implementation protocol gives each planner the same resources and the s
 
 
 We evaluate in two setting which answer two questions: 
-- can a model recognize the better ideas in a set?, and
+- can a model recognize the better ideas in a set?
 - can it generate better ideas itself?
 <!--
 TastyBench makes each question an explicit evaluation task and connects both to the same execution-derived evidence.
