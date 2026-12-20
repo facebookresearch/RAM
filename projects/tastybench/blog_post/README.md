@@ -375,9 +375,9 @@ Across planner batches, one-approach groups account for **32.9% on AIRS-Bench**,
 The judge groups ideas using their `proposed_method` text alone, with task context. Task context may be the first idea's explicitly marked restatement when the original instruction is unavailable. The rubric gives an underspecified method its own cluster only if it is too vague to place on any of the three axes. The headline plots use a single judge, including judgments on its own planner arm. [Muse Wonder’s independent pass](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/assets/approach_diversity_muse_wonder_summary.json) produced the same number of clusters on **394 of 465 groups (84.7%)** and was within one cluster on **454 of 465 (97.6%)**. Cohen’s κ was **0.706** (unweighted) and **0.809** (quadratic-weighted). These statistics compare counts; comparing cluster membership requires comparing the partitions. Self-judging, interpretation, and ordering effects remain possible sources of variation.
 </details>
 
-## Analysis of the generated plans
+### Analysis of the implementations of the ideas
 
-### Feasibility is high, but varies across planners and tasks
+First, when the plans (ideas) are implemented, we find that their feasibility is generally high, but varies across planners and tasks.
 
 <a id="fig-feasibility"></a>
 
@@ -391,7 +391,7 @@ _Figure 7. **Comparing audit pass rates across planners.** Each bar shows the pe
 
 GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
 
-Across the final bank, **342/350 MLGym plans (97.7%)**, **386/425 AIRS-Bench plans (90.8%)**, and **1,337/1,550 MLE-bench plans (86.3%)** passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
+Across the whole set, 342/350 MLGym plans (97.7%), 386/425 AIRS-Bench plans (90.8%), and 1,337/1,550 MLE-bench plans (86.3%) passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
 
 ### Plans become larger across families — with important exceptions
 
