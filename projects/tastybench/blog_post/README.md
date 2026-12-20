@@ -346,19 +346,23 @@ The retained MLE-bench tasks split into **21 Low, 32 Medium, and 9 High** using 
 
 </details>
 
-## Approach diversity: how many distinct methods do five ideas contain?
+### Approach diversity: how many distinct methods do five model generated ideas contain?
 
-**Judged approach diversity** counts how many distinct approaches appear in a group of generated ideas. A judge groups the five proposed methods, and **`K/5`** ranges from 0.2 for one approach to 1.0 for five. Lexical trigram distance captures variation in wording. Together, these measures describe variety in the proposed methods; execution measures their performance separately.
-
-GPT-5.6 Sol and Muse Wonder each judged all **93 tasks, 465 groups, and 2,325 ideas** in the benchmark bank: 17 AIRS-Bench, 14 MLGym, and 62 MLE-bench tasks. Both used the [v3 rubric](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/diversity_judge_cluster_methods.md) and completed every group. A split must reflect a difference in input representation, model family, or problem formulation. Changes such as a new hyperparameter or a fixed transform of an existing input do not create another approach. The plots report GPT-5.6 Sol’s counts.
+We measure approach diversity, and find that none of the models generate sufficiently distinct ideas.
 
 <div class="tb-figure">
-  <a href="fig8_approach_diversity.png"><img src="fig8_approach_diversity.png" alt="Mean number of distinct research approaches per planner and task family in the 93-task benchmark bank" /></a>
+  <a href="distinct.png"><img src="distinct.png" alt="Mean number of distinct research approaches per planner and task family in the 93-task benchmark bank" /></a>
 </div>
 
-_Figure 5. **Evaluating how many distinct approaches planners propose.** GPT-5.6 Sol groups each batch of five proposed methods without seeing their scores. Top: average number of distinct approaches per batch. Bottom: that count divided by five. Both rows show results by planner and benchmark family._
+_Figure 5. **Evaluating how many distinct approaches planners propose.** GPT-5.6 Sol groups each batch of five proposed methods without seeing their scores. We report average number of distinct approaches per batch. No model generates sufficiently distinct ideas._
 
-The GPT-5.6 Sol pass found an average of **1.92 approaches on AIRS-Bench (`K/5 = 0.384`)**, **1.10 on MLGym (`0.220`)**, and **1.59 on MLE-bench (`0.317`)**. On MLGym, every batch from Muse Spark 1.2 and Muse Spark 1.3 was grouped into one approach. AIRS-Bench had the highest mean count under this rubric, with 57 of 85 groups containing at least two approaches.
+We use an LLM judge ([via a rubric](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/diversity_judge_cluster_methods.md)) to group the five proposed methods, and report average number of distinct approaches per batch above. A difference in proposed plans must reflect a difference in input representation, model family, or problem formulation. Changes such as a new hyperparameter or a fixed transform of an existing input do not create another approach. 
+
+The GPT-5.6 Sol pass found an average of 1.92 approaches on AIRS-Bench, 1.10 on MLGym, and 1.59 on MLE-bench. On MLGym, every batch from Muse Spark 1.2 and Muse Spark 1.3 was grouped into one approach. AIRS-Bench had the highest mean count under this rubric, with 57 of 85 groups containing at least two approaches, but this is still very low.
+
+
+<details markdown="1">
+<summary>Further details on idea diversity</summary>
 
 <div class="tb-figure">
   <a href="fig9_approach_cluster_counts.png"><img src="fig9_approach_cluster_counts.png" alt="Number of planner-task groups with one through five distinct approaches, colored by source planner model, separately for MLGym, AIRS-Bench, MLE-bench, and pooled" width="1800" height="966" /></a>
@@ -369,9 +373,7 @@ _Figure 6. **Counting distinct approaches across five-plan batches.** Each bar s
 Across planner batches, one-approach groups account for **32.9% on AIRS-Bench**, **91.4% on MLGym**, and **62.6% on MLE-bench**. Only **two groups** had five distinct approaches, both on MLE-bench. A one-cluster group still contains five proposed ideas; the rubric groups them as variants of the same method.
 
 The judge groups ideas using their `proposed_method` text alone, with task context. Task context may be the first idea's explicitly marked restatement when the original instruction is unavailable. The rubric gives an underspecified method its own cluster only if it is too vague to place on any of the three axes. The headline plots use a single judge, including judgments on its own planner arm. [Muse Wonder’s independent pass](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/assets/approach_diversity_muse_wonder_summary.json) produced the same number of clusters on **394 of 465 groups (84.7%)** and was within one cluster on **454 of 465 (97.6%)**. Cohen’s κ was **0.706** (unweighted) and **0.809** (quadratic-weighted). These statistics compare counts; comparing cluster membership requires comparing the partitions. Self-judging, interpretation, and ordering effects remain possible sources of variation.
-
-The per-idea annotations join exactly to the same-snapshot Task2 fleet on **family/planner/task/idea**. Cluster indices and their free-text labels are specific to the group and judge pass. Treat each cluster as a separate result, even when labels match. The saved join establishes idea identity by those keys; verifying the exact judged input would require Plan and rendered-prompt hashes. The results describe approach diversity on this cohort. [Metric and join limitations](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/docs/APPROACH_DIVERSITY.md).
-
+</details>
 
 ## Analysis of the generated plans
 
