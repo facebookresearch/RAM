@@ -440,25 +440,16 @@ Within those limits, the end-to-end design gives a concrete object for studying 
 
 ## Conclusion
 
-We introduced TastyBench, a new benchmark to evaluate progress the research ideation capability of AI models via end-to-end evaluation of measurable outcomes using a variable idea generator, but a fixed strong execution pipeline so that all idea generator models are evaluated under the same footing.
+
+We introduced TastyBench, a new benchmark to evaluate the research ideation capability of AI models via end-to-end evaluation of measurable outcomes. 
+This is achieved by evaluating the given idea generators using the same fixed strong execution pipeline so that all idea generator models are evaluated on the same footing, running the experiments, and seeing which comes out on top.
 We measure ideation ability in two settings: idea selection and idea generation, where different models appear to show different capabilities.
-The idea selection task has the advantage that scores can be computed offline alllowing faster evaluation, while idea generation requires implementing and evaluating the ideas end-to-end.
+The idea selection task has the advantage that scores can be computed offline allowing faster evaluation, while idea generation requires implementing and evaluating the ideas end-to-end at evaluation time.
 
 We find that even strong models currently struggle to pick the most promising ideas reliably, with some models close to chance.  
-Further, current models lack the ability to generate diverse ideas, which inhibits them from producing a standout idea given many generations -- something that our benchmark measures using best-of-5 metrics.
-A further positive of our benchmark is that the TastyBench pipeline can be updated in the future to remain challenging to frontier models, e.g. by simply switching to a more challenging underlying task set, but otherwise using the same protocol.
+Further, current models lack the ability to generate diverse ideas, which inhibits them from producing a standout idea given many generations -- which our benchmark measures using best-of-5 metrics.
+A further positive of our benchmark is that the TastyBench pipeline can be updated in the future to remain challenging to frontier models, e.g., by simply switching to a more challenging underlying task set, but otherwise using the same protocol.
 
-
-
-**Task 1: Finding a winner and limiting the cost of a miss are different skills.** Opus 5.5 had the highest Hit@1 in all three families. Its largest margin over a random pick was on AIRS-Bench (**37.6% vs. 25.4%**), even though its highest raw Hit@1 was on MLGym, where tied rewards make a winning pick more likely by chance. On MLE-bench, Opus found a best-scoring plan more often than GPT-5.6 Sol (**47.1% vs. 41.3%**), but GPT-5.6 Sol picked plans with a higher mean reward (**0.283 vs. 0.274**) and lower mean regret (**0.141 vs. 0.150**). Five of the six selectors were within 2.1 percentage points of the random-pick baseline (**41.1%**). On this task family, even strong LLMs still struggled to pick the most promising ideas reliably.
-
-**Task 2: A standout idea and a strong batch are different outcomes.** On mean best-of-five reward, Muse Wonder led on AIRS-Bench and Kimi K3 led on MLGym and MLE-bench. On MLE-bench, GPT-5.6 Sol led on mean-of-five instead (**0.310 vs. Kimi K3’s 0.296**). Best-of-five measures how strong the best option in a batch tends to be; mean reward and spread show how the five options typically perform and how much they vary.
-
-**Five proposals often explored just one approach.** The method descriptions differed in wording, but under the GPT-5.6 Sol judge’s rubric, all five ideas belonged to a single approach in **91.4% of MLGym batches**, **62.6% of MLE-bench batches**, and **32.9% of AIRS-Bench batches**. Counting proposals or comparing their wording can therefore overstate how many distinct methods a planner explores.
-
-**Why measure both?** Generating strong candidates and recognizing them are distinct. On AIRS-Bench, Muse Spark 1.3’s plans had a higher mean best-of-five reward than GPT-5.6 Sol’s (**0.619 vs. 0.560**). In the separate selection task, GPT-5.6 Sol more often identified a best plan when both selectors ranked the same groups from all five planners (**35.3% vs. 28.2% Hit@1**). These are point estimates for the tested tasks and five-idea budget, not a general ranking of the models.
-
-In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
 
 
 <!--
@@ -472,7 +463,7 @@ In a research workflow, planners determine which methods are worth considering, 
 
 In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
 
-->
+-->
 
 
 ## Contributors
