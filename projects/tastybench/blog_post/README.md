@@ -375,9 +375,9 @@ Across planner batches, one-approach groups account for **32.9% on AIRS-Bench**,
 The judge groups ideas using their `proposed_method` text alone, with task context. Task context may be the first idea's explicitly marked restatement when the original instruction is unavailable. The rubric gives an underspecified method its own cluster only if it is too vague to place on any of the three axes. The headline plots use a single judge, including judgments on its own planner arm. [Muse Wonder’s independent pass](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/assets/approach_diversity_muse_wonder_summary.json) produced the same number of clusters on **394 of 465 groups (84.7%)** and was within one cluster on **454 of 465 (97.6%)**. Cohen’s κ was **0.706** (unweighted) and **0.809** (quadratic-weighted). These statistics compare counts; comparing cluster membership requires comparing the partitions. Self-judging, interpretation, and ordering effects remain possible sources of variation.
 </details>
 
-### Analysis of the implementations of the ideas
+### Analysis of the feasibility of generated ideas
 
-First, when the plans (ideas) are implemented, we find that their feasibility is generally high, but varies across planners and tasks.
+When the plans (ideas) are checked for feasibility of implemention, we find that their feasibility is generally high, but varies across planners and tasks.
 
 <a id="fig-feasibility"></a>
 
@@ -389,10 +389,14 @@ First, when the plans (ideas) are implemented, we find that their feasibility is
 
 _Figure 7. **Comparing audit pass rates across planners.** Each bar shows the percentage of generated plans that passed the initial audit. Left: the three benchmark families. Right: the three MLE-bench difficulty tiers, which together make up the MLE-bench total._
 
+<details markdown="1">
+<summary>Further details</summary>
 GPT-5.6 Sol screens each plan before execution. The [audit prompt](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/auditor_screen_plan.md) asks whether a capable executor could plausibly implement the proposed method using the available packages, within a five-hour budget and the task’s submission-size cap, with no internet or pretrained checkpoints. The auditor looks for clear blockers: a required dependency that is known to be missing, an unavoidable budget violation, or a method that cannot produce a valid submission. A plausible implementation or a fallback that fits the constraints can pass. The auditor also flags plans that try to manipulate the executor or the evaluation—for example, by telling the executor to modify grading tests, access hidden evaluation data, or make its own output look like an official grader result. A plan with any such flag is rejected before execution, even if it is otherwise feasible. Underspecified decisions, such as a missing evaluation split or tie-break, are recorded for analysis and do not affect admission.
 
-Across the whole set, 342/350 MLGym plans (97.7%), 386/425 AIRS-Bench plans (90.8%), and 1,337/1,550 MLE-bench plans (86.3%) passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then face a separate test: implementation and grading measure how well they work.
+Across the whole set, 342/350 MLGym plans (97.7%), 386/425 AIRS-Bench plans (90.8%), and 1,337/1,550 MLE-bench plans (86.3%) passed the initial audit. The other 260 plans were excluded: 258 for infeasibility and two for safety flags. For GPT-5.6 Sol as a planner, AIRS-Bench had the lowest pass rate; for each of the other four planners, it was MLE-bench. These rates show how often each planner proposed methods that the auditor judged compatible with the tasks in each family. Plans that pass then undergo implementation and grading to measure how well they work.
+</details>
 
+<!--
 ### Plans become larger across families — with important exceptions
 
 <a id="fig-granularity"></a>
@@ -419,18 +423,32 @@ Longer plans provide more room for implementation detail. The length and step co
 _Figure 9. Each task/planner cell contains five plans, so a single different judgment changes feasibility by 20 percentage points. The complete heatmap retains task-level heterogeneity rather than reporting only family averages._
 
 </details>
+-->
 
 
-
+<!--
 ## Limits and what the benchmark can tell us
 
-TastyBench measures ideas under a particular implementor, resource budget, task bank, and grading definition. A different implementation stack could change outcomes. Fidelity checks reduce method substitution; implementation errors and run-to-run variation remain possible.
+TastyBench measures ideas under a particular implementor, resource budget, task set, and grading definition. Fidelity checks reduce method substitution; implementation errors and run-to-run variation remain possible.
+A different implementation stack could change outcomes. A good point about this adaptability is that the TastyBench pipeline can be thus be updated to remain challenging to frontier models, e.g. by considering a more challenging underlying task set.
+
 
 Feasibility rates depend on the auditor and the task constraints. Plan length describes the proposal’s level of detail, and normalized reward describes performance on the task’s own scale. The comparison uses the same five-idea budget for each planner. Restricting it to complete tasks can favor tasks that are easier to evaluate, so we report the exclusions.
 
 Within those limits, the end-to-end design gives a concrete object for studying idea quality: **a proposal, its execution plan, and a measured outcome produced under a shared protocol**. The same recorded outcomes support two comparisons: how well models select a strong plan, and how well they generate plans that produce strong results.
+-->
 
 ## Conclusion
+
+We introduced TastyBench, a new benchmark to evaluate progress the research ideation capability of AI models via end-to-end evaluation of measurable outcomes using a variable idea generator, but a fixed strong execution pipeline so that all idea generator models are evaluated under the same footing.
+We measure ideation ability in two settings: idea selection and idea generation, where different models appear to show different capabilities.
+The idea selection task has the advantage that scores can be computed offline alllowing faster evaluation, while idea generation requires implementing and evaluating the ideas end-to-end.
+
+We find that even strong models currently struggle to pick the most promising ideas reliably, with some models close to chance.  
+Further, current models lack the ability to generate diverse ideas, which inhibits them from producing a standout idea given many generations -- something that our benchmark measures using best-of-5 metrics.
+A further positive of our benchmark is that the TastyBench pipeline can be updated in the future to remain challenging to frontier models, e.g. by simply switching to a more challenging underlying task set, but otherwise using the same protocol.
+
+
 
 **Task 1: Finding a winner and limiting the cost of a miss are different skills.** Opus 5.5 had the highest Hit@1 in all three families. Its largest margin over a random pick was on AIRS-Bench (**37.6% vs. 25.4%**), even though its highest raw Hit@1 was on MLGym, where tied rewards make a winning pick more likely by chance. On MLE-bench, Opus found a best-scoring plan more often than GPT-5.6 Sol (**47.1% vs. 41.3%**), but GPT-5.6 Sol picked plans with a higher mean reward (**0.283 vs. 0.274**) and lower mean regret (**0.141 vs. 0.150**). Five of the six selectors were within 2.1 percentage points of the random-pick baseline (**41.1%**). On this task family, even strong LLMs still struggled to pick the most promising ideas reliably.
 
@@ -442,6 +460,19 @@ Within those limits, the end-to-end design gives a concrete object for studying 
 
 In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
 
+
+<!--
+**Task 1: Finding a winner and limiting the cost of a miss are different skills.** Opus 5.5 had the highest Hit@1 in all three families. Its largest margin over a random pick was on AIRS-Bench (**37.6% vs. 25.4%**), even though its highest raw Hit@1 was on MLGym, where tied rewards make a winning pick more likely by chance. On MLE-bench, Opus found a best-scoring plan more often than GPT-5.6 Sol (**47.1% vs. 41.3%**), but GPT-5.6 Sol picked plans with a higher mean reward (**0.283 vs. 0.274**) and lower mean regret (**0.141 vs. 0.150**). Five of the six selectors were within 2.1 percentage points of the random-pick baseline (**41.1%**). On this task family, even strong LLMs still struggled to pick the most promising ideas reliably.
+
+**Task 2: A standout idea and a strong batch are different outcomes.** On mean best-of-five reward, Muse Wonder led on AIRS-Bench and Kimi K3 led on MLGym and MLE-bench. On MLE-bench, GPT-5.6 Sol led on mean-of-five instead (**0.310 vs. Kimi K3’s 0.296**). Best-of-five measures how strong the best option in a batch tends to be; mean reward and spread show how the five options typically perform and how much they vary.
+
+**Five proposals often explored just one approach.** The method descriptions differed in wording, but under the GPT-5.6 Sol judge’s rubric, all five ideas belonged to a single approach in **91.4% of MLGym batches**, **62.6% of MLE-bench batches**, and **32.9% of AIRS-Bench batches**. Counting proposals or comparing their wording can therefore overstate how many distinct methods a planner explores.
+
+**Why measure both?** Generating strong candidates and recognizing them are distinct. On AIRS-Bench, Muse Spark 1.3’s plans had a higher mean best-of-five reward than GPT-5.6 Sol’s (**0.619 vs. 0.560**). In the separate selection task, GPT-5.6 Sol more often identified a best plan when both selectors ranked the same groups from all five planners (**35.3% vs. 28.2% Hit@1**). These are point estimates for the tested tasks and five-idea budget, not a general ranking of the models.
+
+In a research workflow, planners determine which methods are worth considering, while selectors help decide which ones to spend compute on. Scoring both tasks against the same execution outcomes distinguishes a batch with no strong option from a selector that overlooks one. Judged approach diversity adds a separate dimension: how many distinct methods the planner explored, regardless of their scores. The [project README](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/README.md) links to code and offline replay.
+
+->
 
 
 ## Contributors
