@@ -59,6 +59,17 @@ Our main contributions:
 
 We release both **our pipeline** that turns proposals into measured results and the **TastyBench** benchmark. The benchmark includes 2,325 scored plans across 93 tasks in AIRS-Bench, MLGym, and MLE-bench, covering plans, their scores, and the saved rankings.
 
+<a id="fig-headline-results"></a>
+
+<div class="tb-figure">
+  <a href="tastybench-main-results.png"><img src="tastybench-main-results.png" alt="Two bar charts ranking models by task-weighted performance. For selection, Opus 5.5 leads at 48.0% Hit@1, Kimi-K3.1-Pro reaches 42.6%, and a random pick scores 40.8%. For generation, Kimi K3 leads at 0.489 mean best-of-five normalized reward." width="1800" height="520" /></a>
+</div>
+
+<p class="tb-figure-hint">Swipe to explore the figure; tap to open it at full size.</p>
+
+_Figure 1. **Evaluating models on idea selection (left) and idea generation (right).** We weight 93 tasks equally across three prompt sources: AIRS-Bench, MLGym, and MLE-bench. Left: how often a selector picked a highest-scoring plan (Hit@1). The dashed line shows how often a random pick would hit; any idea tied for best counts. Right: the average reward of each planner’s best plan out of five._
+
+
 
 ## TastyBench
 
