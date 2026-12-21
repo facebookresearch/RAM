@@ -82,7 +82,7 @@ An AI model can produce a research proposal that sounds plausible, explains a me
 
 We thus aim to develop a benchmark that evaluates ideas end-to-end via their implemented outcomes.
 
-In our setting, we define an ``idea'' as a proposed method to solve a given research problem, together with a concrete implementation plan.
+In our setting, we define an "idea" as a proposed method to solve a given research problem, together with a concrete implementation plan.
 This allows ideas to be concrete enough to provide meaningful evaluation compared to other ideas. For example, “use an ensemble” leaves open which models to train, how to combine them, and how to choose the ensemble within the compute budget. A poor choice can sink a promising idea. Conversely, if the execution can switch to a different method when the ensemble runs into trouble, a strong result may come from that pivot rather than from the original idea.
 
 
@@ -91,7 +91,7 @@ We evaluate each idea by implementing it under the same conditions for every pla
 A shared implementation protocol gives each planner the same resources and the same rules for carrying out its ideas. The resulting score describes **how the idea performs under those conditions**, with some variation from implementation decisions and execution noise (which we measure).
 
 
-We evaluate in two setting which answer two questions: 
+We evaluate in two settings which answer two questions: 
 - can a model recognize the better ideas in a set?
 - can it generate better ideas itself?
 
@@ -195,11 +195,11 @@ A failure can itself be informative: a plan may be infeasible, unsafe, noncompli
 
 # Results
 
-We use the following models and graders used in the reported experiments:
+We use the following models and graders in the reported experiments:
 
 - **Idea Planners:** GPT-5.6 Sol, Kimi K3, Muse Spark 1.2, Muse Spark 1.3, and Muse Wonder generated five ideas each per task.
 - **Idea Selectors (task 1):** GPT-5.6 Sol, Muse Wonder, Muse Spark 1.2, Muse Spark 1.3, Opus 5.5, and Kimi-K3.1-Pro ranked the saved plans in all three families.
-- **Auditor, executor reviewers and judges:** GPT-5.6 Sol filled all three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
+- **Auditor, executor, reviewer and judges:** GPT-5.6 Sol filled the first three roles, with different prompts and responsibilities. GPT-5.6 Sol and Muse Wonder are used to judge diversity.
 - **Verifier:** task-specific grading code measured each completed submission.
 
 ## Task 1 results: selecting the best idea by ranking a batch of ideas
@@ -217,7 +217,7 @@ We evaluate six idea selectors on the same 465 planner–task groups.
 | Random pick (ties count) | 25.4% | 58.3% | 41.1% | 40.8% |
 
 Opus 5.5 selected a highest-scoring idea in 32/85 AIRS-Bench groups (37.6%), 45/70 MLGym groups (64.3%), and 146/310 MLE-bench groups (47.1%). These are the highest Hit@1 point estimates across the models tried.
-Several models did considerably worse, with results close or below a random picker on some of the tasks.
+Several models did considerably worse, with results close to or below a random picker on some of the tasks.
 E.g., Muse Spark 1.2 achieves only 29.4% on  AIRS-Bench, and is below a random picker on MLGym & MLE-bench, while Kimi-K3.1-Pro is close to chance. 
 
 <details markdown="1">
@@ -245,7 +245,7 @@ The MLE-bench panels show how often selectors find a winner, how much reward the
 ## Task 2: generating good ideas
 
 In this task we evaluate the ability of models to generate good ideas (plans).
-First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%)**. The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. Perforamnce averages include assigned zeros.
+First, not all plans work out. Of the 2,065 generated plans that passed the initial audit, 1,486 were marked completed (72.0%). The other 579 received zero: 293 timed out and 286 had other terminal outcomes. The 260 initial audit exclusions also received zero. Among completed runs, 1,474 have measured rewards and 12 received zero for a missing or invalid submission. Performance averages include assigned zeros.
 
 **Mean best-of-five normalized reward** on the final set:
 
@@ -305,7 +305,7 @@ The retained MLE-bench tasks split into **21 Low, 32 Medium, and 9 High** using 
 
 </details>
 
-### Approach diversity: how many distinct methods do five model generated ideas contain?
+### Approach diversity: how many distinct methods do five model-generated ideas contain?
 
 We measure approach diversity, and find that none of the models generate sufficiently distinct ideas.
 
@@ -313,7 +313,7 @@ We measure approach diversity, and find that none of the models generate suffici
   <a href="distinct.png"><img src="distinct.png" alt="Mean number of distinct research approaches per planner and task family in the 93-task benchmark bank" /></a>
 </div>
 
-_Figure 5. **Evaluating how many distinct approaches planners propose.** GPT-5.6 Sol groups each batch of five proposed methods without seeing their scores. We report average number of distinct approaches per batch. No model generates sufficiently distinct ideas._
+_Figure 5. **Evaluating how many distinct approaches planners propose.** GPT-5.6 Sol groups each batch of five proposed methods without seeing their scores. We report the average number of distinct approaches per batch. No model generates sufficiently distinct ideas._
 
 We use an LLM judge ([via a rubric](https://github.com/facebookresearch/RAM/blob/main/projects/tastybench/tastybench/prompt_templates/diversity_judge_cluster_methods.md)) to group the five proposed methods, and report average number of distinct approaches per batch above. A difference in proposed plans must reflect a difference in input representation, model family, or problem formulation. Changes such as a new hyperparameter or a fixed transform of an existing input do not create another approach. 
 
