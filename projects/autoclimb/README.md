@@ -370,7 +370,7 @@ On computer-use tasks from CUA-Gym ([Wang et al., 2026](https://arxiv.org/abs/26
 Our contributions are as follows.
 
 - We propose AutoClimb, a framework that enables long-horizon agents to recursively self-improve rubric learning signals from their own experience, in which a single model acts as the agent, judges its trajectories against a rubric, and revises that rubric during RL, with a quality gate that accepts a revision only if it better separates successful from failed trajectories.
-- We study how the rubric self-improves during training: it evolves by refining, splitting, and merging criteria, and continually sharpens the separation between successful and failed trajectories. Content written by the model itself gradually takes over from the seed criteria, growing to 70%–98% of the rubric across models by the end of training.
+- We study how the rubric self-improves during training: it evolves by refining, splitting, and merging criteria, and continually sharpens the separation between successful and failed trajectories. Content written by the model itself gradually takes over from the seed criteria, growing to 70%–98% of the rubric by the end of training.
 - On coding, computer-use, and auto post-training tasks with Qwen3.5 and Qwen3.8 models from 4B to 2.4T parameters, we show that AutoClimb outperforms outcome-only RL and a static rubric across in-domain and out-of-domain benchmarks, and that its additional RL gains hold as model size, RL training tokens, and context window scale up. While fixed training data brings smaller RL gains as models scale and become stronger, these additional gains suggest learning signal discovery as a second axis for improving RL alongside the training data.
 
 ## AutoClimb
