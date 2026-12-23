@@ -370,7 +370,7 @@ On computer-use tasks from CUA-Gym ([Wang et al., 2026](https://arxiv.org/abs/26
 Our contributions are as follows.
 
 - We propose AutoClimb, a framework that enables long-horizon agents to recursively self-improve rubric learning signals from their own experience, in which a single model acts as the agent, judges its trajectories against a rubric, and revises that rubric during RL, with a quality gate that accepts a revision only if it better separates successful from failed trajectories.
-- We study how the rubric self-improves during training: it evolves by refining, splitting, and merging criteria, and continually sharpens the separation between successful and failed trajectories. Content written by the model itself gradually takes over from the seed criteria, growing to 70%–98% of the rubric across models by the end of training.
+- We study how the rubric self-improves during training: it evolves by refining, splitting, and merging criteria, and continually sharpens the separation between successful and failed trajectories. Content written by the model itself gradually takes over from the seed criteria, growing to 70%–98% of the rubric by the end of training.
 - On coding, computer-use, and auto post-training tasks with Qwen3.5 and Qwen3.8 models from 4B to 2.4T parameters, we show that AutoClimb outperforms outcome-only RL and a static rubric across in-domain and out-of-domain benchmarks, and that its additional RL gains hold as model size, RL training tokens, and context window scale up. While fixed training data brings smaller RL gains as models scale and become stronger, these additional gains suggest learning signal discovery as a second axis for improving RL alongside the training data.
 
 ## AutoClimb
@@ -393,13 +393,13 @@ For each prompt, the agent samples a group of $$G$$ trajectories, and the advant
 
 **LLM-as-a-judge.**
 A rubric $$\rho$$ is a list of at most $$M_{\max}$$ natural-language criteria, initialized with $$M_0$$ hand-written ones.
-The same model $$\pi_\theta$$ acts as the agent and as the judge that scores trajectories against $$\rho$$.
+The same model $$\pi_\theta$$ acts as the agent and as the judge that scores trajectories against the rubric $$\rho$$.
 As the agent, it sees only the task description, so it cannot condition on the criteria it will be scored against.
 As the judge, it additionally sees the rubric.
 It reads the whole trajectory $$\tau$$ rendered as a numbered transcript and returns a score $$r_\rho(\tau) \in [0,1]$$.
 
 **Shaped reward.**
-The training reward is the sum of the outcome and the weighted rubric score,
+The training reward is the sum of the outcome reward and the weighted rubric score,
 
 $$
 r(\tau) = r_\omega(\tau) + \lambda\, r_\rho(\tau),
@@ -413,8 +413,8 @@ For $$\lambda > 0$$, the rubric term is applied only to effective groups, those 
 
 **Rolling buffer.**
 Trajectories enter a rolling buffer $$\mathcal{B}$$ as they finish, each record holding the trajectory together with its outcome $$r_\omega$$ and its rubric score $$r_\rho$$.
-We rank the groups in $$\mathcal{B}$$ by the standard deviation $$\sigma(r_\omega)$$ of their outcome rewards and retain the top $$k$$, whose higher $$\sigma(r_\omega)$$ reveals larger real differences between their trajectories.
-One evolution round runs every $$N$$ rollout steps.
+We rank the groups in $$\mathcal{B}$$ by the standard deviation $$\sigma(r_\omega)$$ of their outcome rewards and retain the top $$k$$, whose higher $$\sigma(r_\omega)$$ reveals larger differences between their trajectories.
+One rubric evolution round runs every $$N$$ rollout steps, where the rubrics are potentially updated.
 
 **Rubric generator.**
 The same model $$\pi_\theta$$ also acts as the rubric generator.
@@ -456,7 +456,7 @@ Otherwise the current version is kept.
 <summary>See task setup</summary>
 
 **Training and evaluation benchmarks.**
-We train on SWE-Gym ([Pan et al., 2025](https://arxiv.org/abs/2412.21139)) and evaluate on:
+In our first experiments, we train on SWE-Gym ([Pan et al., 2025](https://arxiv.org/abs/2412.21139)) and evaluate on:
 
 <div class="ac-figure" style="--figure-width: 79%; --mobile-width: 800px;">
   <a href="setup_swe_eval.png"><img src="setup_swe_eval.png" alt="Evaluation configuration of the SWE benchmarks" /></a>
@@ -510,12 +510,15 @@ _Figure 4. **The additional RL gains of AutoClimb hold as model size, RL trainin
 
 **AutoClimb brings stronger out-of-domain generalization.**
 A static rubric helps where the evaluation domain stays close to training.
-On Qwen3.5-4B and Qwen3.5-27B it improves on outcome-only RL by 0.27 and 0.82 points on held-out SWE-Gym, and by 0.25 and 1.00 on SWE-bench Verified, which is not purely out of domain, as it still has bug-fixing tasks of similar scale and requirements, only from different repositories.
-However, for domains further away from training it can underperform outcome-only RL.
+On Qwen3.5-4B and Qwen3.5-27B static rubrics improve in-domain over outcome-only RL by 0.27 and 0.82 points on held-out SWE-Gym, and by 0.25 and 1.00 on SWE-bench Verified, which is not purely out of domain, as it still has bug-fixing tasks of similar scale and requirements, only from different repositories.
+However, for domains further away from training static rubrics can underperform outcome-only RL.
 On both models it is 0.80 lower on SWE-bench Pro, which asks for new features, and on Qwen3.5-27B it is 2.50 lower on SWE-rebench, whose tasks come after the training cutoff.
-AutoClimb instead improves on outcome-only RL not only in domain but also out of domain, by 1.02 to 3.29 on SWE-bench Pro and SWE-rebench across Qwen3.5 models, and on Qwen3.8-27B, where all benchmarks are out of domain, it raises the average by 4.0% and 4.1%, against −0.1% and +1.4% for outcome-only RL and +1.5% for the static rubric at 128K.
+AutoClimb instead improves on outcome-only RL not only in domain but also out of domain, by 1.02 to 3.29 on SWE-bench Pro and SWE-rebench across Qwen3.5 models.
+On Qwen3.8-27B, where we only report benchmarks that are out of domain, it raises the average by 4.0% and 4.1% over no RL, compared to −0.1% and +1.4% for outcome-only RL and +1.5% for the static rubric at 128K.
+<!--
 Near the training distribution the rubric's learning signals largely agree with the outcome, and thus even static signals are helpful.
 For more distant domains, however, static signals conflict more severely with the outcome, and AutoClimb helps by refining their original intent and moving them to where they conflict less.
+-->
 
 ### AutoClimb on Computer-Use Tasks
 
@@ -587,7 +590,7 @@ Besides the 24 training tasks from PostTrainBench, the grid includes 24 out-of-d
 
 <p class="ac-figure-hint">Swipe to explore the table, or tap to open it at full size.</p>
 
-_**Evaluation tasks for auto post-training.** Each cell is one task, post-training the row's target model for the column's benchmark within 10 hours. The 24 in-domain tasks (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #EFE8DA; border: 1px solid #999; vertical-align: -0.1em;"></span>) are the training tasks. The 24 out-of-domain tasks have an unseen benchmark or an unseen target model (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #C9D5E2; border: 1px solid #999; vertical-align: -0.1em;"></span>), or both (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #8399B3; border: 1px solid #999; vertical-align: -0.1em;"></span>)._
+_**Evaluation tasks for auto post-training.** Each cell is one task, post-training the row's target model for the column's benchmark within 10 hours. The 24 in-domain ("ID") tasks (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #EFE8DA; border: 1px solid #999; vertical-align: -0.1em;"></span>) are the training tasks. The 24 out-of-domain ("OOD") tasks  have an unseen benchmark or an unseen target model (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #C9D5E2; border: 1px solid #999; vertical-align: -0.1em;"></span>), or both (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #8399B3; border: 1px solid #999; vertical-align: -0.1em;"></span>)._
 
 **Model and harness.**
 We use Qwen3.8-27B ([Qwen Team, 2026b](https://qwen.ai/blog?id=qwen3.8)) as the base model, serving as its own agent, judge, and rubric generator.
@@ -610,7 +613,7 @@ _Figure 6. Left: **RL with AutoClimb on auto post-training tasks.** Values are P
 
 **RL with AutoClimb outperforms a static rubric and outcome-only RL on auto post-training tasks.**
 Figure 6 (left) compares the three methods on Qwen3.8-27B with a 10-hour limit.
-Averaged over all 48 tasks, AutoClimb reaches 38.67 against 33.96 with a static rubric and 30.81 with outcome-only RL.
+Averaged over all 48 tasks, AutoClimb reaches 38.67 compared to 33.96 with a static rubric and 30.81 with outcome-only RL.
 Outcome-only RL improves on the before-RL model by 11.04 points, while AutoClimb improves on it by 18.90 points, bringing 1.7× RL gains.
 
 ### Self-Improvability of Rubric Learning Signals
@@ -671,7 +674,7 @@ _Figure 9. **The dynamics of rubric self-improvement: refining, splitting, mergi
 ## Conclusion
 
 Training long-horizon agents with RLVR can be challenging in part because the outcome reward is a binary value at the end of a trajectory of hundreds of turns, which provides little learning signal about which behaviors contributed to success.
-Rubrics can add a richer signal, but a rubric written before training cannot follow an agent whose success and failure modes change as it learns.
+Rubrics can add a richer signal, but a rubric written before training is not optimal for an agent whose success and failure modes change as it learns.
 We introduce AutoClimb, in which the agent recursively self-improves rubric learning signals from its own experience.
 Across five SWE benchmarks and five Qwen3.5 and Qwen3.8 models from 4B to 2.4T, AutoClimb raises the benchmark average by 2.8%–18.1% over each model before RL.
 On coding, computer-use, and auto post-training tasks, it brings 1.7× or more RL gains.
