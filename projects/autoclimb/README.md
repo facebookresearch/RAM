@@ -590,7 +590,7 @@ Besides the 24 training tasks from PostTrainBench, the grid includes 24 out-of-d
 
 <p class="ac-figure-hint">Swipe to explore the table, or tap to open it at full size.</p>
 
-_**Evaluation tasks for auto post-training.** Each cell is one task, post-training the row's target model for the column's benchmark within 10 hours. The 24 in-domain tasks (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #EFE8DA; border: 1px solid #999; vertical-align: -0.1em;"></span>) are the training tasks. The 24 out-of-domain tasks have an unseen benchmark or an unseen target model (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #C9D5E2; border: 1px solid #999; vertical-align: -0.1em;"></span>), or both (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #8399B3; border: 1px solid #999; vertical-align: -0.1em;"></span>)._
+_**Evaluation tasks for auto post-training.** Each cell is one task, post-training the row's target model for the column's benchmark within 10 hours. The 24 in-domain ("ID") tasks (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #EFE8DA; border: 1px solid #999; vertical-align: -0.1em;"></span>) are the training tasks. The 24 out-of-domain ("OOD") tasks  have an unseen benchmark or an unseen target model (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #C9D5E2; border: 1px solid #999; vertical-align: -0.1em;"></span>), or both (<span style="display: inline-block; width: 0.8em; height: 0.8em; background-color: #8399B3; border: 1px solid #999; vertical-align: -0.1em;"></span>)._
 
 **Model and harness.**
 We use Qwen3.8-27B ([Qwen Team, 2026b](https://qwen.ai/blog?id=qwen3.8)) as the base model, serving as its own agent, judge, and rubric generator.
@@ -613,7 +613,7 @@ _Figure 6. Left: **RL with AutoClimb on auto post-training tasks.** Values are P
 
 **RL with AutoClimb outperforms a static rubric and outcome-only RL on auto post-training tasks.**
 Figure 6 (left) compares the three methods on Qwen3.8-27B with a 10-hour limit.
-Averaged over all 48 tasks, AutoClimb reaches 38.67 against 33.96 with a static rubric and 30.81 with outcome-only RL.
+Averaged over all 48 tasks, AutoClimb reaches 38.67 compared to 33.96 with a static rubric and 30.81 with outcome-only RL.
 Outcome-only RL improves on the before-RL model by 11.04 points, while AutoClimb improves on it by 18.90 points, bringing 1.7× RL gains.
 
 ### Self-Improvability of Rubric Learning Signals
@@ -674,7 +674,7 @@ _Figure 9. **The dynamics of rubric self-improvement: refining, splitting, mergi
 ## Conclusion
 
 Training long-horizon agents with RLVR can be challenging in part because the outcome reward is a binary value at the end of a trajectory of hundreds of turns, which provides little learning signal about which behaviors contributed to success.
-Rubrics can add a richer signal, but a rubric written before training cannot follow an agent whose success and failure modes change as it learns.
+Rubrics can add a richer signal, but a rubric written before training is not optimal for an agent whose success and failure modes change as it learns.
 We introduce AutoClimb, in which the agent recursively self-improves rubric learning signals from its own experience.
 Across five SWE benchmarks and five Qwen3.5 and Qwen3.8 models from 4B to 2.4T, AutoClimb raises the benchmark average by 2.8%–18.1% over each model before RL.
 On coding, computer-use, and auto post-training tasks, it brings 1.7× or more RL gains.
