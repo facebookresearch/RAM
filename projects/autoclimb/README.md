@@ -332,19 +332,20 @@ It arrives only at the end of a trajectory that may span hundreds of turns, and 
 This makes it difficult to distinguish a well-reasoned solution from one reached by chance, or a near miss from an attempt that never finds the right approach.
 
 Rubrics are a natural way to add a richer signal, since a judge can score each trajectory against written criteria.
-Where the outcome reward gives a near miss and an attempt far from correct the same zero, a rubric gives partial credit to the useful parts of a trajectory, such as reproducing the bug or running unit tests, so RL can reinforce those behaviors even in attempts that fail.
+While a binary outcome reward gives a near miss and an attempt far from correct the same zero score, a rubric gives partial credit to the useful parts of a trajectory,
+such as reproducing a bug or running unit tests, so RL can reinforce those behaviors even in attempts that fail.
 A rubric helps only as long as its criteria reward the behaviors that actually lead to success.
 The learning signal of a rubric that stays fixed, however, falls behind the agent it rewards.
 A criterion stops discriminating once the agent learns to satisfy it, at which point it scores every trajectory similarly and contributes little to the gradient.
-For example, a criterion that rewards running unit tests separates successful from failed attempts early in training, but separates them less and less once failed attempts learn to run the tests too.
+For example, a criterion that rewards running unit tests separates partial success from failed attempts early in training, but separates them less and less once failed attempts learn to run the tests too.
 A fixed rubric is also more vulnerable to reward hacking: the agent can exploit loopholes left in a criterion's initial wording, for example by claiming that the tests pass without running them.
 
-**Our contributions**
+**Our contribution**
 
-We propose AutoClimb, recursive rubric self-improvement in which the agent improves its rubric learning signals during RL based on its own experience.
+We propose AutoClimb, recursive *rubric* self-improvement in which the agent improves its rubric learning signals during RL based on its own experience.
 To achieve this, we introduce a framework with two coupled loops, both run by a single model in three roles.
-In the RL loop, the model acts as the agent to produce trajectories, and as the judge it scores each trajectory against the current rubric.
-Every few rollout steps, the agent acts as the rubric generator: it reads contrastive groups of successful and failed trajectories from a rolling buffer and proposes revisions.
+In the RL loop, the model acts as the *agent* to produce trajectories, and as the *rubric judge* it scores each trajectory against the current rubric.
+Every few rollout steps, the agent also acts as the *rubric generator*: it reads contrastive groups of successful and failed trajectories from a rolling buffer and proposes revisions.
 The candidate rubric is accepted only if a quality gate finds that it separates successful from failed trajectories better than the current rubric.
 Each accepted rubric then scores the next rollouts, and the updated model produces the trajectories, judgments, and proposals used for the next rubric revision.
 This recursive feedback loop stays anchored to the verified outcome and guides the rubric toward criteria that better distinguish successful from failed trajectories.
@@ -357,7 +358,10 @@ This recursive feedback loop stays anchored to the verified outcome and guides t
 
 <p class="ac-figure-hint">Swipe to explore the figure, or tap to open it at full size.</p>
 
-_Figure 2. **The additional RL gains of AutoClimb hold across coding, computer-use, and auto post-training tasks, and as model size scales up.** The fixed rubric helps more in domain, but less on out-of-domain benchmarks._
+_Figure 2. **AutoClimb gives RL gains across coding, computer-use, and auto post-training tasks, and as model size scales up.** ._
+<!--
+The fixed rubric helps more in domain, but less on out-of-domain benchmarks
+-->
 
 We evaluate AutoClimb on long-horizon SWE tasks, in which an episode spans hundreds of turns of exploration, editing, and testing, and success is verified by the repository's unit tests ([Jimenez et al., 2024](https://arxiv.org/abs/2310.06770); [Yang et al., 2024](https://arxiv.org/abs/2405.15793); [Wei et al., 2025](https://arxiv.org/abs/2502.18449)).
 Relative to each model before RL, AutoClimb raises the benchmark average by 2.8%–18.1%, bringing 1.7× or more RL gains (Figure 2).
