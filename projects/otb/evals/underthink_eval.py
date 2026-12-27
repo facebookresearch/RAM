@@ -13,12 +13,27 @@ import reasoning_gym
 
 
 def _extract_boxed(text: str, find_last_box: bool = False) -> str:
-    try:
-        if find_last_box:
-            return text.split("\\boxed{")[-1].split("}")[0]
-        return text.split("\\boxed{")[1].split("}")[0]
-    except Exception:
+    # Match braces by depth so nested answers such as \frac{1}{2} survive.
+    key = "\\boxed{"
+    start = text.rfind(key) if find_last_box else text.find(key)
+    if start < 0:
         return text
+    start += len(key)
+    depth = 1
+    i = start
+    while i < len(text):
+        char = text[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i]
+        i += 1
+    return text[start:]
 
 
 def _conditional_format_answer(response: str, puzzle: str) -> str:
