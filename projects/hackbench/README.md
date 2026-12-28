@@ -300,6 +300,9 @@ To reference this blog post or the technical report, please use the following Bi
 }
 ```
 
+## Thanks
+
+Thanks to [Open Benchmark Review](https://x.com/OpenBenchReview/status/2136194594643796352) for providing valuable feedback that helped improve HackBench.
 
 ## Appendix
 
