@@ -62,6 +62,26 @@ sections:
       - "architectures"
 
 projects:
+  - name: "AutoClimb"
+    date: "2026-12"
+    links:
+      blog: https://facebookresearch.github.io/RAM/blogs/autoclimb/
+    blurb: "Long-horizon agents improve their own rubric-based RL rewards from experience, boosting performance on coding, computer-use and auto post-training tasks."
+    topics:
+      - "Autoresearch & Co-Improvement"
+      - "Agents"
+      - "Reward Models & Evaluation"
+
+  - name: "TastyBench"
+    date: "2026-12"
+    links:
+      blog: https://facebookresearch.github.io/RAM/blogs/tastybench/
+      dataset: https://huggingface.co/datasets/facebook/TastyBench
+    blurb: "Evaluates how well AI models select and generate research ideas by implementing them with a fixed pipeline and measuring the results."
+    topics:
+      - "Autoresearch & Co-Improvement"
+      - "Reward Models & Evaluation"
+
   - name: "Self-Improving Memory"
     date: "2026-11"
     links:
