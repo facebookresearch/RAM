@@ -24,7 +24,7 @@ setup(
         "alpaca_eval",
         "datasets",
         "pre-commit",
-        "black==24.8.0",
+        "black==26.10.1",
         "isort==5.13.2",
     ],
 )
