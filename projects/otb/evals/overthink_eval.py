@@ -52,10 +52,26 @@ def ensure_verifier_server(
 
 
 def _extract_boxed(response: str) -> str:
-    try:
-        return response.split("\\boxed{")[1].split("}")[0]
-    except Exception:
+    # Match braces by depth so nested answers such as \frac{1}{2} survive.
+    start = response.find("\\boxed{")
+    if start < 0:
         return response
+    start += len("\\boxed{")
+    depth = 1
+    i = start
+    while i < len(response):
+        char = response[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return response[start:i]
+        i += 1
+    return response[start:]
 
 
 def _postprocess_response(text: str) -> str:
