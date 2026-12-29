@@ -6,12 +6,12 @@
 """Generate the project lists, by topic and by year, from projects.yaml:
 
   projects/README.md and projects/BY_YEAR.md, shown on GitHub, and
-  gh-pages/README.md and gh-pages/BY_YEAR.md, the same two views on the website: its home page,
-  https://facebookresearch.github.io/RAM/, and https://facebookresearch.github.io/RAM/by-year/
+  gh-pages/README.md (year view, the home page), gh-pages/BY_YEAR.md (the existing
+  /by-year/ URL), and gh-pages/BY_TOPIC.md (topic view, at /by-topic/).
 
 Usage (from the projects/ directory, or anywhere):
     pip install pyyaml
-    python generate_readme.py          # rewrite all four files
+    python generate_readme.py          # rewrite all five files
     python generate_readme.py --check  # exit 1 if any of them are out of date (for CI)
 """
 import argparse
@@ -29,6 +29,7 @@ SOURCE = HERE / "projects.yaml"
 SITE_DIR = HERE.parent / "gh-pages"  # Jekyll source of the website
 TOPIC_FILE = "README.md"
 YEAR_FILE = "BY_YEAR.md"
+SITE_TOPIC_FILE = "BY_TOPIC.md"
 # Relative links in projects.yaml point into projects/, which is not part of the website.
 PROJECTS_ON_GITHUB = "https://github.com/facebookresearch/RAM/tree/main/projects/"
 
@@ -51,8 +52,10 @@ def esc(text):
 
 
 def view_switcher(current, site):
-    topic = "📂 **Topic**" if current == "topic" else f"[📂 Topic]({TOPIC_FILE})"
-    year = "📅 **Year**" if current == "year" else f"[📅 Year]({YEAR_FILE})"
+    topic_file = SITE_TOPIC_FILE if site else TOPIC_FILE
+    year_file = TOPIC_FILE if site else YEAR_FILE
+    topic = "📂 **Topic**" if current == "topic" else f"[📂 Topic]({topic_file})"
+    year = "📅 **Year**" if current == "year" else f"[📅 Year]({year_file})"
     # The website's markdown renderer (kramdown) turns a line with a bare "|" into a table.
     sep = "\\|" if site else "|"
     return f"**View by:** {topic} &nbsp;{sep}&nbsp; {year}"
@@ -106,12 +109,14 @@ def newest_first(projects):
     )
 
 
-def header(data, current, site):
+def header(data, current, site, home=False):
     page = data["website"] if site else data
     out = []
     if site:  # Jekyll front matter: the page's browser-tab title and URL
-        if current == "topic":
+        if home:
             title, url = page["title"], "/"
+        elif current == "topic":
+            title, url = "Projects by topic", "/by-topic/"
         else:
             title, url = "Projects by year", "/by-year/"
         title = json.dumps(title, ensure_ascii=False)
@@ -154,13 +159,13 @@ def build_topic_view(data, site):
     return "\n".join(out) + "\n"
 
 
-def build_year_view(data, site):
+def build_year_view(data, site, home=False):
     by_year = defaultdict(list)
     for p in data["projects"]:
         by_year[p["date"][:4]].append(p)
     years = sorted(by_year, reverse=True)
 
-    out = header(data, "year", site)
+    out = header(data, "year", site, home=home)
     out.append(
         "**Jump to:** " + " · ".join(f"[{y}](#{y}) ({len(by_year[y])})" for y in years)
     )
@@ -170,7 +175,7 @@ def build_year_view(data, site):
             sections = list(dict.fromkeys(t.split(" / ")[0] for t in p["topics"]))
             tags = (
                 "<sub>"
-                + " · ".join(f"[{s}]({TOPIC_FILE}#{slug(s)})" for s in sections)
+                + " · ".join(f"[{s}]({SITE_TOPIC_FILE if site else TOPIC_FILE}#{slug(s)})" for s in sections)
                 + "</sub>"
             )
             out += ["", render_project(p, site, tags)]
@@ -187,10 +192,13 @@ def main():
     args = ap.parse_args()
 
     data = load()
-    outputs = {}
-    for out_dir, site in ((HERE, False), (SITE_DIR, True)):
-        outputs[out_dir / TOPIC_FILE] = build_topic_view(data, site)
-        outputs[out_dir / YEAR_FILE] = build_year_view(data, site)
+    outputs = {
+        HERE / TOPIC_FILE: build_topic_view(data, False),
+        HERE / YEAR_FILE: build_year_view(data, False),
+        SITE_DIR / TOPIC_FILE: build_year_view(data, True, home=True),
+        SITE_DIR / YEAR_FILE: build_year_view(data, True),
+        SITE_DIR / SITE_TOPIC_FILE: build_topic_view(data, True),
+    }
     stale = []
     for path, text in outputs.items():
         name = path.relative_to(HERE.parent).as_posix()
