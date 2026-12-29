@@ -175,7 +175,10 @@ def build_year_view(data, site, home=False):
             sections = list(dict.fromkeys(t.split(" / ")[0] for t in p["topics"]))
             tags = (
                 "<sub>"
-                + " · ".join(f"[{s}]({SITE_TOPIC_FILE if site else TOPIC_FILE}#{slug(s)})" for s in sections)
+                + " · ".join(
+                    f"[{s}]({SITE_TOPIC_FILE if site else TOPIC_FILE}#{slug(s)})"
+                    for s in sections
+                )
                 + "</sub>"
             )
             out += ["", render_project(p, site, tags)]
