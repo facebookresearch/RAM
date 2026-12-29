@@ -5,9 +5,15 @@
 
 Here we list projects undertaken in the RAM framework that are shared publicly, either in the form of papers, public tasks and/or shared model code. This directory also contains subfolders for some of the projects which are housed in the RAM repo, others are maintained via external websites.
 
-**Jump to:** [2026](#2026) (19) · [2025](#2025) (30) · [2024](#2024) (20) · [2023](#2023) (9)
+**Jump to:** [2026](#2026) (21) · [2025](#2025) (30) · [2024](#2024) (20) · [2023](#2023) (9)
 
 ## 2026
+
+- **AutoClimb** [[blog]](https://facebookresearch.github.io/RAM/blogs/autoclimb/)
+  _Long-horizon agents improve their own rubric-based RL rewards from experience, boosting performance on coding, computer-use and auto post-training tasks._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Agents](README.md#agents) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
+
+- **TastyBench** [[blog]](https://facebookresearch.github.io/RAM/blogs/tastybench/) [[dataset]](https://huggingface.co/datasets/facebook/TastyBench)
+  _Evaluates how well AI models select and generate research ideas by implementing them with a fixed pipeline and measuring the results._ <sub>[Autoresearch & Co-Improvement](README.md#autoresearch--co-improvement) · [Reward Models & Evaluation](README.md#reward-models--evaluation)</sub>
 
 - **Self-Improving Memory** [[blog]](https://facebookresearch.github.io/RAM/blogs/self_improving_memory/) [[tweet]](https://x.com/jaseweston/status/2122691693543817397)
   _The model discovers its own memory skills via meta-optimization, then distills them into its weights._ <sub>[Memory & Architectures](README.md#memory--architectures) · [Agents](README.md#agents)</sub>

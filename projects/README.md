@@ -9,6 +9,12 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
 
 ## Autoresearch & Co-Improvement
 
+- **AutoClimb** [[blog]](https://facebookresearch.github.io/RAM/blogs/autoclimb/)
+  _Long-horizon agents improve their own rubric-based RL rewards from experience, boosting performance on coding, computer-use and auto post-training tasks._
+
+- **TastyBench** [[blog]](https://facebookresearch.github.io/RAM/blogs/tastybench/) [[dataset]](https://huggingface.co/datasets/facebook/TastyBench)
+  _Evaluates how well AI models select and generate research ideas by implementing them with a fixed pipeline and measuring the results._
+
 - **Aligning Autoresearch** [[paper]](https://arxiv.org/abs/2610.38882) [[tweet]](https://x.com/jaseweston/status/2115992445930311714)
   _Humans & AI are better together: studies the human role in autoresearch, and how to evaluate & train aligned co-research agents._
 
@@ -40,6 +46,9 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
   _Position paper: rather than self-improving AI alone, target human-AI co-improvement as the path to safer co-superintelligence._
 
 ## Agents
+
+- **AutoClimb** [[blog]](https://facebookresearch.github.io/RAM/blogs/autoclimb/)
+  _Long-horizon agents improve their own rubric-based RL rewards from experience, boosting performance on coding, computer-use and auto post-training tasks._
 
 - **Self-Improving Memory** [[blog]](https://facebookresearch.github.io/RAM/blogs/self_improving_memory/) [[tweet]](https://x.com/jaseweston/status/2122691693543817397)
   _The model discovers its own memory skills via meta-optimization, then distills them into its weights._
@@ -78,6 +87,12 @@ Here we list projects undertaken in the RAM framework that are shared publicly, 
   _Generalization to New Tools via Self-Verification._
 
 ## Reward Models & Evaluation
+
+- **AutoClimb** [[blog]](https://facebookresearch.github.io/RAM/blogs/autoclimb/)
+  _Long-horizon agents improve their own rubric-based RL rewards from experience, boosting performance on coding, computer-use and auto post-training tasks._
+
+- **TastyBench** [[blog]](https://facebookresearch.github.io/RAM/blogs/tastybench/) [[dataset]](https://huggingface.co/datasets/facebook/TastyBench)
+  _Evaluates how well AI models select and generate research ideas by implementing them with a fixed pipeline and measuring the results._
 
 - **HackBench** [[paper]](https://arxiv.org/abs/2610.38882) [[blog]](https://facebookresearch.github.io/RAM/blogs/hackbench/) [[dataset]](https://huggingface.co/datasets/facebook/hackbench) [[tweet]](https://x.com/jaseweston/status/2114709989826953719)
   _Benchmark for detecting & localizing reward hacking in autoresearch agents; frontier models fail._
